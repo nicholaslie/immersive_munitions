@@ -6,10 +6,11 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 /*
- * Stamps the caliber label (32x9 black bar, text colored by category) onto the unlabeled sprites in art/
- * and writes the results into the mod and the bundled TaCZ icon pack, plus art/labels/preview.png.
- * Labels only show in inventories: the mod also gets the plain sprites, which items use everywhere else
- * (dropped, held, on the assembler's belt). It writes the casing, projectile and mold item models for that too.
+ * Stamps the caliber label (a black bar, 32x9 on 64px art and 64x18 on 128px art, text colored by category) onto
+ * the inventory icons in art/sprites/icons/ and writes the results into the mod and the bundled TaCZ icon pack, plus
+ * art/labels/preview.png. Labels only show in inventories: the mod also gets the plain matched sprites
+ * (art/sprites/casings, bullets, rounds), which items use everywhere else (dropped, held, on the assembler's belt).
+ * It writes the casing, projectile and mold item models for that too.
  *
  *   java art/labels/Labels.java        (from the repo root)
  *
@@ -112,11 +113,13 @@ public class Labels {
         }
         return im;
     }
+    // The label in the top-left corner, scaled with the sprite: 32x9 on 64px art, 64x18 on 128px art
     static BufferedImage stamp(BufferedImage sprite, Cal c) {
-        BufferedImage out = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        int size = sprite.getWidth(), k = Math.max(1, size / 64);
+        BufferedImage out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = out.createGraphics(); g.drawImage(sprite, 0, 0, null); g.dispose();
         BufferedImage lab = label(c);
-        for (int y = 0; y < LH; y++) for (int x = 0; x < LW; x++) out.setRGB(x, y, lab.getRGB(x, y));
+        for (int y = 0; y < LH * k; y++) for (int x = 0; x < LW * k; x++) out.setRGB(x, y, lab.getRGB(x / k, y / k));
         return out;
     }
 
@@ -128,13 +131,21 @@ public class Labels {
 
     static BufferedImage read(String p) throws Exception { return ImageIO.read(new File(p)); }
 
+    // The inventory icon for a sprite (art/sprites/icons/<folder>/), drawn to fill the slot; the matched sprite
+    // when there's no separate icon (the Armorer's other ammo, the rocket)
+    static BufferedImage icon(String folder, String name) throws Exception {
+        File f = new File("art/sprites/icons/" + folder + "/" + name + ".png");
+        return f.exists() ? ImageIO.read(f) : read("art/sprites/" + folder + "/" + name + ".png");
+    }
+
     /*
      * One of our items that shows its label only in inventories: the item model uses the plain sprite
      * (textures/.../unlabeled/), and models/item/labeled/ holds the labeled one, which
      * client/LabeledItemModels swaps in for GUI rendering. Skipped if the mod has no such item.
      */
-    static BufferedImage item(Cal c, String itemPrefix, String texDir, String texPrefix, BufferedImage plain) throws Exception {
-        BufferedImage labeled = stamp(plain, c);
+    static BufferedImage item(Cal c, String itemPrefix, String texDir, String texPrefix, BufferedImage plain,
+                              BufferedImage icon) throws Exception {
+        BufferedImage labeled = stamp(icon, c);
         String item = itemPrefix + c.id(), tex = texPrefix + c.id();
         if (!c.armorer() && !new File(MODELS + item + ".json").exists()) return labeled;
         write(labeled, TEX + texDir + tex + ".png", false);
@@ -165,16 +176,19 @@ public class Labels {
         List<BufferedImage[]> previewRows = new ArrayList<>();
         for (Cal c : CALS) {
             BufferedImage plainRound = read("art/sprites/rounds/round_" + c.id() + ".png");
-            BufferedImage round = stamp(plainRound, c);
+            BufferedImage round = stamp(icon("rounds", "round_" + c.id()), c);
             boolean rocket = c.id().equals("rpg_rocket") || c.cat().equals("energy") || c.cat().equals("chemical");   // icon only
             // TaCZ draws the inventory icon from the icon pack (labeled); our flat world model uses the plain round
             write(plainRound, TEX + "ammo/loaded_round_reference/round_" + c.id() + ".png", !rocket && !c.armorer());
             write(round, slot(c), !rocket && !c.armorer());
             BufferedImage casing = null, bullet = null, mold = null;
             if (!rocket) {
-                casing = item(c, "empty_casing_", "ammo/empty_casings/", "casing_", read("art/sprites/casings/casing_" + c.id() + ".png"));
-                bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_", read("art/sprites/bullets/bullet_" + c.id() + ".png"));
-                mold = item(c, "mold_casing_", "molds/", "mold_casing_", read("art/molds/categories/mold_" + c.cat() + ".png"));
+                casing = item(c, "empty_casing_", "ammo/empty_casings/", "casing_",
+                        read("art/sprites/casings/casing_" + c.id() + ".png"), icon("casings", "casing_" + c.id()));
+                bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_",
+                        read("art/sprites/bullets/bullet_" + c.id() + ".png"), icon("bullets", "bullet_" + c.id()));
+                BufferedImage moldArt = read("art/molds/categories/mold_" + c.cat() + ".png");
+                mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt);
             }
             previewRows.add(new BufferedImage[]{round, casing, bullet, mold});
         }

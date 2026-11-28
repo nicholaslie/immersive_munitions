@@ -12,6 +12,9 @@ RAMPS = {k:[hexc(c) for c in v] for k,v in {
  'grey'  :['#26272c','#3d3f46','#585b63','#767a84','#989ca7','#b9bdc7','#d8dbe3','#f4f6fb'],
  'olive' :['#20261a','#363f27','#4d5a38','#677649','#84965f','#a3b57c','#c3d49e','#e3efc6'],
  'steel' :['#0c0c0e','#1a1a1f','#26262d','#34343d','#45454f','#5a5a66','#76768a','#a0a0b4'],
+ 'alu'   :['#202326','#34383d','#50565c','#6f767c','#8d949b','#aab1b7','#dce1e4','#f1f4f6'],   # the 40mm's case
+ 'plastic':['#2a2b2e','#45474c','#64676d','#878a91','#a9acb2','#c8cacf','#e2e3e6','#f7f7f8'],   # the 12 gauge's shot cup
+ 'lead'  :['#1a1c21','#22252d','#2b2e38','#373b47','#474c5c','#5c6277','#6b728a','#7a829b'],   # IE's lead (its nugget and ingot)
 }.items()}
 MATS = list(RAMPS)
 
@@ -30,15 +33,20 @@ VIEW_CRIMP= View(Rx(math.radians(33)),Rx(math.radians(33)))
 VIEW_SIDE = View(_cam_side @ Rz(math.radians(-90)),_cam_side)    # mouth to the right, turned toward camera
 
 class Obj:
-    def __init__(self, pts, zones, wall=0.0, floor=0.0, crimp=False, scale=1.0):
+    """center: the height (before scale) placed at the middle of the render. Parts of one cartridge (casing,
+    projectile, round) pass the round's height, so they land on the same pixels; by default an object is centred
+    on itself. base: where the object's solid starts (a projectile's base sits above 0)."""
+    def __init__(self, pts, zones, wall=0.0, floor=0.0, crimp=False, scale=1.0, center=None):
         pts=sorted(pts); ys=np.array([p[0] for p in pts],float); rs=np.array([p[1] for p in pts],float)
         ys=np.maximum.accumulate(ys+np.arange(len(ys))*1e-4)
-        self.ys,self.rs=ys*scale,rs*scale; self.H=self.ys[-1]; self.zones=[(a*scale,b*scale,m) for a,b,m in zones]
+        self.ys,self.rs=ys*scale,rs*scale; self.H=self.ys[-1]; self.base=self.ys[0]
+        self.C=(center if center is not None else ys[-1])*scale
+        self.zones=[(a*scale,b*scale,m) for a,b,m in zones]
         self.wall=wall*scale; self.floor=floor*scale; self.crimp=crimp
     def r_out(self,Yo): return np.interp(Yo,self.ys,self.rs)
     def sdf(self,X,Y,Z):
-        Yo=Y+self.H/2; rho=np.hypot(X,Z); r=self.r_out(Yo)
-        d=np.maximum(np.maximum(rho-r,-Yo),Yo-self.H)
+        Yo=Y+self.C/2; rho=np.hypot(X,Z); r=self.r_out(Yo)
+        d=np.maximum(np.maximum(rho-r,self.base-Yo),Yo-self.H)
         if self.wall>0:
             rin=np.maximum(r-self.wall,0.0)
             d=np.maximum(d,-np.maximum(rho-rin,self.floor-Yo))
@@ -70,7 +78,7 @@ def render(obj, view, W=96, step=0.5, extent=62):
     g=np.stack([obj.sdf(X+e,Y,Z)-obj.sdf(X-e,Y,Z),obj.sdf(X,Y+e,Z)-obj.sdf(X,Y-e,Z),obj.sdf(X,Y,Z+e)-obj.sdf(X,Y,Z-e)],-1)
     g/=np.maximum(np.linalg.norm(g,axis=1,keepdims=True),1e-9)
     n=g@R.T                                           # to screen space
-    Yo=Y+obj.H/2; rho=np.hypot(X,Z)
+    Yo=Y+obj.C/2; rho=np.hypot(X,Z)
     diff=np.clip(n@LIGHT,0,1); spec=np.clip(n@HALF,0,1)**34; fill=np.clip(n@FILL,0,1)
     t=0.14+0.66*diff+0.13*fill+0.30*spec
     if obj.wall>0:                                   # open mouth: inner walls fall into shadow with depth
@@ -79,10 +87,17 @@ def render(obj, view, W=96, step=0.5, extent=62):
         depth=np.clip((obj.H-Yo)/max(obj.H-obj.floor,1),0,1)
         t=np.where(cav,0.03+0.20*diff*(1-depth)**1.5,t)
     if obj.crimp:                                    # folded star crimp on a shotshell top
-        top=(Yo>obj.H-0.35)&(n[:,1]>0.5)&(True)
-        ang=np.arctan2(Z,X); sector=np.floor((ang+math.pi)/(2*math.pi/6)).astype(int)%2
-        t=np.where(top,t*(0.55+0.4*np.clip(rho/np.maximum(obj.r_out(Yo),1e-3),0,1))*np.where(sector==0,1.0,0.72),t)
-    mat=obj.mat_at(Yo)
+        # 8 folds: alternate folds lit and shaded, a dark crease between each, and the dark dimple where they meet
+        top=(Yo>obj.H-0.35)&(n[:,1]>0.5)
+        rf=np.clip(rho/np.maximum(obj.r_out(Yo),1e-3),0,1)
+        a=(np.arctan2(Z,X)+math.pi)/(2*math.pi/8); f=a-np.floor(a); lit=np.floor(a).astype(int)%2==0
+        crease=(np.minimum(f,1-f)<0.11)&(rf>0.22)
+        # own tones, not a darkening of the top's lighting (it faces away from the light and would go all black)
+        tc=np.where(lit,0.62,0.40)*(0.7+0.3*rf)+0.12*diff
+        tc=np.where(crease,0.2,tc)
+        tc=np.where(rf<0.22,0.06,tc)
+        t=np.where(top,tc,t)
+    mat=obj.mat_xyz(X,Y,Z) if hasattr(obj,'mat_xyz') else obj.mat_at(Yo)   # per hit (parts side by side) or by height
     ang_all=np.arctan2(Z,X)
     t=t+np.where(mat==MATS.index('red'),0.075*np.sin(ang_all*10),0.0)      # plastic hull flutes
     ramp_i=np.clip(np.floor(t*8),0,7).astype(int)
@@ -92,9 +107,13 @@ def render(obj, view, W=96, step=0.5, extent=62):
     # inner-edge detection: darken the farther pixel at depth discontinuities (flanges, steps, lip)
     depth_map=np.where(hit,dh,-1e9).reshape(W,W); alpha=hit.reshape(W,W)
     ridx=ramp_i.reshape(W,W).copy(); matg=mat.reshape(W,W)
+    # a flat top seen from above gets 1/tan(tilt) deeper every row, which isn't a step: keep the threshold above
+    # that (and scale it with the sprite size, through the march step)
+    tilt=max(math.asin(min(abs(R[2,1]),1.0)),math.radians(5))
+    step_thr=max(1.6*step/0.5,1.3/math.tan(tilt))
     for dy,dx in ((0,1),(1,0),(0,-1),(-1,0)):
         nb=np.roll(np.roll(depth_map,dy,0),dx,1)
-        occl=alpha&(nb>depth_map+1.6)&(np.roll(np.roll(alpha,dy,0),dx,1))
+        occl=alpha&(nb>depth_map+step_thr)&(np.roll(np.roll(alpha,dy,0),dx,1))
         ridx=np.where(occl,np.maximum(ridx-3,0),ridx)
     # silhouette outline: dark on bottom/right, a notch lighter on top/left
     out=np.zeros((W,W,4),np.uint8); a=alpha
@@ -115,6 +134,40 @@ def fit64(img, margin=1):
     if max(w,h)>64-2*margin: return None,(64-2*margin)/max(w,h)
     cx,cy=(bb[0]+bb[2])//2,(bb[1]+bb[3])//2
     out=Image.new('RGBA',(64,64),(0,0,0,0)); out.paste(img.crop((cx-32,cy-32,cx+32,cy+32)),(0,0)); return out,1.0
+
+def make_set(build, view, size=64, s0=1.0, frame='round', loose=('seated',)):
+    """build(scale)->{part: Obj}; every part is rendered with the same view and cropped with the frame part's
+    size x size box (its bounding box, centred), so the parts line up pixel for pixel. Profiles are laid out for
+    64px, so a bigger size scales them up. Shrinks until every part fits, except the loose ones (previews that
+    may run past the frame)."""
+    k=size/64; s=s0*k; half=size//2
+    for _ in range(6):
+        objs=build(s); ims={n:render(o,view,W=int(96*k),step=0.5*k,extent=62*k) for n,o in objs.items()}
+        bb=ims[frame].getbbox(); cx,cy=(bb[0]+bb[2])//2,(bb[1]+bb[3])//2
+        box=(cx-half,cy-half,cx+half,cy+half)
+        worst=1.0
+        for name,im in ims.items():       # every part must sit inside the box with a 1px margin
+            if name in loose: continue
+            b=im.getbbox()
+            if b is None: continue
+            over=max(box[0]+1-b[0],b[2]-(box[2]-1),box[1]+1-b[1],b[3]-(box[3]-1),0)
+            if over>0: worst=min(worst,(size-2-2*over)/(size-2))
+        if worst>=1.0: return {k:im.crop(box) for k,im in ims.items()}
+        s*=worst*0.995
+    return {k:im.crop(box) for k,im in ims.items()}
+
+def make_icon(build, view, size=128, fill=0.86):
+    """An inventory icon: build(scale)->Obj drawn on its own, centred, scaled so its longest side fills `fill` of a
+    size x size image. Same camera and lighting as the matched sprites, but drawn at the bigger size (not upscaled)."""
+    s=size/64; im=None
+    for _ in range(3):
+        o=build(s); o.C=o.base+o.H                       # centre the object on itself, not on the round
+        im=render(o,view,W=int(size*1.6),step=0.5*s,extent=size)
+        bb=im.getbbox(); ext=max(bb[2]-bb[0],bb[3]-bb[1])
+        if abs(ext-fill*size)<=1: break
+        s*=fill*size/ext
+    bb=im.getbbox(); cx,cy=(bb[0]+bb[2])//2,(bb[1]+bb[3])//2; half=size//2
+    return im.crop((cx-half,cy-half,cx+half,cy+half))
 
 def make(build, view, s0=1.0):
     """build(scale)->Obj ; starts at s0 and auto-shrinks until the sprite fits 64x64"""
