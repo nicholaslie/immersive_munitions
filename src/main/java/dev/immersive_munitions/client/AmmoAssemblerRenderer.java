@@ -79,9 +79,10 @@ public class AmmoAssemblerRenderer implements BlockEntityRenderer<MultiblockBloc
     private static final float DIE_BOTTOM = 0.48f, MAX_PRESS_STROKE = 0.19f;   // the crosshead stays on its guide rods
     private static final float WHEEL_X = -0.5f, WHEEL_Y = 1.03f;
 
-    // Projectiles: held in the feeder's jaws, then seated in the casing's mouth just in front of it. Drawn smaller
-    // than casings because their sprites fill more of the icon
-    private static final float FEEDER_X = 0.5f, FEEDER_BOTTOM = 0.45f, FEEDER_SCALE = 0.2f;
+    // Projectiles: held in the feeder's jaws, then seated in the casing's mouth just in front of it. Drawn at the
+    // casings' scale: a caliber's casing, projectile and round share one sprite frame, so the projectile's base fills
+    // the casing's shaded mouth (art/sprites/source/build_sets.py)
+    private static final float FEEDER_X = 0.5f, FEEDER_BOTTOM = 0.45f, FEEDER_SCALE = ITEM_SCALE;
     // The fingers as modelled are open for the widest round: their lips stand FINGER_REACH from the centre. They close in
     // by up to FINGER_TRAVEL (their hidden stubs stay inside the die body)
     private static final float FINGER_REACH = 0.0745f, FINGER_TRAVEL = 0.042f;

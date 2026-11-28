@@ -2,7 +2,8 @@
 Lc=case length, OAL=loaded length, groove=(dia,width) or None (rimmed), ss/se=shoulder start/end from base,
 end_d=body dia at shoulder start, neck_d=case mouth outer dia, bd=bullet dia, bl=bullet length, kind=nose shape."""
 import math
-from engine import Obj
+import numpy as np
+from engine import Obj, MATS
 
 def S(Lc,OAL,rim_d,rim_h,groove,base_d,end_d,ss,se,neck_d,bd,bl,kind,tip=None):
     return dict(Lc=Lc,OAL=OAL,rim_d=rim_d,rim_h=rim_h,groove=groove,base_d=base_d,end_d=end_d,ss=ss,se=se,neck_d=neck_d,bd=bd,bl=bl,kind=kind,tip=tip)
@@ -32,7 +33,7 @@ CAL = {
  "50bmg":   S(99.1,138.7,20.4,2.0,(18.5,1.6),20.4,18.0,71.0,86.0,14.6,12.9,55,"spitzer",tip=0.16),
  # Immersive Armorer gun pack (ammo ids in the immersive_armorer namespace)
  "454_casul": S(35.1,44.8,13.0,1.4,None,12.1,12.0,35.1,35.1,12.0,11.5,18,"flat"),          # .454 Casull, revolver
- "ap_ammo":   S(51.2,71.1,12.0,1.3,(10.8,1.2),11.9,11.5,36.0,43.5,8.7,7.82,32,"spitzer",tip=0.3),   # 7.62x51 AP, black tip
+ "ap_ammo":   S(51.2,71.1,12.0,1.3,(10.8,1.2),11.9,11.5,36.0,43.5,8.7,7.82,32,"spitzer",tip=0.12),  # 7.62x51 AP, black tip
  "20mm":      S(60.0,64.0,26.0,2.0,(24.0,1.6),26.0,26.0,60.0,60.0,26.0,19.5,30,"flat"),   # 20mm cased telescoped: projectile sits inside
 }
 def hpx(oal): return 16+46*(oal/138.7)**0.65
@@ -137,3 +138,125 @@ def slug_obj(scale=1.0):
     for i in range(1,16):
         t=i/15; pts.append((y0+(L-y0)*t,max(R*math.sqrt(max(1-t**2.0,0)),R*0.18)))
     return Obj(pts,[(0,L+1,'grey')],scale=scale)
+
+# ---------- matched sets: casing, projectile and round share one profile, scale and frame ----------
+# The case mouth is exactly the projectile's width with a WALL px rim, so a projectile set in the mouth fills its
+# shaded entrance. The projectile includes its shank (the part hidden in the case), SHANK=False draws only what
+# shows on the round. 'seated' is the projectile resting in the mouth, before the press pushes it down (preview).
+WALL = 1.0
+
+def cartridge_set(name, shank=True):
+    s=CAL[name]; kx,ky=kscale(s)
+    def b(scale):
+        pts,Lc=case_pts(s,kx,ky); OAL=s['OAL']*ky
+        neck=pts[-1][1]
+        R=min(s['bd']*kx/2, neck-WALL)                     # bullet: the mouth's width, inside a WALL px rim
+        nose_pts=nose(s['kind'],R,Lc+0.02,OAL)
+        tipz=[(OAL*(1-s['tip']),OAL+1,'steel')] if s['tip'] else []
+        sh=max(s['bl']-(s['OAL']-s['Lc']),0)*ky if shank else 0.0
+        def proj(base):                                     # bullet from base up, same nose as the round's
+            body=[(base,R*0.86),(base+0.8,R)] if base<Lc-0.5 else [(base,R)]
+            return body+[p for p in nose_pts if p[0]>base+0.8]
+        rnd=Obj(pts+[(Lc+0.02,R)]+nose_pts,[(0,Lc,'brass'),(Lc+0.01,OAL+1,'copper')]+tipz,scale=scale,center=OAL)
+        cas=Obj(pts,[(0,Lc,'brass')],wall=neck-R,floor=2.4,scale=scale,center=OAL)
+        pz=[(0,OAL+sh+1,'copper')]+[(a+0,b,m) for a,b,m in tipz]
+        prj=Obj(proj(Lc-sh),pz,scale=scale,center=OAL)
+        seat=Obj([(y+sh,r) for y,r in proj(Lc-sh)],[(0,OAL+sh+1,'copper')]+[(a+sh,b+sh,m) for a,b,m in tipz],scale=scale,center=OAL)
+        return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
+    return b
+
+def grenade_set(shank=True):
+    """40mm: aluminium case, olive grenade with a copper driving band. Its base sits SH px inside the case."""
+    k=0.60; rim_r=41*k/2; body_r=39.5*k/2; Lc=46*k; OAL=99*k; R=body_r-WALL
+    case=[(0,rim_r-0.9),(0.9,rim_r),(max(3*k,2.0),rim_r),(max(3*k,2.0)+0.01,body_r),(Lc,body_r)]
+    band_a=Lc+3*k; band_b=Lc+9*k; sh=12*k if shank else 0.0
+    def proj(base):
+        pts=[(base,R*0.9),(base+0.8,R),(band_b,R)]
+        for i in range(1,18):
+            t=i/17; pts.append((band_b+(OAL-band_b)*t,max(R*math.sqrt(max(1-t**2.0,0)),R*0.16)))
+        return pts
+    def zones(d=0): return [(0,band_a+d,'olive'),(band_a+d,band_b+d,'copper'),(band_b+d,OAL+d+1,'olive')]
+    def b(scale):
+        rnd=Obj(case+[(Lc+0.02,R)]+proj(Lc+0.02)[2:],[(0,Lc,'alu')]+[(max(a,Lc+0.01),bb,m) for a,bb,m in zones()],scale=scale,center=OAL)
+        cas=Obj(case,[(0,Lc,'alu')],wall=WALL,floor=3,scale=scale,center=OAL)
+        prj=Obj(proj(Lc-sh),zones(),scale=scale,center=OAL)
+        seat=Obj([(y+sh,r) for y,r in proj(Lc-sh)],zones(sh),scale=scale,center=OAL)
+        return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
+    return b
+
+class ShotColumn:
+    """The 12 gauge's projectile, exactly the hull's inner width R, lead pellets in layers of three (pre-scale px).
+    style: 'petal'  white shot cup with four slits down its sides showing the lead, pellets level with the rim
+           'stack'  a short white wad at the bottom with bare buckshot stacked above it
+           'heap'   a red cup matching the hull, pellets heaped above the rim in a mound"""
+    def __init__(self, base, R, height, center, scale=1.0, style='petal', cup_wall=0.8, pellet_r=2.6, wad=6.0):
+        s=scale; self.C=center*s; self.wall=0.0; self.crimp=False; self.style=style
+        self.base=base*s; self.R=R*s; self.top=(base+height)*s; self.H=self.top; self.cw=cup_wall*s
+        self.wad=self.base+wad*s; self.cupmat='red' if style=='heap' else 'plastic'
+        r=pellet_r*s; self.pr=r
+        ring=(R*s-r-0.1*s) if style=='stack' else (R*s-self.cw-r-0.1*s)
+        floor=self.wad if style=='stack' else self.base+self.cw
+        y={'petal':self.top-0.9*r,'stack':self.top-r,'heap':self.top+0.35*r}[style]
+        self.pellets=[(0.0,self.top+1.05*r,0.0)] if style=='heap' else []   # the mound's crown
+        k=0
+        while y-r>floor-0.3*r:                             # layers from the top down, each turned 60 degrees
+            for i in range(3):
+                a=math.radians(90+120*i+60*(k%2))
+                self.pellets.append((ring*math.cos(a),y,ring*math.sin(a)))
+            y-=1.55*r; k+=1
+    def _cup(self,X,Yo,Z):
+        rho=np.hypot(X,Z)
+        if self.style=='stack':                            # the wad: a solid disc
+            return np.maximum(np.maximum(rho-self.R,self.base-Yo),Yo-self.wad)
+        outer=np.maximum(np.maximum(rho-self.R,self.base-Yo),Yo-self.top)
+        inner=np.maximum(rho-(self.R-self.cw),self.base+self.cw-Yo)
+        d=np.maximum(outer,-inner)
+        if self.style=='petal':                            # four slits from near the bottom to the rim
+            a=np.mod(np.arctan2(Z,X)-math.pi/4,math.pi/2)-math.pi/4
+            slit=np.maximum(np.abs(a)*rho-0.75*self.cw*1.6,self.base+0.3*(self.top-self.base)-Yo)
+            d=np.maximum(d,-slit)
+        return d
+    def _shot(self,X,Yo,Z):
+        d=np.full(np.shape(X),1e9)
+        for px,py,pz in self.pellets: d=np.minimum(d,np.sqrt((X-px)**2+(Yo-py)**2+(Z-pz)**2)-self.pr)
+        return d
+    def sdf(self,X,Y,Z):
+        Yo=Y+self.C/2
+        return np.minimum(self._cup(X,Yo,Z),self._shot(X,Yo,Z))
+    def mat_xyz(self,X,Y,Z):
+        Yo=Y+self.C/2
+        lead=self._shot(X,Yo,Z)<self._cup(X,Yo,Z)+0.05
+        return np.where(lead,MATS.index('lead'),MATS.index(self.cupmat))
+
+def shell_set(plastic='red', style='petal'):
+    """12 gauge: crimped round, open hull, and the shot column (the hull's inner width): under the crimp in the
+    round, resting in the hull's mouth when seated."""
+    k=0.88; H=70*k; hull_r=18.4*k/2; wall=1.5*0.9+0.2; col=22.0
+    def b(scale):
+        rnd=shotgun_obj(True,plastic,scale); cas=shotgun_obj(False,plastic,scale)
+        rnd.C=cas.C=rnd.H
+        base=H-1.6-col
+        prj=ShotColumn(base,hull_r-wall,col,H,scale,style)
+        seat=ShotColumn(H,hull_r-wall,col,H,scale,style)
+        return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
+    return b
+
+def twenty_set(shank=True):
+    """20mm (Immersive Armorer's cannon round), drawn as a conventional 20x102: a long bottlenecked brass case and an
+    olive HE shell with a copper driving band and a yellow ring. True proportions (no small-calibre width boost)."""
+    oal=166.0; ky=hpx(oal)/oal; kx=ky*1.15
+    X=lambda d:d*kx/2; Y=lambda y:y*ky
+    Lc=Y(102); OAL=Y(oal)
+    case=[(0,X(29.9)-0.9),(0.9,X(29.9)),(Y(2.5),X(29.9)),(Y(2.5)+0.01,X(25.5)),(Y(5),X(25.5)),
+          (Y(5)+0.01,X(29.6)),(Y(80),X(28.6)),(Y(86),X(21.8)),(Lc,X(21.8))]
+    R=min(X(20),X(21.8)-WALL); yb=OAL-Y(75); sh=(Lc-yb) if shank else 0.0
+    if not shank: yb=Lc
+    proj=[(yb,R*0.9),(yb+0.8,R),(Y(124),R)]+[p for p in nose('spitzer',R,Y(124),OAL) if p[0]>Y(124)+0.01]
+    pz=[(0,OAL+1,'olive'),(Y(103),Y(108),'copper'),(Y(118),Y(122),'brass')]
+    def b(scale):
+        rz=[(0,Lc,'brass')]+[(max(a,Lc+0.01),bb,m) for a,bb,m in pz]
+        return {'round':Obj(case+[(Lc+0.02,R)]+[p for p in proj if p[0]>Lc+0.05],rz,scale=scale,center=OAL),
+                'casing':Obj(case,[(0,Lc,'brass')],wall=X(21.8)-R,floor=3,scale=scale,center=OAL),
+                'projectile':Obj(proj,pz,scale=scale,center=OAL),
+                'seated':Obj([(y+sh,r) for y,r in proj],[(a+sh,bb+sh,m) for a,bb,m in pz],scale=scale,center=OAL)}
+    return b
