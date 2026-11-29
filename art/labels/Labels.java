@@ -113,6 +113,15 @@ public class Labels {
         }
         return im;
     }
+    // Ammo icons must show their whole outline: none of their pixels may sit under the label (molds are exempt).
+    // Counts them and reports any, so main() can fail
+    static final List<String> OVERLAPS = new ArrayList<>();
+    static void checkClear(BufferedImage icon, Cal c, String what) {
+        int k = Math.max(1, icon.getWidth() / 64), n = 0;
+        for (int y = 0; y < LH * k; y++) for (int x = 0; x < LW * k; x++) if ((icon.getRGB(x, y) >>> 24) != 0) n++;
+        if (n > 0) OVERLAPS.add(c.id() + " " + what + ": " + n + " px under the label");
+    }
+
     // The label in the top-left corner, scaled with the sprite: 32x9 on 64px art, 64x18 on 128px art
     static BufferedImage stamp(BufferedImage sprite, Cal c) {
         int size = sprite.getWidth(), k = Math.max(1, size / 64);
@@ -176,17 +185,22 @@ public class Labels {
         List<BufferedImage[]> previewRows = new ArrayList<>();
         for (Cal c : CALS) {
             BufferedImage plainRound = read("art/sprites/rounds/round_" + c.id() + ".png");
-            BufferedImage round = stamp(icon("rounds", "round_" + c.id()), c);
+            BufferedImage roundIcon = icon("rounds", "round_" + c.id());
+            checkClear(roundIcon, c, "round");
+            BufferedImage round = stamp(roundIcon, c);
             boolean rocket = c.id().equals("rpg_rocket") || c.cat().equals("energy") || c.cat().equals("chemical");   // icon only
             // TaCZ draws the inventory icon from the icon pack (labeled); our flat world model uses the plain round
             write(plainRound, TEX + "ammo/loaded_round_reference/round_" + c.id() + ".png", !rocket && !c.armorer());
             write(round, slot(c), !rocket && !c.armorer());
             BufferedImage casing = null, bullet = null, mold = null;
             if (!rocket) {
+                BufferedImage casingIcon = icon("casings", "casing_" + c.id()), bulletIcon = icon("bullets", "bullet_" + c.id());
+                checkClear(casingIcon, c, "casing");
+                checkClear(bulletIcon, c, "projectile");
                 casing = item(c, "empty_casing_", "ammo/empty_casings/", "casing_",
-                        read("art/sprites/casings/casing_" + c.id() + ".png"), icon("casings", "casing_" + c.id()));
+                        read("art/sprites/casings/casing_" + c.id() + ".png"), casingIcon);
                 bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_",
-                        read("art/sprites/bullets/bullet_" + c.id() + ".png"), icon("bullets", "bullet_" + c.id()));
+                        read("art/sprites/bullets/bullet_" + c.id() + ".png"), bulletIcon);
                 BufferedImage moldArt = read("art/molds/categories/mold_" + c.cat() + ".png");
                 mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt);
             }
@@ -194,6 +208,10 @@ public class Labels {
         }
         System.out.println("wrote " + written + " files");
         preview(previewRows, new File("art/labels/preview.png"));
+        if (!OVERLAPS.isEmpty()) {
+            OVERLAPS.forEach(o -> System.out.println("LABEL OVERLAP " + o));
+            throw new IllegalStateException(OVERLAPS.size() + " ammo icons have pixels under their label (see above)");
+        }
     }
 
     // The grey squares only exist in the preview; the textures are transparent.

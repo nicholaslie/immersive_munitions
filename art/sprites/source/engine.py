@@ -157,18 +157,22 @@ def make_set(build, view, size=64, s0=1.0, frame='round', loose=('seated',)):
         s*=worst*0.995
     return {k:im.crop(box) for k,im in ims.items()}
 
-def make_icon(build, view, size=128, fill=0.86):
-    """An inventory icon: build(scale)->Obj drawn on its own, centred, scaled so its longest side fills `fill` of a
-    size x size image. Same camera and lighting as the matched sprites, but drawn at the bigger size (not upscaled)."""
+def make_icon(build, view, size=128, fill=0.86, top=0):
+    """An inventory icon: build(scale)->Obj drawn on its own, as big as fits in the area from row `top` down (the
+    caliber label sits above it) and at most `fill` of the image across or down, centred across and centred in that
+    area. Same camera and lighting as the matched sprites, but drawn at the bigger size (not upscaled)."""
+    max_h=min(fill*size,size-top-2); max_w=fill*size
     s=size/64; im=None
-    for _ in range(3):
+    for _ in range(4):
         o=build(s); o.C=o.base+o.H                       # centre the object on itself, not on the round
         im=render(o,view,W=int(size*1.6),step=0.5*s,extent=size)
-        bb=im.getbbox(); ext=max(bb[2]-bb[0],bb[3]-bb[1])
-        if abs(ext-fill*size)<=1: break
-        s*=fill*size/ext
-    bb=im.getbbox(); cx,cy=(bb[0]+bb[2])//2,(bb[1]+bb[3])//2; half=size//2
-    return im.crop((cx-half,cy-half,cx+half,cy+half))
+        bb=im.getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]
+        k=min(max_h/h,max_w/w)
+        if 0.99<=k<=1.0+1.0/max(w,h): break
+        s*=k*0.998
+    bb=im.getbbox(); cx=(bb[0]+bb[2])//2; h=bb[3]-bb[1]
+    y0=bb[1]-(top+(size-top-h)//2)                       # its top row lands so it's centred below `top`
+    return im.crop((cx-size//2,y0,cx+size//2,y0+size))
 
 def make(build, view, s0=1.0):
     """build(scale)->Obj ; starts at s0 and auto-shrinks until the sprite fits 64x64"""
