@@ -85,7 +85,7 @@ public class Labels {
         new Cal("40mm", "40MM", "rpg"), new Cal("rpg_rocket", "RPG-7", "rpg"),
         new Cal("454_casul", ".454", "pistol", "immersive_armorer"), new Cal("ap_ammo", "AP", "rifle", "immersive_armorer"),
         new Cal("20mm", "20MM", "sniper", "immersive_armorer"),
-        // its other ammo: icons only (drawn by ArmorerAmmo.java), no casing or mold
+        // its other ammo: icons only (made by art/sprites/source/build_sets.py), no casing or mold
         new Cal("cut_steel_rod", "ROD", "energy", "immersive_armorer"), new Cal("burst_capacitor", "BURST", "energy", "immersive_armorer"),
         new Cal("stream_capacitor", "STREAM", "energy", "immersive_armorer"), new Cal("high_power_capacitor", "POWER", "energy", "immersive_armorer"),
         new Cal("chemical", "CHEM", "chemical", "immersive_armorer"));

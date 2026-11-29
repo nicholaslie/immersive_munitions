@@ -19,8 +19,10 @@ used in inventories (with the caliber label) and as TaCZ's ammo icons in the bun
 booster with the fins folded along it), also made by `build_sets.py` (`calibers.rpg_rocket`, radii drawn 1.8x true
 so it reads in a slot). It has no casing or projectile, so its sprite and icon are the same image.
 
-The Immersive Armorer's rod, capacitor cells and chemical in `rounds/` stay 64x64 and have no icon of their own
-(drawn by `art/labels/ArmorerAmmo.java`).
+The Immersive Armorer's other ammo is made the same way (`calibers.armorer_items`), in an industrial IE style, its
+sprite and icon the same image: `round_cut_steel_rod.png` (a steel bar with chamfered cut ends), the three capacitor
+cells (aluminium cans with two coloured bands, red burst, blue stream, orange high power, between copper caps, with a
+brass terminal) and `round_chemical.png` (an aluminium canister with a brown fuel band and a dark screw cap).
 
 ## Calibers
 

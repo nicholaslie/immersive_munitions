@@ -16,6 +16,9 @@ RAMPS = {k:[hexc(c) for c in v] for k,v in {
  'plastic':['#2a2b2e','#45474c','#64676d','#878a91','#a9acb2','#c8cacf','#e2e3e6','#f7f7f8'],   # the 12 gauge's shot cup
  'lead'  :['#1a1c21','#22252d','#2b2e38','#373b47','#474c5c','#5c6277','#6b728a','#7a829b'],   # IE's lead (its nugget and ingot)
  'khaki' :['#231c12','#3a2f1e','#54452c','#6f5c3b','#8c7650','#a99268','#c6b088','#e2d2b0'],   # the RPG round's paper booster
+ 'blue'  :['#0b1a33','#132a52','#1c3d75','#265298','#3569b8','#4f86d1','#7aa7e6','#b3cdf5'],   # the stream capacitor cell's bands
+ 'orange':['#3a1a05','#5e2b08','#87400c','#ad5612','#d06e1a','#ea8b2e','#f7ad5c','#ffd49a'],   # the high power capacitor cell's bands
+ 'brown' :['#1a0f07','#2c1a0c','#432812','#5b3719','#744722','#8f5a2d','#ab723f','#c99059'],   # the chemical's fuel band
 }.items()}
 MATS = list(RAMPS)
 
