@@ -1,6 +1,7 @@
 package dev.immersive_munitions.registry;
 
 import dev.immersive_munitions.ImmersiveMunitions;
+import dev.immersive_munitions.compat.ZeroContactCompat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -53,6 +54,18 @@ public final class AmmoComponentItems {
         }
         EMPTY_CASINGS.put(RPG, register("empty_casing_" + RPG));
         PROJECTILES.put(RPG, register("projectile_" + RPG));
+    }
+
+    /**
+     * Zero Contact's ammo variants (ZeroContactCompat): a projectile each, keyed by variant ("9x19ap"), which the
+     * Ammunition Assembler seats in the plain caliber's casing. Registered with or without Zero Contact (so worlds
+     * keep them), and hidden without it.
+     */
+    public static final Map<String, RegistryObject<Item>> ZERO_CONTACT_PROJECTILES = new LinkedHashMap<>();
+
+    static {
+        for (ZeroContactCompat.Variant v : ZeroContactCompat.VARIANTS)
+            ZERO_CONTACT_PROJECTILES.put(v.id(), register("projectile_" + v.id()));
     }
 
     /** The Immersive Armorer's flammable chemical comes in this, filled in the Bottling Machine (ArmorerCompat). */

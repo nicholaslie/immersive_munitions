@@ -30,7 +30,7 @@ CAL = {
  "30_06":   S(63.3,84.8,12.0,1.3,(10.8,1.2),11.9,11.2,47.0,53.5,8.7,7.82,31,"spitzer"),
  "762x54":  S(53.7,77.0,14.5,1.6,None,12.4,11.8,39.0,45.0,8.7,7.92,31,"spitzer"),
  "338":     S(69.2,93.5,14.9,1.6,(13.5,1.4),14.9,14.6,49.0,61.0,9.3,8.6,36,"spitzer"),
- "50bmg":   S(99.1,138.7,20.4,2.0,(18.5,1.6),20.4,18.0,71.0,86.0,14.6,12.9,55,"spitzer",tip=0.16),
+ "50bmg":   S(99.1,138.7,20.4,2.0,(18.5,1.6),20.4,18.0,71.0,86.0,14.6,12.9,55,"spitzer"),
  # Immersive Armorer gun pack (ammo ids in the immersive_armorer namespace)
  "454_casul": S(35.1,44.8,13.0,1.4,None,12.1,12.0,35.1,35.1,12.0,11.5,18,"flat"),          # .454 Casull, revolver
  "ap_ammo":   S(51.2,71.1,12.0,1.3,(10.8,1.2),11.9,11.5,36.0,43.5,8.7,7.82,32,"spitzer",tip=0.12),  # 7.62x51 AP, black tip
@@ -108,7 +108,8 @@ def shotgun_obj(loaded,plastic='red',scale=1.0):
     if loaded: pts+=[(H-0.7,hull_r*0.93),(H,hull_r*0.80)]
     else: pts+=[(H,hull_r)]
     zones=[(0,head_h,'brass'),(head_h+0.01,H+1,plastic)]
-    return Obj(pts,zones,wall=0 if loaded else 1.5*0.9+0.2,floor=head_h*0.85,crimp=loaded,scale=scale)
+    o=Obj(pts,zones,wall=0 if loaded else 1.5*0.9+0.2,floor=head_h*0.85,crimp=loaded,scale=scale)
+    o.flutes=plastic; return o
 def build_shell12(loaded,plastic='red'): return lambda scale:shotgun_obj(loaded,plastic,scale)
 
 def grenade_obj(kind,scale=1.0):
@@ -165,8 +166,9 @@ def cartridge_set(name, shank=True):
         return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
     return b
 
-def grenade_set(shank=True):
-    """40mm: aluminium case, olive grenade with a copper driving band. Its base sits SH px inside the case."""
+def grenade_set(shank=True, warhead='olive'):
+    """40mm: aluminium case, olive grenade (or `warhead`) with a copper driving band. Its base sits SH px inside
+    the case."""
     k=0.60; rim_r=41*k/2; body_r=39.5*k/2; Lc=46*k; OAL=99*k; R=body_r-WALL
     case=[(0,rim_r-0.9),(0.9,rim_r),(max(3*k,2.0),rim_r),(max(3*k,2.0)+0.01,body_r),(Lc,body_r)]
     band_a=Lc+3*k; band_b=Lc+9*k; sh=12*k if shank else 0.0
@@ -175,7 +177,7 @@ def grenade_set(shank=True):
         for i in range(1,18):
             t=i/17; pts.append((band_b+(OAL-band_b)*t,max(R*math.sqrt(max(1-t**2.0,0)),R*0.16)))
         return pts
-    def zones(d=0): return [(0,band_a+d,'olive'),(band_a+d,band_b+d,'copper'),(band_b+d,OAL+d+1,'olive')]
+    def zones(d=0): return [(0,band_a+d,warhead),(band_a+d,band_b+d,'copper'),(band_b+d,OAL+d+1,warhead)]
     def b(scale):
         rnd=Obj(case+[(Lc+0.02,R)]+proj(Lc+0.02)[2:],[(0,Lc+0.01,'alu')]+[(max(a,Lc+0.01),bb,m) for a,bb,m in zones()],scale=scale,center=OAL)
         cas=Obj(case,[(0,Lc,'alu')],wall=WALL,floor=3,scale=scale,center=OAL)
@@ -188,16 +190,25 @@ class ShotColumn:
     """The 12 gauge's projectile, exactly the hull's inner width R, lead pellets in layers of three (pre-scale px).
     style: 'petal'  white shot cup with four slits down its sides showing the lead, pellets level with the rim
            'stack'  a short white wad at the bottom with bare buckshot stacked above it
-           'heap'   a red cup matching the hull, pellets heaped above the rim in a mound"""
-    def __init__(self, base, R, height, center, scale=1.0, style='petal', cup_wall=0.8, pellet_r=2.6, wad=6.0):
-        s=scale; self.C=center*s; self.wall=0.0; self.crimp=False; self.style=style
+           'heap'   a red cup matching the hull, pellets heaped above the rim in a mound
+           'slug'   a white wad at the bottom and a ribbed lead Foster slug above it, its domed top level with the rim
+           'darts'  a white wad at the bottom and a bundle of pointed steel flechettes standing on it
+    shot: the pellets' ramp (lead; Zero Contact's dragon's breath fills the cup with something else)"""
+    def __init__(self, base, R, height, center, scale=1.0, style='petal', cup_wall=0.8, pellet_r=2.6, wad=6.0, shot='lead'):
+        s=scale; self.C=center*s; self.wall=0.0; self.crimp=False; self.style=style; self.shot=shot
         self.base=base*s; self.R=R*s; self.top=(base+height)*s; self.H=self.top; self.cw=cup_wall*s
         self.wad=self.base+wad*s; self.cupmat='red' if style=='heap' else 'plastic'
         r=pellet_r*s; self.pr=r
         ring=(R*s-r-0.1*s) if style=='stack' else (R*s-self.cw-r-0.1*s)
         floor=self.wad if style=='stack' else self.base+self.cw
-        y={'petal':self.top-0.9*r,'stack':self.top-r,'heap':self.top+0.35*r}[style]
+        y={'petal':self.top-0.9*r,'stack':self.top-r,'heap':self.top+0.35*r}.get(style,self.top)
         self.pellets=[(0.0,self.top+1.05*r,0.0)] if style=='heap' else []   # the mound's crown
+        self.darts=[]
+        if style=='darts':                                 # a centre dart and a ring of six (x, z, radius)
+            dr=0.75*s; ring=R*s-dr-0.25*s
+            self.darts=[(0.0,0.0,dr)]+[(ring*math.cos(math.radians(30+60*i)),ring*math.sin(math.radians(30+60*i)),dr) for i in range(6)]
+            self.pellets=[]; return
+        if style=='slug': return
         k=0
         while y-r>floor-0.3*r:                             # layers from the top down, each turned 60 degrees
             for i in range(3):
@@ -206,7 +217,7 @@ class ShotColumn:
             y-=1.55*r; k+=1
     def _cup(self,X,Yo,Z):
         rho=np.hypot(X,Z)
-        if self.style=='stack':                            # the wad: a solid disc
+        if self.style in ('stack','slug','darts'):                            # the wad: a solid disc
             return np.maximum(np.maximum(rho-self.R,self.base-Yo),Yo-self.wad)
         outer=np.maximum(np.maximum(rho-self.R,self.base-Yo),Yo-self.top)
         inner=np.maximum(rho-(self.R-self.cw),self.base+self.cw-Yo)
@@ -217,6 +228,18 @@ class ShotColumn:
             d=np.maximum(d,-slit)
         return d
     def _shot(self,X,Yo,Z):
+        if self.style=='slug':                             # domed cylinder with eight shallow ribs' grooves
+            rho=np.hypot(X,Z); dome=0.45*self.R; yd=self.top-dome
+            rs=np.where(Yo<yd,self.R,self.R*np.sqrt(np.clip(1-((Yo-yd)/dome)**2,0,1)))
+            a=np.mod(np.arctan2(Z,X),math.pi/4)-math.pi/8
+            groove=(np.abs(a)<0.09)&(Yo<yd)&(Yo>self.wad+0.8*self.pr)
+            return np.maximum.reduce([rho-rs+np.where(groove,0.45*self.pr,0.0),self.wad-Yo,Yo-self.top])
+        if self.style=='darts':                            # thin rods, pointed over their top quarter
+            d=np.full(np.shape(X),1e9); tip=0.28*(self.top-self.wad); yt=self.top-tip
+            for px,pz,dr in self.darts:
+                r=np.where(Yo<yt,dr,dr*np.clip((self.top-Yo)/tip,0,1))
+                d=np.minimum(d,np.maximum.reduce([np.hypot(X-px,Z-pz)-r,self.wad-Yo,Yo-self.top]))
+            return d
         d=np.full(np.shape(X),1e9)
         for px,py,pz in self.pellets: d=np.minimum(d,np.sqrt((X-px)**2+(Yo-py)**2+(Z-pz)**2)-self.pr)
         return d
@@ -226,9 +249,9 @@ class ShotColumn:
     def mat_xyz(self,X,Y,Z):
         Yo=Y+self.C/2
         lead=self._shot(X,Yo,Z)<self._cup(X,Yo,Z)+0.05
-        return np.where(lead,MATS.index('lead'),MATS.index(self.cupmat))
+        return np.where(lead,MATS.index(self.shot),MATS.index(self.cupmat))
 
-def shell_set(plastic='red', style='petal'):
+def shell_set(plastic='red', style='petal', shot='lead'):
     """12 gauge: crimped round, open hull, and the shot column (the hull's inner width): under the crimp in the
     round, resting in the hull's mouth when seated."""
     k=0.88; H=70*k; hull_r=18.4*k/2; wall=1.5*0.9+0.2; col=22.0
@@ -236,8 +259,8 @@ def shell_set(plastic='red', style='petal'):
         rnd=shotgun_obj(True,plastic,scale); cas=shotgun_obj(False,plastic,scale)
         rnd.C=cas.C=rnd.H
         base=H-1.6-col
-        prj=ShotColumn(base,hull_r-wall,col,H,scale,style)
-        seat=ShotColumn(H,hull_r-wall,col,H,scale,style)
+        prj=ShotColumn(base,hull_r-wall,col,H,scale,style,shot=shot)
+        seat=ShotColumn(H,hull_r-wall,col,H,scale,style,shot=shot)
         return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
     return b
 

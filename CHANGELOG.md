@@ -6,23 +6,49 @@ Changes since the last release. The next version number follows from them: anyth
 
 ### Added
 
-- RPG-7 rounds can be made again, built like a cartridge: an RPG-7 Booster Tube (3 paper and a steel plate) and an RPG-7 Rocket (2 steel plates, a copper plate, an Iron Mechanical Component and gunpowder) on the Grenade Projectiles blueprint, then the Ammunition Assembler fills the booster with gunpowder and seats the rocket.
-- Empty Fuel Canister (2 aluminium plates and a steel plate, 4 at a time), for the Immersive Armorer's flammable chemical.
-- A Sphalerite mineral vein for IE's Excavator, in the Overworld: mostly zinc ore, with lead, sulfur and silver. It's left out when Immersive Geology is installed, which has zinc veins of its own.
+- **Zero Contact support.** Each of Zero Contact's 55 ammo variants (AP, tracer, hollow point, soft point, the 12 gauge slug, flechette and dragon's breath, the 40mm incendiary and smoke grenades, and the rest) has a projectile of its own, made on six new variant blueprints named by caliber (9mm & .45 ACP, 5.56 & 5.7, 5.45 & 5.8, 7.62x39 & 7.62x54R, .308 & .338, and .50 BMG, Shotgun & Grenade). Each recipe is built like the real bullet:
+  - ball rounds: a gilding metal (brass), steel or copper-clad steel jacket instead of the default's copper;
+  - armour-piercing: a steel wire core, a hardened steel rod, or carbide (steel rod and coke dust);
+  - M855 a steel tip on lead; M855A1 and M80A1 a copper slug with a steel tip;
+  - tracers glowstone, incendiaries blaze powder;
+  - hollow points and subsonics more lead, soft points a lead nugget nose, RIP and TAC-X solid copper.
+
+  The Ammunition Assembler seats a variant projectile in the plain caliber's casing to make that variant: the projectile in its hopper decides which round a casing becomes. Without Zero Contact, all of it is hidden and its recipes don't load.
+- **Zero Contact's Workbench ammo recipes are removed** (config `recipes.remove_zerocontact_ammo_recipes`, on by default; needs a restart), so its ammo comes from IE. Its armour and gear recipes stay.
+- **One ammo colour code** for every nation's rounds, since they're all made in the same factory. Default rounds carry no paint.
+  - Tip, the core: none for lead, green a steel tip, black a steel core, blue a hardened steel rod, violet carbide, orange incendiary.
+  - Ring, the function: red tracer, white subsonic.
+  - The jacket shows its metal: copper, gilding metal, copper-clad steel, steel, or polished solid copper.
+
+  With the icon pack on, Zero Contact's own rounds use this art too.
+- **Immersive Armorer with Zero Contact** (on by default when both are installed, config section `armorer_zerocontact`):
+  - the pack's guns fire standard ammo where there is an equivalent, so Zero Contact's variants fit them: the assault rifle takes .308 instead of AP Ammo, the "Brake" revolver .357 Magnum and the "Legend" pistol .45 ACP instead of .454 Casull. AP Ammo and .454 Casull are then hidden with our parts for them;
+  - its other ammo (20mm, steel rod, capacitor cells, chemical) gets Zero Contact stats, so Zero Contact armour stops it and takes damage from it. Each keeps its gun's own bullet, explosions and ignition included.
+- **Zero Contact stats for TaCZ's 5.45x39, .300 BLK, 7.92x57 and 40mm** (config `zerocontact.default_round_stats`, on by default). Zero Contact's armour used to ignore these default rounds; they now get stats in line with their neighbours, and the 40mm keeps its explosion. If Zero Contact adds its own, its stats win. All these values are in `zerocontact_ammo.tsv`.
+- **Hand-loading for the early game.** Every round the Ammunition Assembler makes can also be crafted at a crafting table or IE's Engineer's Crafting Table from its casing, projectile and 1 gunpowder, the same cost as the assembler. That includes the RPG-7, the Immersive Armorer's rounds and, with Zero Contact, every variant.
+- **RPG-7 rounds** can be made again, built like a cartridge: an RPG-7 Booster Tube (3 paper and a steel plate) and an RPG-7 Rocket (2 steel plates, a copper plate, an Iron Mechanical Component and gunpowder) from the Heavy Projectiles blueprint, put together in the Ammunition Assembler.
+- **Empty Fuel Canister** (2 aluminium plates and a steel plate, 4 at a time), for the Immersive Armorer's flammable chemical.
+- **A Sphalerite mineral vein** for IE's Excavator, in the Overworld: mostly zinc ore, with lead, sulfur and silver. It's left out when Immersive Geology is installed, which has zinc veins of its own.
+- **Engineer's Manual entries** in a new Munitions section: Making Ammunition, a short guide from ore to rounds, and the Ammunition Assembler, with a 3D view of its structure and how to feed it.
 
 ### Changed
 
-- The Immersive Armorer's capacitor cells follow IE's three wire voltages, each wound into an aluminium can: burst (copper wire, 2 redstone, 4 cells), stream (electrum wire, an electronic component, 2 redstone, 4 cells) and high power (steel wire, a vacuum tube, 3 redstone, 2 cells). Their blueprint is now called Special Ammunition and also makes the fuel canister.
-- The Immersive Armorer's flammable chemical is an Empty Fuel Canister filled in the Bottling Machine, one per canister; better fuels go further: creosote 250 mB, ethanol 200, biodiesel 125, and with Immersive Petroleum diesel 125, gasoline 100 and napalm 50.
-- The 12 gauge's shot cup now drops into the hull on the Ammunition Assembler's belt, like the bullets.
-- Redrawn ammunition art at 128x128: every caliber's casing, projectile and finished round now come from one shape, so they line up exactly. On the Ammunition Assembler's belt the projectile drops into the casing's opening and the press seats it into the finished round.
-- Casings, projectiles and rounds now have full-size inventory icons, with a bigger caliber label. Each icon sits below its label, so its whole outline shows.
-- The Ammunition Assembler's projectile screen shows the loaded projectile at the same size for every caliber.
-- The 12 gauge hull is red again, with a clearer crimp, and its projectile is now a shot cup full of lead buckshot.
-- The 20mm is drawn as a conventional 20x102 cannon round with an olive high-explosive shell.
-- The AP round's black paint covers only its tip.
-- The RPG-7 round's icon is redrawn at 128x128 as a loaded PG-7V: olive warhead, grey motor and the paper booster charge with its fins folded.
-- The Immersive Armorer's cut steel rod, capacitor cells and flammable chemical are redrawn at 128x128 to match the rest of the ammo: a steel bar, banded aluminium cells with copper caps (red burst, blue stream, orange high power), and an aluminium fuel canister.
+- **Fewer blueprints**, none holding more than 11 recipes:
+  - casing molds are crafted at a crafting table from 3 steel plates, a wire cutter (which takes damage and is kept) and one of that caliber's projectiles, so the mold blueprints are gone;
+  - the projectile blueprints are Pistol (now with .454 Casull), Rifle, Heavy (now with the 12 gauge, 40mm, 20mm, AP Ammo and the RPG-7's parts) and Special Ammunition. The Shotgun, Grenade and Immersive Armorer blueprints are gone;
+  - the Gunsmith sells the projectile blueprints, and at Master level the Zero Contact variant blueprints.
+
+  Blueprints already crafted for removed categories no longer work; craft the new ones.
+- **The Immersive Armorer's capacitor cells** follow IE's three wire voltages, each wound into an aluminium can: burst (copper wire, 2 redstone, 4 cells), stream (electrum wire, an electronic component, 2 redstone, 4 cells) and high power (steel wire, a vacuum tube, 3 redstone, 2 cells). Their blueprint is now called Special Ammunition and also makes the fuel canister.
+- **The Immersive Armorer's flammable chemical** is an Empty Fuel Canister filled in the Bottling Machine, one per canister. Better fuels go further: creosote 250 mB, ethanol 200, biodiesel 125, and with Immersive Petroleum diesel 125, gasoline 100 and napalm 50.
+- **All ammunition art redrawn at 128x128.** Every caliber's casing, projectile and finished round come from one shape, so they line up exactly: on the Ammunition Assembler's belt the projectile drops into the casing's opening and the press seats it.
+  - Casings, projectiles and rounds have full-size inventory icons with a bigger caliber label, each icon below its label so its whole outline shows.
+  - The 12 gauge has a red hull with a clearer crimp, and its projectile is a shot cup full of lead buckshot, which rests in the hull's mouth on the belt like the bullets.
+  - The 20mm is a conventional 20x102 cannon round with an olive high-explosive shell.
+  - The RPG-7 round is a loaded PG-7V: olive warhead, grey motor and the paper booster charge with its fins folded.
+  - The Immersive Armorer's cut steel rod, capacitor cells and flammable chemical match the rest: a steel bar, banded aluminium cells with copper caps (red burst, blue stream, orange high power), and an aluminium fuel canister.
+  - Paint follows the colour code: the .50 BMG lost its black tip, and the AP round's black paint covers only its tip.
+- **The Ammunition Assembler's projectile screen** shows the loaded projectile at the same size for every caliber.
 
 ### Fixed
 

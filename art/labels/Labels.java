@@ -56,6 +56,10 @@ public class Labels {
         g('T', "###", ".#.", ".#.", ".#.", ".#.", ".#.", ".#.");
         g('H', "#..#", "#..#", "#..#", "####", "#..#", "#..#", "#..#");
         g('N', "#..#", "##.#", "##.#", "#.##", "#.##", "#..#", "#..#");
+        g('F', "####", "#...", "#...", "###.", "#...", "#...", "#...");
+        g('J', "...#", "...#", "...#", "...#", "...#", "#..#", ".##.");
+        g('V', "#..#", "#..#", "#..#", "#..#", "#..#", ".##.", ".##.");
+        g('X', "#..#", "#..#", ".##.", ".##.", ".##.", "#..#", "#..#");
     }
     static int textWidth(String s) {
         int w = 0;
@@ -136,6 +140,7 @@ public class Labels {
     static final String TEX = "src/main/resources/assets/immersive_munitions/textures/item/";
     static final String MODELS = "src/main/resources/assets/immersive_munitions/models/item/";
     static final String PACK = "src/main/resources/resourcepacks/immersive_munitions_ammo/assets/";
+    static final String VARIANTS = "src/main/resources/assets/immersive_munitions/zerocontact_variants.tsv";
     static String slot(Cal c) { return PACK + c.ns() + "/textures/ammo/slot/" + c.id() + ".png"; }
 
     static BufferedImage read(String p) throws Exception { return ImageIO.read(new File(p)); }
@@ -158,7 +163,7 @@ public class Labels {
                               BufferedImage icon, boolean screen) throws Exception {
         BufferedImage labeled = stamp(icon, c);
         String item = itemPrefix + c.id(), tex = texPrefix + c.id();
-        if (!c.armorer() && !new File(MODELS + item + ".json").exists()) return labeled;
+        if (c.ns().equals("tacz") && !new File(MODELS + item + ".json").exists()) return labeled;
         write(labeled, TEX + texDir + tex + ".png", false);
         write(plain, TEX + texDir + "unlabeled/" + tex + ".png", false);
         writeModel(MODELS + item + ".json", texDir + "unlabeled/" + tex);
@@ -216,6 +221,28 @@ public class Labels {
                 }
             }
             previewRows.add(new BufferedImage[]{round, casing, bullet, mold});
+        }
+        // Zero Contact's ammo variants (zerocontact_variants.tsv): the variant's code as its label, in its caliber's
+        // colour. Our projectile item, like a caliber's; and for the variant's own item (zerocontact:<variant>) the plain
+        // round (models/item/zerocontact/) and the labeled icon (models/item/zerocontact/labeled/), which
+        // client/ZeroContactModels swaps in while our icon pack is on
+        Map<String, String> catOf = new HashMap<>();
+        for (Cal c : CALS) catOf.put(c.id(), c.cat());
+        for (String line : java.nio.file.Files.readAllLines(new File(VARIANTS).toPath())) {
+            if (line.isBlank() || line.startsWith("#")) continue;
+            String[] f = line.split("\t");
+            Cal c = new Cal(f[0], f[2], catOf.get(f[1]), "zerocontact");
+            BufferedImage bulletIcon = icon("bullets", "bullet_" + c.id()), roundIcon = icon("rounds", "round_" + c.id());
+            checkClear(bulletIcon, c, "projectile");
+            checkClear(roundIcon, c, "round");
+            BufferedImage bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_",
+                    read("art/sprites/bullets/bullet_" + c.id() + ".png"), bulletIcon, true);
+            BufferedImage round = stamp(roundIcon, c);
+            write(read("art/sprites/rounds/round_" + c.id() + ".png"), TEX + "ammo/zerocontact/round_" + c.id() + ".png", false);
+            write(round, TEX + "ammo/zerocontact/labeled/round_" + c.id() + ".png", false);
+            writeModel(MODELS + "zerocontact/" + c.id() + ".json", "ammo/zerocontact/round_" + c.id());
+            writeModel(MODELS + "zerocontact/labeled/" + c.id() + ".json", "ammo/zerocontact/labeled/round_" + c.id());
+            previewRows.add(new BufferedImage[]{round, null, bullet, null});
         }
         // plain items with no caliber label (the empty fuel canister): their icon, and a model for it
         File[] plainItems = new File("art/sprites/icons/items").listFiles((d, name) -> name.endsWith(".png"));

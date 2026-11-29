@@ -5,6 +5,7 @@ import dev.immersive_munitions.Config;
 import dev.immersive_munitions.compat.ArmorerCompat;
 import dev.immersive_munitions.compat.MaterialCompat;
 import dev.immersive_munitions.compat.RemovedRecipes;
+import dev.immersive_munitions.compat.ZeroContactCompat;
 import dev.immersive_munitions.crafting.AmmoAssemblyRecipe;
 import dev.immersive_munitions.registry.ModMultiblocks;
 import mezz.jei.api.IModPlugin;
@@ -53,14 +54,16 @@ public class ImmersiveMunitionsJei implements IModPlugin {
 
     // hides our zinc and brass items that Create or Immersive Geology already provide (MaterialCompat), and IE's
     // guns and their ammo when their recipes are switched off (RemovedRecipes), and the Immersive Armorer parts when
-    // that gun pack isn't installed (ArmorerCompat)
+    // that gun pack isn't installed (ArmorerCompat), and the Zero Contact parts without that mod (ZeroContactCompat)
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         var ingredients = runtime.getIngredientManager();
         boolean ieWeapons = Config.REMOVE_IE_WEAPONS.get(), noArmorer = !ArmorerCompat.packLoaded(true);
+        boolean noZeroContact = !ZeroContactCompat.loaded();
         List<ItemStack> hidden = ingredients.getAllIngredients(VanillaTypes.ITEM_STACK).stream()
                 .filter(stack -> MaterialCompat.isHidden(stack.getItem()) || (ieWeapons && RemovedRecipes.isIeWeaponStack(stack))
-                        || (noArmorer && ArmorerCompat.isArmorerStack(stack)))
+                        || (noArmorer && ArmorerCompat.isArmorerStack(stack)) || ArmorerCompat.isReplacedStack(stack)
+                        || (noZeroContact && ZeroContactCompat.isZeroContactStack(stack)))
                 .toList();
         if (!hidden.isEmpty()) ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hidden);
     }

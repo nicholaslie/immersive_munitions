@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:blueprint",
-  "category": "immersive_armorer_projectiles",
+  "category": "heavy_projectiles",
   "inputs": [
     {"tag": "forge:plates/steel"},
     {"tag": "forge:plates/copper"},

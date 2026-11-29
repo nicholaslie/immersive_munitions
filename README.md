@@ -65,7 +65,7 @@ From the repo root:
 
 - `java art/materials/Materials.java` redraws the zinc and brass textures from IE's metal art, in this mod's palettes.
 - `python tools/gen_resources.py` rebuilds the zinc/brass models, tags, loot tables, recipes and worldgen.
-- `java tools/CasingRecipes.java` rebuilds the casing recipes (metal press, casing mold blueprints).
+- `java tools/CasingRecipes.java` rebuilds the cartridge part recipes (metal press casings, crafted molds, projectile blueprints).
 
 ## Credits and license
 

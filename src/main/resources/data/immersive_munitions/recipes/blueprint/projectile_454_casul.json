@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:blueprint",
-  "category": "immersive_armorer_projectiles",
+  "category": "pistol_projectiles",
   "inputs": [
     {"tag": "forge:plates/copper"},
     {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}

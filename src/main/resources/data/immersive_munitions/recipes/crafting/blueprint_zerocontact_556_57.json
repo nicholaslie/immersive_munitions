@@ -1,0 +1,13 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {"tag": "forge:plates/lead"},
+    "d": {"tag": "forge:dyes/blue"},
+    "p": {"item": "minecraft:paper"}
+  },
+  "pattern": ["B B", "ddd", "ppp"],
+  "result": {"item": "immersiveengineering:blueprint", "nbt": {"blueprint": "zerocontact_556_57"}},
+  "show_notification": true
+}

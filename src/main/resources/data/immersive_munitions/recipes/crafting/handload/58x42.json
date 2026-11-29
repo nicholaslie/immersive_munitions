@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_58x42"},
+    {"item": "immersive_munitions:projectile_58x42"},
+    {"tag": "forge:gunpowder"}
+  ],
+  "result": {"item": "tacz:ammo", "count": 1, "nbt": "{AmmoId:\"tacz:58x42\"}"}
+}

@@ -1,0 +1,10 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_308_338",
+  "inputs": [
+    {"tag": "forge:plates/steel"},
+    {"tag": "forge:wires/lead"}
+  ],
+  "result": {"item": "immersive_munitions:projectile_308_un", "count": 1}
+}

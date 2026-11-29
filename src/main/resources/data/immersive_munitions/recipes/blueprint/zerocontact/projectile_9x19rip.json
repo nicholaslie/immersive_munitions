@@ -1,0 +1,9 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_9mm_45acp",
+  "inputs": [
+    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2}
+  ],
+  "result": {"item": "immersive_munitions:projectile_9x19rip", "count": 2}
+}

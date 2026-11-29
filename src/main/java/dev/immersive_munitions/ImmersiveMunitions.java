@@ -2,6 +2,7 @@ package dev.immersive_munitions;
 
 import dev.immersive_munitions.compat.MaterialCompat;
 import dev.immersive_munitions.compat.RemovedWeaponLoot;
+import dev.immersive_munitions.compat.ZeroContactCompat;
 import dev.immersive_munitions.registry.AmmoComponentItems;
 import dev.immersive_munitions.registry.CreativeIconItems;
 import dev.immersive_munitions.registry.ModBlocks;
@@ -23,6 +24,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(ImmersiveMunitions.MODID)
 public class ImmersiveMunitions {
     public static final String MODID = "immersive_munitions";
+    public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public ImmersiveMunitions(FMLJavaModLoadingContext context) {
         IEventBus bus = context.getModEventBus();
@@ -50,5 +52,6 @@ public class ImmersiveMunitions {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(ModMultiblocks::registerStructures);
         event.enqueueWork(MaterialCompat::preferOtherMods);   // after IE's config has loaded
+        event.enqueueWork(ZeroContactCompat::removeWorkbenchAmmo);   // its Workbench list loaded with its items
     }
 }

@@ -1,0 +1,11 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_40mm"},
+    {"item": "immersive_munitions:projectile_40mm_smoke"},
+    {"tag": "forge:gunpowder"}
+  ],
+  "result": {"item": "zerocontact:40mm_smoke", "count": 1}
+}

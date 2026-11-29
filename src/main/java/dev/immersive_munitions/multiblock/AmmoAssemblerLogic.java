@@ -470,7 +470,8 @@ public class AmmoAssemblerLogic implements IMultiblockLogic<AmmoAssemblerLogic.S
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             Level world = level.get();
             if (world == null || stack.isEmpty()) return stack;
-            AmmoAssemblyRecipe recipe = AmmoAssemblyRecipe.findForCasing(world, stack);
+            // the loaded projectile picks the round: a plain caliber's, or one of Zero Contact's variants on that casing
+            AmmoAssemblyRecipe recipe = AmmoAssemblyRecipe.findForCasing(world, stack, state.projectiles.getStackInSlot(0));
             if (recipe == null) return stack;
 
             ItemStack one = stack.copyWithCount(1);

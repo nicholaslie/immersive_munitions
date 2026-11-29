@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:blueprint",
-  "category": "grenade_projectiles",
+  "category": "heavy_projectiles",
   "inputs": [
     {"base_ingredient": {"item": "minecraft:paper"}, "count": 3},
     {"tag": "forge:plates/steel"}

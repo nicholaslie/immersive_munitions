@@ -74,7 +74,7 @@ public final class LabeledItemModels {
         }
     }
 
-    private static final class GuiSwap extends BakedModelWrapper<BakedModel> {
+    static final class GuiSwap extends BakedModelWrapper<BakedModel> {
         private final BakedModel gui;
 
         GuiSwap(BakedModel plain, BakedModel gui) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"tag": "forge:plates/steel"},
+    {"tag": "forge:plates/steel"},
+    {"tag": "forge:plates/steel"},
+    {"item": "immersiveengineering:wirecutter"},
+    {"item": "immersive_munitions:projectile_20mm"}
+  ],
+  "result": {"item": "immersive_munitions:mold_casing_20mm", "count": 1}
+}

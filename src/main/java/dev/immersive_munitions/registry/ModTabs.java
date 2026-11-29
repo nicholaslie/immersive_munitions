@@ -2,7 +2,9 @@ package dev.immersive_munitions.registry;
 
 import dev.immersive_munitions.ImmersiveMunitions;
 import dev.immersive_munitions.compat.ArmorerCompat;
+import dev.immersive_munitions.compat.ArmorerZeroContact;
 import dev.immersive_munitions.compat.MaterialCompat;
+import dev.immersive_munitions.compat.ZeroContactCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -15,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * One creative tab split into sections. The tab only shows the selected section;
@@ -71,14 +74,20 @@ public final class ModTabs {
                 addParts(AmmoComponentItems.EMPTY_CASINGS, out);
                 if (ArmorerCompat.packLoaded(true)) out.add(new ItemStack(AmmoComponentItems.EMPTY_FUEL_CANISTER.get()));
             }
-            case PROJECTILES -> addParts(AmmoComponentItems.PROJECTILES, out);
+            case PROJECTILES -> {
+                addParts(AmmoComponentItems.PROJECTILES, out);
+                if (ZeroContactCompat.loaded())    // Zero Contact's ammo variants, after the plain calibers
+                    AmmoComponentItems.ZERO_CONTACT_PROJECTILES.values().forEach(item -> out.add(new ItemStack(item.get())));
+            }
         }
     }
 
     // a gun pack's parts only show when that pack is installed (ArmorerCompat)
     private static void addParts(Map<String, RegistryObject<Item>> parts, Collection<ItemStack> out) {
         boolean armorer = ArmorerCompat.packLoaded(true);
+        Set<String> replaced = ArmorerZeroContact.replacedAmmo();   // ammo the pack's guns don't fire with Zero Contact
         parts.forEach((caliber, item) -> {
+            if (replaced.contains(caliber)) return;
             if (armorer || !AmmoComponentItems.ARMORER_CALIBERS.contains(caliber)) out.add(new ItemStack(item.get()));
         });
     }

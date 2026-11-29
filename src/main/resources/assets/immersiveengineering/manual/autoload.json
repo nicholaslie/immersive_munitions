@@ -1,0 +1,10 @@
+{
+  "autoload_priority": 3,
+  "immersive_munitions:munitions": {
+    "category_weight": 110,
+    "entry_list": [
+      "immersive_munitions:making_ammunition",
+      "immersive_munitions:ammo_assembler"
+    ]
+  }
+}

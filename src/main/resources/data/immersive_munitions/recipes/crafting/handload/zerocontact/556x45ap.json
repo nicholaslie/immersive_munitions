@@ -1,0 +1,11 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_556x45"},
+    {"item": "immersive_munitions:projectile_556x45ap"},
+    {"tag": "forge:gunpowder"}
+  ],
+  "result": {"item": "zerocontact:556x45ap", "count": 1}
+}

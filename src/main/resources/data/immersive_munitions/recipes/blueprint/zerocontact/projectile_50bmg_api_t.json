@@ -1,0 +1,12 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_50bmg_12g_40mm",
+  "inputs": [
+    {"tag": "forge:plates/copper"},
+    {"base_ingredient": {"tag": "forge:wires/steel"}, "count": 2},
+    {"item": "minecraft:blaze_powder"},
+    {"tag": "forge:dusts/glowstone"}
+  ],
+  "result": {"item": "immersive_munitions:projectile_50bmg_api_t", "count": 1}
+}

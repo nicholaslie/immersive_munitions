@@ -1,0 +1,10 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_545_58",
+  "inputs": [
+    {"tag": "forge:plates/brass"},
+    {"tag": "forge:wires/lead"}
+  ],
+  "result": {"item": "immersive_munitions:projectile_58x42dbx95", "count": 1}
+}

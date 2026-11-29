@@ -2,7 +2,7 @@
 
 Immersive Munitions is licensed under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)), except for the third-party material below, which stays under its original license.
 
-This is an unofficial addon, not made or endorsed by the authors of Immersive Engineering, Timeless and Classics Zero (TaCZ), Immersive Armorer, Immersive Farming or Immersive Geology.
+This is an unofficial addon, not made or endorsed by the authors of Immersive Engineering, Timeless and Classics Zero (TaCZ), Immersive Armorer, Zero Contact, Immersive Farming or Immersive Geology.
 
 ## Timeless and Classics Zero (TaCZ), by Serene Wave Studio / Timeless Squad
 
@@ -44,7 +44,11 @@ Source: https://github.com/Etyl/ImmersiveFarming
 
 ## Immersive Armorer, by Koei
 
-A TaCZ gun pack (CC BY-NC-ND 4.0). None of its assets or data are included. The mod refers to its ammo by id (`immersive_armorer:...`) to make it in IE's machines (`compat/ArmorerCompat.java`), and the icon pack replaces its ammo icons with this mod's own art. Without the pack installed, that support stays hidden.
+A TaCZ gun pack (CC BY-NC-ND 4.0). None of its assets or data are included. The mod refers to its ammo by id (`immersive_armorer:...`) to make it in IE's machines (`compat/ArmorerCompat.java`), and the icon pack replaces its ammo icons with this mod's own art. With Zero Contact installed, the mod changes, in memory only, which ammo one of its guns fires and gives its other ammo Zero Contact stats (`compat/ArmorerZeroContact.java`); the pack itself is never modified or redistributed. Without the pack installed, that support stays hidden.
+
+## Zero Contact
+
+A TaCZ addon (code GPLv3, assets All Rights Reserved). None of its code, assets or data are included. The mod refers to its ammo variants by item id (`zerocontact:...`, listed with their names in `zerocontact_variants.tsv`) to make them in the Ammunition Assembler, removes its Workbench's ammo recipes from the list it loads (`compat/ZeroContactCompat.java`), and with the icon pack on draws those items with this mod's own art. Without Zero Contact installed, that support stays hidden.
 
 ## Immersive Geology and Create
 
