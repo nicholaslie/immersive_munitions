@@ -300,3 +300,18 @@ def rpg_rocket(scale):
     zones=[(0,30,'khaki'),(30,32,'steel'),(32,y,'grey'),(y,y+2,'brass'),(y+2,top,'olive'),(top,top+6,'steel')]
     folded=[(4,27,4.0,lambda yy:np.full(np.shape(yy),4.75))]
     return Rocket(pts,zones,folded,scale)
+
+# ---------- Immersive Armorer's other ammo: cut steel rod, three capacitor cells, flammable chemical ----------
+def armorer_items():
+    """{ammo id: build(scale)->Obj}, in an industrial IE style: a steel bar with chamfered cut ends; capacitor cells
+    as aluminium cans with two coloured bands (red burst, blue stream, orange high power), copper end caps and a
+    brass terminal; the chemical as an aluminium canister with a brown band (the fuel) and a dark screw cap. Drawn
+    as icons (they have no casing or projectile)."""
+    rod=([(0,2.4),(1,3.2),(45,3.2),(46,2.4)],[(0,47,'grey')])
+    def cell(c):
+        pts=[(0,6.8),(0.6,7.2),(3,7.2),(3.01,6.6),(37,6.6),(37.01,7.2),(39.4,7.2),(40,6.8),(40.01,2.5),(43,2.5)]
+        return pts,[(0,3,'copper'),(3,37,'alu'),(9,13,c),(27,31,c),(37,40,'copper'),(40,44,'brass')]
+    chem=([(0,8.4),(1,9),(30,9),(33,4.5),(33.01,3.6),(38,3.6)],[(0,33,'alu'),(11,23,'brown'),(33,39,'steel')])
+    items={'cut_steel_rod':rod,'burst_capacitor':cell('red'),'stream_capacitor':cell('blue'),
+           'high_power_capacitor':cell('orange'),'chemical':chem}
+    return {k:(lambda pz:lambda s:Obj(pz[0],pz[1],scale=s))(v) for k,v in items.items()}

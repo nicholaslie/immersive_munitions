@@ -14,6 +14,7 @@ Changes since the last release. The next version number follows from them: anyth
 - The 20mm is drawn as a conventional 20x102 cannon round with an olive high-explosive shell.
 - The AP round's black paint covers only its tip.
 - The RPG-7 round's icon is redrawn at 128x128 as a loaded PG-7V: olive warhead, grey motor and the paper booster charge with its fins folded.
+- The Immersive Armorer's cut steel rod, capacitor cells and flammable chemical are redrawn at 128x128 to match the rest of the ammo: a steel bar, banded aluminium cells with copper caps (red burst, blue stream, orange high power), and an aluminium fuel canister.
 
 ### Fixed
 
