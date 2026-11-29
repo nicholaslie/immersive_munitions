@@ -19,6 +19,8 @@ Changes since the last release. The next version number follows from them: anyth
 
 ### Fixed
 
+- The 40mm casing no longer has a gold ring around its mouth, and its round no longer shows a gold line where the case meets the grenade.
+
 ## 0.5.1-beta (2026-11-28)
 
 Ammunition Assembler rendering fixes.

@@ -177,7 +177,7 @@ def grenade_set(shank=True):
         return pts
     def zones(d=0): return [(0,band_a+d,'olive'),(band_a+d,band_b+d,'copper'),(band_b+d,OAL+d+1,'olive')]
     def b(scale):
-        rnd=Obj(case+[(Lc+0.02,R)]+proj(Lc+0.02)[2:],[(0,Lc,'alu')]+[(max(a,Lc+0.01),bb,m) for a,bb,m in zones()],scale=scale,center=OAL)
+        rnd=Obj(case+[(Lc+0.02,R)]+proj(Lc+0.02)[2:],[(0,Lc+0.01,'alu')]+[(max(a,Lc+0.01),bb,m) for a,bb,m in zones()],scale=scale,center=OAL)
         cas=Obj(case,[(0,Lc,'alu')],wall=WALL,floor=3,scale=scale,center=OAL)
         prj=Obj(proj(Lc-sh),zones(),scale=scale,center=OAL)
         seat=Obj([(y+sh,r) for y,r in proj(Lc-sh)],zones(sh),scale=scale,center=OAL)
