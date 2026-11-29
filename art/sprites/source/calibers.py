@@ -266,13 +266,14 @@ class Rocket:
     """A body of revolution (pts, zones) plus four fins: thin plates at 45 degrees, from radius r_in out to
     r_out(y) between heights y0..y1, coloured fin_mat. Radii are drawn `wide` times true so the long, thin round
     reads in an inventory slot."""
-    def __init__(self, pts, zones, fins, scale=1.0, fin_mat='grey', fin_t=0.8, wide=1.8):
+    def __init__(self, pts, zones, fins, scale=1.0, fin_mat='grey', fin_t=0.8, wide=1.8, wall=0.0, floor=3.0, center=None):
         pts=[(y,r*wide) for y,r in pts]
         fins=[(y0,y1,r_in*wide,(lambda f:lambda y:f(y)*wide)(r_out)) for y0,y1,r_in,r_out in fins]
-        self.body=Obj(pts,zones,scale=scale)
+        self.body=Obj(pts,zones,wall=wall*wide,floor=floor,scale=scale,center=center)   # wall: an open tube (its bore)
         self.s=scale; self.fins=fins; self.fin_mat=fin_mat; self.t=fin_t*scale
         self.base,self.H=self.body.base,self.body.H
-        self.C=self.body.C; self.wall=0.0; self.crimp=False
+        self.C=self.body.C; self.wall=self.body.wall; self.floor=self.body.floor; self.crimp=False
+    def r_out(self,Yo): return self.body.r_out(Yo)
     def _fins(self,X,Yo,Z):
         d=np.full(np.shape(X),1e9)
         for y0,y1,r_in,r_out in self.fins:
@@ -300,6 +301,33 @@ def rpg_rocket(scale):
     zones=[(0,30,'khaki'),(30,32,'steel'),(32,y,'grey'),(y,y+2,'brass'),(y+2,top,'olive'),(top,top+6,'steel')]
     folded=[(4,27,4.0,lambda yy:np.full(np.shape(yy),4.75))]
     return Rocket(pts,zones,folded,scale)
+
+def rpg_set(shank=True):
+    """The RPG-7 round built like a cartridge, on the round's frame: the booster tube is its 'casing' (khaki paper,
+    fins folded, open at the top, its bore exactly the rocket's nozzle), the rocket its 'projectile' (nozzle, motor,
+    brass band, warhead, fuze), and the round is the loaded PG-7V (rpg_rocket). Seated, the rocket rests with its
+    nozzle in the booster's mouth; the press pushes it down by the nozzle's length."""
+    nozzle=3.0; y=52; R=4.25; top=y+34; OAL=top+5.6
+    warhead=[(y+0.01,3.6),(y+2,3.6),(y+2.01,R),(y+12,R)]+[(y+12+22*i/8,R+(1.2-R)*i/8) for i in range(1,9)] \
+            +[(top+0.01,1.0),(top+5,0.7),(top+5.6,0.35)]
+    wz=[(y,y+2,'brass'),(y+2,top,'olive'),(top,top+6,'steel')]
+    base=26.0 if shank else 30.0; sh=30.0-base
+    def rocket(d):
+        pts=[(base+d,nozzle*0.9),(base+d+0.8,nozzle),(32+d,nozzle),(32.01+d,2.6),(52+d,2.6)]+[(yy+d,r) for yy,r in warhead]
+        return pts,[(0,32+d,'steel'),(32+d,y+d,'grey')]+[(a+d,b+d,m) for a,b,m in wz]
+    folded=[(4,27,4.0,lambda yy:np.full(np.shape(yy),4.75))]
+    def b(scale):
+        rnd=rpg_rocket(scale); rnd.C=rnd.body.C=OAL*scale
+        cas=Rocket([(0,3.8),(0.8,4.2),(30,4.2)],[(0,31,'khaki')],folded,scale,wall=4.2-nozzle,center=OAL)
+        cas.C=OAL*scale
+        rp,rz=rocket(0); prj=Rocket(rp,rz,[],scale,center=OAL); prj.C=OAL*scale
+        sp,sz=rocket(sh); seat=Rocket(sp,sz,[],scale,center=OAL); seat.C=OAL*scale
+        return {'round':rnd,'casing':cas,'projectile':prj,'seated':seat}
+    return b
+
+def empty_fuel_canister(scale):
+    """The chemical's aluminium canister, empty: no fuel band (the Bottling Machine fills it)."""
+    return Obj([(0,8.4),(1,9),(30,9),(33,4.5),(33.01,3.6),(38,3.6)],[(0,33,'alu'),(33,39,'steel')],scale=scale)
 
 # ---------- Immersive Armorer's other ammo: cut steel rod, three capacitor cells, flammable chemical ----------
 def armorer_items():

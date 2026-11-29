@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  *   "ammo": "9mm",                  the TaCZ ammo id (bare: TaCZ's; or "immersive_armorer:20mm")
  *   "count": 1,                     optional
  *   "time": 60, "energy": 1200,     optional
- *   "hide_projectile": true         optional: don't draw the projectile on the casing (12g)
+ *   "hide_projectile": true         optional: don't draw the projectile on the casing
  * }
  * </pre>
  */

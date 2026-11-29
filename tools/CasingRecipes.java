@@ -146,32 +146,41 @@ public class CasingRecipes {
         if (molds != CASINGS.size() || projectiles != PROJECTILES.size())
             throw new IllegalStateException("blueprints cover " + molds + " molds and " + projectiles + " projectiles, not " + CASINGS.size());
         n += armorerAmmo();
-        System.out.println("wrote " + n + " recipes for " + CASINGS.size() + " calibers on " + 2 * GUN_TYPES.size() + " blueprints, and the Immersive Armorer ammo");
+        n += rpgParts();
+        System.out.println("wrote " + n + " recipes for " + CASINGS.size() + " calibers on " + 2 * GUN_TYPES.size() + " blueprints, the RPG-7's parts and the Immersive Armorer ammo");
     }
 
     /*
-     * The Immersive Armorer gun pack's ammo that isn't a cartridge, made in IE's machines (yields close to the pack's
-     * own gun smith recipes, which RemovedRecipes switches off). Without the pack, RemovedRecipes drops these too.
+     * The Immersive Armorer gun pack's ammo that isn't a cartridge, made in IE's machines (all automatable: the
+     * Metal Press, the Bottling Machine, and blueprints, which IE's Automated Engineer's Workbench crafts too).
+     * RemovedRecipes switches the pack's own gun smith recipes off, and without the pack drops these too.
      *   - cut steel rods (railgun): a steel rod cut down in the Metal Press with IE's rod mold, 4 per rod
-     *   - capacitor cells (rail pistols, rail SMG, plasma gun): Engineer's Workbench, on an "energy cells" blueprint
-     *     (an electron tube on top), from glass, wire and redstone
-     *   - flammable chemical (chemical thrower): a glass bottle filled in the Bottling Machine with creosote, ethanol
-     *     or biodiesel
+     *   - capacitor cells (rail pistols, rail SMG, plasma gun): Engineer's Workbench, on the "energy_cells" blueprint
+     *     (shown as Special Ammunition; an electron tube on top): an aluminium can (plate) wound with wire at one of
+     *     IE's three voltages, copper (low), electrum (medium, with an electronic component) or steel (high, with a
+     *     vacuum tube), charged with redstone
+     *   - flammable chemical (chemical thrower): an empty fuel canister (2 aluminium plates and a steel cap, on the
+     *     same blueprint) filled in the Bottling Machine. Better fuels take less per canister; Immersive Petroleum's
+     *     napalm, gasoline and diesel only load with that mod
      */
     static final String ARMORER = "immersive_armorer";
+    static final String CELLS_BLUEPRINT = "energy_cells";
     static String ammo(String id, int count) {
         return "{\"id\": \"tacz:ammo\", \"count\": %d, \"components\": {\"minecraft:custom_data\": {\"AmmoId\": \"%s:%s\"}}}".formatted(count, ARMORER, id);
     }
     record Cell(String id, List<Part> inputs, int count) {}
+    static final Part CAN = new Part("c:plates/aluminum", 1);
     static final List<Cell> CELLS = List.of(
-            new Cell("burst_capacitor", List.of(new Part("c:glass_blocks", 2), new Part("c:wires/copper", 2),
-                    new Part("c:dusts/redstone", 3)), 5),
-            new Cell("stream_capacitor", List.of(new Part("c:glass_blocks", 2), new Part("c:wires/electrum", 2),
-                    new Part("c:dusts/redstone", 2)), 5),
-            new Cell("high_power_capacitor", List.of(new Part("c:glass_blocks", 2), new Part("c:wires/electrum", 2),
-                    new Part("item:immersiveengineering:electron_tube", 1), new Part("c:dusts/redstone", 3)), 3));
-    static final Map<String, Integer> CHEMICAL_FUELS = new LinkedHashMap<>();
-    static { CHEMICAL_FUELS.put("creosote", 250); CHEMICAL_FUELS.put("ethanol", 250); CHEMICAL_FUELS.put("biodiesel", 125); }
+            new Cell("burst_capacitor", List.of(CAN, new Part("c:wires/copper", 2), new Part("c:dusts/redstone", 2)), 4),
+            new Cell("stream_capacitor", List.of(CAN, new Part("c:wires/electrum", 2),
+                    new Part("item:immersiveengineering:component_electronic", 1), new Part("c:dusts/redstone", 2)), 4),
+            new Cell("high_power_capacitor", List.of(CAN, new Part("c:wires/steel", 2),
+                    new Part("item:immersiveengineering:electron_tube", 1), new Part("c:dusts/redstone", 3)), 2));
+    record Fuel(String tag, int perCanister, String mod) {}
+    static final List<Fuel> CHEMICAL_FUELS = List.of(
+            new Fuel("napalm", 50, "immersivepetroleum"), new Fuel("gasoline", 100, "immersivepetroleum"),
+            new Fuel("diesel", 125, "immersivepetroleum"), new Fuel("biodiesel", 125, null),
+            new Fuel("ethanol", 200, null), new Fuel("creosote", 250, null));
 
     static int armorerAmmo() throws IOException {
         int n = 0;
@@ -191,28 +200,79 @@ public class CasingRecipes {
             write("blueprint/" + cell.id(), """
                     {
                       "type": "immersiveengineering:blueprint",
-                      "category": "energy_cells",
+                      "category": "%s",
                       "inputs": [
                         %s
                       ],
                       "result": %s
                     }
-                    """.formatted(String.join(",\n    ", inputs), ammo(cell.id(), cell.count())));
+                    """.formatted(CELLS_BLUEPRINT, String.join(",\n    ", inputs), ammo(cell.id(), cell.count())));
             n++;
         }
-        n += blueprintRecipe("energy_cells", " B ", "{\"item\": \"immersiveengineering:electron_tube\"}");
-        for (Map.Entry<String, Integer> fuel : CHEMICAL_FUELS.entrySet()) {
-            write("bottling/chemical_from_" + fuel.getKey(), """
+        // the empty fuel canister: an aluminium body and a steel cap, 4 at a time
+        write("blueprint/empty_fuel_canister", """
+                {
+                  "type": "immersiveengineering:blueprint",
+                  "category": "%s",
+                  "inputs": [
+                    %s,
+                    %s
+                  ],
+                  "result": {"id": "%s:empty_fuel_canister", "count": 4}
+                }
+                """.formatted(CELLS_BLUEPRINT, new Part("c:plates/aluminum", 2).json(), new Part("c:plates/steel", 1).json(), MOD));
+        n++;
+        n += blueprintRecipe(CELLS_BLUEPRINT, " B ", "{\"item\": \"immersiveengineering:electron_tube\"}");
+        for (Fuel fuel : CHEMICAL_FUELS) {
+            String conditions = fuel.mod() == null ? "" : """
+                      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "%s"}],
+                    """.formatted(fuel.mod());
+            write("bottling/chemical_from_" + fuel.tag(), """
                     {
-                      "type": "immersiveengineering:bottling_machine",
-                      "input": {"item": "minecraft:glass_bottle"},
+                    %s  "type": "immersiveengineering:bottling_machine",
+                      "input": {"item": "%s:empty_fuel_canister"},
                       "fluid": {"tag": "c:%s", "amount": %d},
                       "results": [%s]
                     }
-                    """.formatted(fuel.getKey(), fuel.getValue(), ammo("chemical", 4)));
+                    """.formatted(conditions, MOD, fuel.tag(), fuel.perCanister(), ammo("chemical", 1)));
             n++;
         }
         return n;
+    }
+
+    /*
+     * TaCZ's RPG-7 round, built like a cartridge: the booster tube (a paper tube with a steel base, nozzle and folded
+     * fins) is the casing and the rocket (a steel body and motor, a copper shaped-charge liner, a mechanical impact
+     * fuze and its sustainer charge) the projectile, both on the grenade projectiles blueprint; the Ammunition
+     * Assembler fills the booster with gunpowder and seats the rocket (recipe/ammo_assembly/rpg_rocket.json).
+     */
+    static int rpgParts() throws IOException {
+        write("blueprint/empty_casing_rpg_rocket", """
+                {
+                  "type": "immersiveengineering:blueprint",
+                  "category": "grenade_projectiles",
+                  "inputs": [
+                    %s,
+                    %s
+                  ],
+                  "result": {"id": "%s:empty_casing_rpg_rocket", "count": 2}
+                }
+                """.formatted(new Part("c:paper", 3).json(), new Part("c:plates/steel", 1).json(), MOD));
+        write("blueprint/projectile_rpg_rocket", """
+                {
+                  "type": "immersiveengineering:blueprint",
+                  "category": "grenade_projectiles",
+                  "inputs": [
+                    %s,
+                    %s,
+                    %s,
+                    %s
+                  ],
+                  "result": {"id": "%s:projectile_rpg_rocket"}
+                }
+                """.formatted(new Part("c:plates/steel", 2).json(), new Part("c:plates/copper", 1).json(),
+                new Part("item:immersiveengineering:component_iron", 1).json(), new Part("c:gunpowders", 1).json(), MOD));
+        return 2;
     }
 
     static int blueprintRecipe(String category, String topRow, String topIngredient) throws IOException {

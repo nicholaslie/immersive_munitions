@@ -194,7 +194,10 @@ public class Labels {
             BufferedImage roundIcon = icon("rounds", "round_" + c.id());
             checkClear(roundIcon, c, "round");
             BufferedImage round = stamp(roundIcon, c);
-            boolean rocket = c.id().equals("rpg_rocket") || c.cat().equals("energy") || c.cat().equals("chemical");   // icon only
+            // the Immersive Armorer's rod, cells and chemical are icons only; the RPG-7 has a booster tube and rocket
+            // (its casing and projectile) but, made on the Engineer's Workbench, no mold
+            boolean rocket = c.cat().equals("energy") || c.cat().equals("chemical");
+            boolean noMold = c.id().equals("rpg_rocket");
             // TaCZ draws the inventory icon from the icon pack (labeled); our flat world model uses the plain round
             write(plainRound, TEX + "ammo/loaded_round_reference/round_" + c.id() + ".png", !rocket && !c.armorer());
             write(round, slot(c), !rocket && !c.armorer());
@@ -207,10 +210,19 @@ public class Labels {
                         read("art/sprites/casings/casing_" + c.id() + ".png"), casingIcon, false);
                 bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_",
                         read("art/sprites/bullets/bullet_" + c.id() + ".png"), bulletIcon, true);
-                BufferedImage moldArt = read("art/molds/categories/mold_" + c.cat() + ".png");
-                mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt, false);
+                if (!noMold) {
+                    BufferedImage moldArt = read("art/molds/categories/mold_" + c.cat() + ".png");
+                    mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt, false);
+                }
             }
             previewRows.add(new BufferedImage[]{round, casing, bullet, mold});
+        }
+        // plain items with no caliber label (the empty fuel canister): their icon, and a model for it
+        File[] plainItems = new File("art/sprites/icons/items").listFiles((d, name) -> name.endsWith(".png"));
+        if (plainItems != null) for (File f : plainItems) {
+            String name = f.getName().replace(".png", "");
+            write(ImageIO.read(f), TEX + "ammo/" + name + ".png", false);
+            writeModel(MODELS + name + ".json", "ammo/" + name);
         }
         System.out.println("wrote " + written + " files");
         preview(previewRows, new File("art/labels/preview.png"));

@@ -4,6 +4,5 @@
   "projectile": {"item": "immersive_munitions:projectile_12g"},
   "gunpowder": {"tag": "c:gunpowders"},
   "ammo": "12g",
-  "count": 1,
-  "hide_projectile": true
+  "count": 1
 }

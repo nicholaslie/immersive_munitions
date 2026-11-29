@@ -36,6 +36,13 @@ public final class AmmoComponentItems {
                 ARMORER_CALIBERS.contains(caliber) ? "immersive_armorer" : "tacz", caliber);
     }
 
+    /**
+     * TaCZ's RPG-7 round, built like a cartridge in the Ammunition Assembler: its booster tube is the casing and the
+     * rocket the projectile (both from the Engineer's Workbench, so no mold). It's in EMPTY_CASINGS and PROJECTILES
+     * but not CALIBERS, which also drive the molds.
+     */
+    public static final String RPG = "rpg_rocket";
+
     public static final Map<String, DeferredHolder<Item, Item>> EMPTY_CASINGS = new LinkedHashMap<>();
     public static final Map<String, DeferredHolder<Item, Item>> PROJECTILES = new LinkedHashMap<>();
     public static final Map<String, DeferredHolder<Item, Item>> CASING_MOLDS = new LinkedHashMap<>();
@@ -46,7 +53,12 @@ public final class AmmoComponentItems {
             PROJECTILES.put(caliber, register("projectile_" + caliber));
             CASING_MOLDS.put(caliber, register("mold_casing_" + caliber));
         }
+        EMPTY_CASINGS.put(RPG, register("empty_casing_" + RPG));
+        PROJECTILES.put(RPG, register("projectile_" + RPG));
     }
+
+    /** The Immersive Armorer's flammable chemical comes in this, filled in the Bottling Machine (ArmorerCompat). */
+    public static final DeferredHolder<Item, Item> EMPTY_FUEL_CANISTER = register("empty_fuel_canister");
 
     private static DeferredHolder<Item, Item> register(String id) {
         return ITEMS.register(id, () -> new Item(new Item.Properties()));
