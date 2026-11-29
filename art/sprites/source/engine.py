@@ -56,9 +56,15 @@ class Obj:
             d=np.maximum(d,-np.maximum(rho-rin,self.floor-Yo))
         return d
     def mat_at(self,Yo):
-        m=np.zeros(Yo.shape,int)
+        # each point takes the zone it's in (later zones win); a point outside every zone (a rim's top face, a gap
+        # between zones) takes the nearest zone's material, not the first ramp (brass)
+        m=np.full(Yo.shape,-1,int)
         for a,b,name in self.zones: m[(Yo>=a)&(Yo<=b+1e-6)]=MATS.index(name)
-        return m
+        nearest=np.zeros(Yo.shape,int); bd=np.full(Yo.shape,np.inf)
+        for a,b,name in self.zones:
+            d=np.maximum(np.maximum(a-Yo,Yo-b),0.0)
+            closer=d<bd; nearest=np.where(closer,MATS.index(name),nearest); bd=np.where(closer,d,bd)
+        return np.where(m<0,nearest,m)
 
 def render(obj, view, W=96, step=0.5, extent=62):
     R=view.R; LIGHT=view.cam@LIGHT_W; FILL=view.cam@FILL_W; HALF=norm(LIGHT+[0,0,1])
