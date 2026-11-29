@@ -20,7 +20,7 @@ import net.minecraftforge.common.crafting.conditions.ICondition.IContext;
  *   "gunpowder": {"tag": "forge:gunpowder"},
  *   "result": {"ammo": "9mm", "count": 1},
  *   "time": 60, "energy": 1200,     optional
- *   "hide_projectile": true         optional: don't draw the projectile on the casing (12g)
+ *   "hide_projectile": true         optional: don't draw the projectile on the casing
  * }
  * </pre>
  */

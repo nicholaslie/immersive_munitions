@@ -1,0 +1,9 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "grenade_projectiles",
+  "inputs": [
+    {"base_ingredient": {"item": "minecraft:paper"}, "count": 3},
+    {"tag": "forge:plates/steel"}
+  ],
+  "result": {"item": "immersive_munitions:empty_casing_rpg_rocket", "count": 2}
+}

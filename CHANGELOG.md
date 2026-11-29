@@ -6,8 +6,14 @@ Changes since the last release. The next version number follows from them: anyth
 
 ### Added
 
+- RPG-7 rounds can be made again, built like a cartridge: an RPG-7 Booster Tube (3 paper and a steel plate) and an RPG-7 Rocket (2 steel plates, a copper plate, an Iron Mechanical Component and gunpowder) on the Grenade Projectiles blueprint, then the Ammunition Assembler fills the booster with gunpowder and seats the rocket.
+- Empty Fuel Canister (2 aluminium plates and a steel plate, 4 at a time), for the Immersive Armorer's flammable chemical.
+
 ### Changed
 
+- The Immersive Armorer's capacitor cells follow IE's three wire voltages, each wound into an aluminium can: burst (copper wire, 2 redstone, 4 cells), stream (electrum wire, an electronic component, 2 redstone, 4 cells) and high power (steel wire, a vacuum tube, 3 redstone, 2 cells). Their blueprint is now called Special Ammunition and also makes the fuel canister.
+- The Immersive Armorer's flammable chemical is an Empty Fuel Canister filled in the Bottling Machine, one per canister; better fuels go further: creosote 250 mB, ethanol 200, biodiesel 125, and with Immersive Petroleum diesel 125, gasoline 100 and napalm 50.
+- The 12 gauge's shot cup now drops into the hull on the Ammunition Assembler's belt, like the bullets.
 - Redrawn ammunition art at 128x128: every caliber's casing, projectile and finished round now come from one shape, so they line up exactly. On the Ammunition Assembler's belt the projectile drops into the casing's opening and the press seats it into the finished round.
 - Casings, projectiles and rounds now have full-size inventory icons, with a bigger caliber label. Each icon sits below its label, so its whole outline shows.
 - The Ammunition Assembler's projectile screen shows the loaded projectile at the same size for every caliber.

@@ -21,7 +21,8 @@ import java.util.Set;
  * Support for the Immersive Armorer gun pack (Koei, CC BY-NC-ND 4.0; nothing of it is included). Its three
  * cartridges get casings, projectiles and molds like TaCZ's (on blueprints of their own), made into rounds by the Ammunition Assembler; its other
  * ammo comes from IE's machines: cut steel rods from the Metal Press, the three capacitor cells from the Engineer's
- * Workbench (on the {@value #CELLS_BLUEPRINT} blueprint), and the flammable chemical from the Bottling Machine.
+ * Workbench (on the {@value #CELLS_BLUEPRINT} blueprint, shown as Special Ammunition, with the empty fuel canister), and
+ * the flammable chemical from the Bottling Machine, filling that canister with fuel.
  *
  * A gun pack isn't a mod, so recipe load conditions can't see it. Without the pack, RemovedRecipes drops every recipe
  * for these, and the creative tab and JEI hide them.
@@ -51,6 +52,7 @@ public final class ArmorerCompat {
                 for (Map<String, RegistryObject<Item>> map : List.of(
                         AmmoComponentItems.EMPTY_CASINGS, AmmoComponentItems.PROJECTILES, AmmoComponentItems.CASING_MOLDS))
                     set.add(map.get(caliber).get());
+            set.add(AmmoComponentItems.EMPTY_FUEL_CANISTER.get());   // only the chemical uses it
             items = set;
         }
         return items;

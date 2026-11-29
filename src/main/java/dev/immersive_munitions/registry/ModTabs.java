@@ -67,7 +67,10 @@ public final class ModTabs {
             case MATERIALS -> ModItems.ITEMS.getEntries().stream().map(RegistryObject::get)
                     .filter(item -> !MaterialCompat.isHidden(item)).forEach(item -> out.add(new ItemStack(item)));
             case MOLDS -> addParts(AmmoComponentItems.CASING_MOLDS, out);
-            case SHELLS -> addParts(AmmoComponentItems.EMPTY_CASINGS, out);
+            case SHELLS -> {
+                addParts(AmmoComponentItems.EMPTY_CASINGS, out);
+                if (ArmorerCompat.packLoaded(true)) out.add(new ItemStack(AmmoComponentItems.EMPTY_FUEL_CANISTER.get()));
+            }
             case PROJECTILES -> addParts(AmmoComponentItems.PROJECTILES, out);
         }
     }

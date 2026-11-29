@@ -14,7 +14,7 @@ except ImportError:
     sys.path.insert(0, os.path.join(here, 'pilshim'))
 from engine import make_set, make_icon, View, Rx
 import math
-from calibers import CAL, cartridge_set, grenade_set, shell_set, twenty_set, rpg_rocket, armorer_items
+from calibers import CAL, cartridge_set, grenade_set, shell_set, twenty_set, rpg_set, armorer_items, empty_fuel_canister
 
 # one camera for every part: steep enough that a casing's open mouth reads, close to the old loaded-round angle
 VIEW = View(Rx(math.radians(24)), Rx(math.radians(24)))
@@ -32,6 +32,7 @@ def jobs(shank):
             yield n, cartridge_set(n, shank), VIEW
     yield '40mm', grenade_set(shank), VIEW
     yield '12g', shell_set('red'), VIEW_SHELL
+    yield 'rpg_rocket', rpg_set(shank), VIEW   # booster tube = casing, rocket = projectile (calibers.rpg_set)
 
 
 SIZE = 128   # sprite size in px
@@ -58,9 +59,9 @@ if __name__ == '__main__':
             make_icon(lambda s, part=part: build(s)[part], view, size=SIZE, top=ICON_TOP).save(
                 os.path.join(out, 'icons', folder, prefix + n + '.png'))
         print(n, end=' ', flush=True)
-    # ammo with no casing or projectile (the RPG-7 round, the Immersive Armorer's rod, capacitor cells and
+    # ammo with no casing or projectile (the Immersive Armorer's rod, capacitor cells and
     # chemical): just the round, filling the frame below the label (sprite and icon alike)
-    for n, build in [('rpg_rocket', rpg_rocket)] + list(armorer_items().items()):
+    for n, build in armorer_items().items():
         if only and n not in only:
             continue
         im = make_icon(build, VIEW, size=SIZE, top=ICON_TOP)
@@ -68,4 +69,10 @@ if __name__ == '__main__':
             os.makedirs(os.path.join(out, folder), exist_ok=True)
             im.save(os.path.join(out, folder, 'round_' + n + '.png'))
         print(n, end=' ', flush=True)
+    # plain items (no caliber label): the empty fuel canister the Bottling Machine fills with the chemical. Centred
+    # and filling the slot like a vanilla item (no label to clear)
+    if not only or 'empty_fuel_canister' in only:
+        os.makedirs(os.path.join(out, 'icons', 'items'), exist_ok=True)
+        make_icon(empty_fuel_canister, VIEW, size=SIZE).save(os.path.join(out, 'icons', 'items', 'empty_fuel_canister.png'))
+        print('empty_fuel_canister', end=' ', flush=True)
     print()

@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:bottling_machine",
-  "input": {"item": "minecraft:glass_bottle"},
+  "input": {"item": "immersive_munitions:empty_fuel_canister"},
   "fluid": {"tag": "forge:biodiesel", "amount": 125},
-  "results": [{"item": "tacz:ammo", "nbt": "{AmmoId:\"immersive_armorer:chemical\"}", "count": 4}]
+  "results": [{"item": "tacz:ammo", "nbt": "{AmmoId:\"immersive_armorer:chemical\"}", "count": 1}]
 }

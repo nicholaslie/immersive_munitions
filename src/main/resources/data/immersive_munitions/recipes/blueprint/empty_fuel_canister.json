@@ -1,0 +1,9 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "energy_cells",
+  "inputs": [
+    {"base_ingredient": {"tag": "forge:plates/aluminum"}, "count": 2},
+    {"tag": "forge:plates/steel"}
+  ],
+  "result": {"item": "immersive_munitions:empty_fuel_canister", "count": 4}
+}
