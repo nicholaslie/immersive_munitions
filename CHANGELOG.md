@@ -8,6 +8,7 @@ Changes since the last release. The next version number follows from them: anyth
 
 - RPG-7 rounds can be made again, built like a cartridge: an RPG-7 Booster Tube (3 paper and a steel plate) and an RPG-7 Rocket (2 steel plates, a copper plate, an Iron Mechanical Component and gunpowder) on the Grenade Projectiles blueprint, then the Ammunition Assembler fills the booster with gunpowder and seats the rocket.
 - Empty Fuel Canister (2 aluminium plates and a steel plate, 4 at a time), for the Immersive Armorer's flammable chemical.
+- A Sphalerite mineral vein for IE's Excavator, in the Overworld: mostly zinc ore, with lead, sulfur and silver. It's left out when Immersive Geology is installed, which has zinc veins of its own.
 
 ### Changed
 
