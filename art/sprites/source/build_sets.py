@@ -36,6 +36,7 @@ def jobs(shank):
 
 SIZE = 128   # sprite size in px
 ICON_PARTS = ('casing', 'projectile', 'round')   # parts that also get a full-size inventory icon (in <out>/icons/)
+ICON_TOP = 20   # icons stay below this row: the caliber label (64x18 on 128px art, Labels.java) plus a 2px gap
 
 
 if __name__ == '__main__':
@@ -54,12 +55,12 @@ if __name__ == '__main__':
         for part in ICON_PARTS:
             folder, prefix = FOLDERS[part]
             os.makedirs(os.path.join(out, 'icons', folder), exist_ok=True)
-            make_icon(lambda s, part=part: build(s)[part], view, size=SIZE).save(
+            make_icon(lambda s, part=part: build(s)[part], view, size=SIZE, top=ICON_TOP).save(
                 os.path.join(out, 'icons', folder, prefix + n + '.png'))
         print(n, end=' ', flush=True)
     # the RPG-7 round: no casing or projectile, so just the round, filling the frame (sprite and icon alike)
     if not only or 'rpg_rocket' in only:
-        im = make_icon(rpg_rocket, VIEW, size=SIZE)
+        im = make_icon(rpg_rocket, VIEW, size=SIZE, top=ICON_TOP)
         for folder in ('rounds', os.path.join('icons', 'rounds')):
             os.makedirs(os.path.join(out, folder), exist_ok=True)
             im.save(os.path.join(out, folder, 'round_rpg_rocket.png'))
