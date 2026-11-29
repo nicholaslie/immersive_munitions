@@ -19,6 +19,16 @@ RAMPS = {k:[hexc(c) for c in v] for k,v in {
  'blue'  :['#0b1a33','#132a52','#1c3d75','#265298','#3569b8','#4f86d1','#7aa7e6','#b3cdf5'],   # the stream capacitor cell's bands
  'orange':['#3a1a05','#5e2b08','#87400c','#ad5612','#d06e1a','#ea8b2e','#f7ad5c','#ffd49a'],   # the high power capacitor cell's bands
  'brown' :['#1a0f07','#2c1a0c','#432812','#5b3719','#744722','#8f5a2d','#ab723f','#c99059'],   # the chemical's fuel band
+ 'violet':['#1c0d26','#2e1640','#43215c','#5a2d7a','#743d99','#9054b5','#ad78cf','#cfa8e6'],   # Zero Contact's incendiary rings
+ # Zero Contact's ball jackets: gilding metal (a warm gold between our copper and the brass case) and copper-clad steel
+ 'gilding':['#36210f','#5c381a','#875528','#b07338','#d4934c','#e9b066','#f7cd8d','#fff0cc'],
+ 'clad'  :['#1d1411','#30221c','#47332a','#61463a','#7c5b4c','#977262','#b38d7e','#d0ada0'],
+ # solid copper bullets (RIP, TAC-X): polished, brighter and pinker than a copper jacket
+ 'solid_copper':['#3e150b','#6c2714','#9c3a1e','#c64f29','#e86a3a','#ff8c58','#ffb58c','#ffe3d0'],
+ # painted tips and rings: brighter and purer than the copper under it
+ 'paint_red'   :['#3a0306','#66060b','#940a12','#c20f19','#e81822','#ff3a3f','#ff6f70','#ffaeae'],
+ 'paint_orange':['#472300','#763b00','#a35400','#cf6f00','#f28c00','#ffab1f','#ffc757','#ffe39a'],
+ 'paint_green' :['#05280b','#0a4515','#0f6420','#16852c','#1fa83a','#38c952','#6be27f','#acf5b7'],
 }.items()}
 MATS = list(RAMPS)
 
@@ -109,7 +119,8 @@ def render(obj, view, W=96, step=0.5, extent=62):
         t=np.where(top,tc,t)
     mat=obj.mat_xyz(X,Y,Z) if hasattr(obj,'mat_xyz') else obj.mat_at(Yo)   # per hit (parts side by side) or by height
     ang_all=np.arctan2(Z,X)
-    t=t+np.where(mat==MATS.index('red'),0.075*np.sin(ang_all*10),0.0)      # plastic hull flutes
+    fl=getattr(obj,'flutes','red')                   # plastic hull flutes (a shotgun hull sets its own ramp; None: none)
+    if fl: t=t+np.where(mat==MATS.index(fl),0.075*np.sin(ang_all*10),0.0)
     ramp_i=np.clip(np.floor(t*8),0,7).astype(int)
     img=np.zeros((M,4),np.uint8)
     cols=np.array([RAMPS[m] for m in MATS])          # K,8,3

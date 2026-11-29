@@ -28,6 +28,34 @@ sprite and icon the same image: `round_cut_steel_rod.png` (a steel bar with cham
 cells (aluminium cans with two coloured bands, red burst, blue stream, orange high power, between copper caps, with a
 brass terminal) and `round_chemical.png` (an aluminium canister with a brown fuel band and a dark screw cap).
 
+## Zero Contact's ammo variants
+
+`source/zerocontact.py` draws a projectile and a loaded round for each of Zero Contact's 55 ammo variants, on its
+caliber's matched set (so a variant's projectile drops into the plain casing like the caliber's own), with the
+variant's markings from the `look` column of `src/main/resources/assets/immersive_munitions/zerocontact_variants.tsv`.
+Paint follows one colour code for every nation's rounds (they're all made in the same factory), set by the recipe kind:
+
+| Mark | Means |
+|---|---|
+| no tip | lead core |
+| green tip | steel tip on a lead core |
+| black tip | steel core |
+| blue tip | hardened steel rod |
+| violet tip | carbide |
+| orange tip | incendiary |
+| red ring | tracer |
+| white ring | subsonic |
+
+Painted tips use the bright `paint_*` ramps (or blue, violet) with a dark line at the paint's edge. Default rounds carry
+no paint, except where the code applies (`ap_ammo`'s steel core) and the 20mm's yellow ring, which no variant shares.
+Unpainted marks are the bullet itself: a gilding metal, copper-clad steel or steel jacket (so no ball variant looks
+like the plain round), polished solid copper with a hollow nose (RIP wide, TAC-X small), the bare steel tip of
+M855A1/M80A1, a
+hollow point (flat top, dark pit), a soft point (blunt lead nose), a 12 gauge hull colour and load (a ribbed lead
+slug, steel flechettes on a wad, orange dragon's breath pellets in the petal cup) or a 40mm warhead colour. Run it like
+build_sets.py (`zerocontact.py <out> [variant ...]`), copy `bullets/`, `rounds/` and `icons/` here, then run
+Labels.java, which labels them with the variant's code in the caliber's colour.
+
 ## Calibers
 
 The 25 TaCZ cartridges plus the Immersive Armorer's three (`454_casul`, `ap_ammo`, `20mm`). Real dimensions are in
@@ -39,7 +67,7 @@ right, absolute ratios are not. Special cases:
 - `40mm`: aluminium case, olive grenade with a copper driving band.
 - `20mm`: drawn as a conventional 20x102 cannon round (long bottlenecked brass case, olive HE shell with a copper
   driving band and a yellow ring), true proportions.
-- `ap_ammo` and `50bmg`: a dark painted tip.
+- `ap_ammo`: a black tip (its steel core, in the colour code above). Other default rounds carry no paint.
 
 ## Caliber label
 

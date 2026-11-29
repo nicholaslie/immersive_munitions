@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_9mm"},
+    {"item": "immersive_munitions:projectile_9x19pbp"},
+    {"tag": "c:gunpowders"}
+  ],
+  "result": {"id": "zerocontact:9x19pbp", "count": 1}
+}

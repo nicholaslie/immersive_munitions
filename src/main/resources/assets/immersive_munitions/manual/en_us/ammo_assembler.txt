@@ -1,0 +1,9 @@
+Ammunition Assembler
+Bullets by the belt
+<&multiblock>The Ammunition Assembler drops gunpowder into casings, seats the projectiles and presses the finished rounds.<br>
+The structure is built as shown and cannot be mirrored. To form it, right-click the redstone engineering block with an Engineer's Hammer.<np>
+Casings go onto the belt at its input end, and finished rounds drop out of the other end.<br>
+Gunpowder goes in the left hopper and projectiles in the middle one. Right-click either hopper to open the machine's screen.<br>
+Energy is input through the top of the heavy engineering block.<br>
+<br>
+The projectile in the hopper decides the round: a plain projectile makes the plain caliber, a variant projectile makes that variant. A casing that doesn't match the loaded projectile waits at the feeder; Clear Belt on the screen returns unfinished casings.

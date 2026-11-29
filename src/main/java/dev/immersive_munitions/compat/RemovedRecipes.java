@@ -74,19 +74,23 @@ public final class RemovedRecipes {
         if (event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD || recipeManager == null) return;
         boolean tacz = Config.REMOVE_TACZ_AMMO.get(), ie = Config.REMOVE_IE_WEAPONS.get();
         boolean noArmorer = !ArmorerCompat.packLoaded(false);   // without the gun pack, our recipes for it go too
-        if (!tacz && !ie && !noArmorer) return;
+        // with Zero Contact, the pack's ammo its guns no longer fire (ArmorerZeroContact)
+        boolean replaced = !noArmorer && !ArmorerZeroContact.replacedAmmo().isEmpty();
+        if (!tacz && !ie && !noArmorer && !replaced) return;
         RegistryAccess access = event.getRegistryAccess();
         List<RecipeHolder<?>> kept = new ArrayList<>();
         int removed = 0;
         for (RecipeHolder<?> holder : recipeManager.getRecipes()) {
             Recipe<?> recipe = holder.value();
             if ((tacz && isTaczAmmo(recipe, access)) || (ie && makes(recipe, access, RemovedRecipes::isIeWeaponStack))
-                    || (noArmorer && makes(recipe, access, ArmorerCompat::isArmorerStack))) removed++;
+                    || (noArmorer && makes(recipe, access, ArmorerCompat::isArmorerStack))
+                    || (replaced && makes(recipe, access, ArmorerCompat::isReplacedStack))) removed++;
             else kept.add(holder);
         }
         if (removed > 0) {
             recipeManager.replaceRecipes(kept);
-            LOG.info("Removed {} recipes (TaCZ ammo: {}, IE guns: {}, Immersive Armorer missing: {})", removed, tacz, ie, noArmorer);
+            LOG.info("Removed {} recipes (TaCZ ammo: {}, IE guns: {}, Immersive Armorer missing: {}, its ammo replaced: {})",
+                    removed, tacz, ie, noArmorer, replaced);
         }
         recipeManager = null;
     }

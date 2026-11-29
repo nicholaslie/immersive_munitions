@@ -453,9 +453,13 @@ public class AmmoAssemblerRenderer implements BlockEntityRenderer<MultiblockBloc
                 brightest = Math.max(brightest, luminance(c.getOriginalImage().getPixelRGBA(cx, y)));
             }
             if (top < 0) return 0f;
-            int y = top;
-            while (y < h && !c.isTransparent(0, cx, y)
-                    && luminance(c.getOriginalImage().getPixelRGBA(cx, y)) < 0.6f * brightest) y++;
+            // the band also ends where it brightens sharply: the 12 gauge's red hull is darker than 0.6 of its brass head
+            int y = top, first = luminance(c.getOriginalImage().getPixelRGBA(cx, top));
+            while (y < h && !c.isTransparent(0, cx, y)) {
+                int l = luminance(c.getOriginalImage().getPixelRGBA(cx, y));
+                if (l >= 0.6f * brightest || l > 1.5f * first + 8) break;
+                y++;
+            }
             return y / (float) h;
         });
     }

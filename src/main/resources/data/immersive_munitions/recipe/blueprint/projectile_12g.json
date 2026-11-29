@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:blueprint",
-  "category": "shotgun_projectiles",
+  "category": "heavy_projectiles",
   "inputs": [
     {"tag": "c:wires/lead"}
   ],

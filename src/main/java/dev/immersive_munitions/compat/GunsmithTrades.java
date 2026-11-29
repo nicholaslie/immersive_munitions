@@ -22,15 +22,15 @@ import java.util.function.Supplier;
 
 /**
  * IE's Gunsmith villager, reworked around this mod: with IE's guns removed (RemovedRecipes) its bullet, blueprint and
- * revolver part trades are taken out of the pool, and it sells our casing mold and projectile blueprints instead, one
+ * revolver part trades are taken out of the pool, and it sells our projectile blueprints instead, one
  * gun type per level, and buys brass, gunpowder and lead. IE's wooden grip trade stays. Like any villager, it gets two
  * offers per level, picked from that level's list.
  *
  *   1 Novice      buys brass ingots, gunpowder (plus IE's wooden grip)
- *   2 Apprentice  pistol and shotgun blueprints
- *   3 Journeyman  rifle blueprints; buys lead ingots
- *   4 Expert      heavy blueprints
- *   5 Master      grenade blueprints
+ *   2 Apprentice  pistol projectiles; buys lead ingots
+ *   3 Journeyman  rifle projectiles; buys lead ingots
+ *   4 Expert      heavy projectiles
+ *   5 Master      Zero Contact's variant blueprints (heavy projectiles without it)
  */
 public final class GunsmithTrades {
     public static final ResourceLocation GUNSMITH = ResourceLocation.fromNamespaceAndPath("immersiveengineering", "gunsmith");
@@ -42,21 +42,24 @@ public final class GunsmithTrades {
         trades.get(1).add(buy(GunsmithTrades::brassIngot, 6, 10, 16, 2));
         trades.get(1).add(buy(() -> Items.GUNPOWDER, 8, 12, 16, 2));
 
-        trades.get(2).add(blueprint("pistol_casing_molds", 3, 6, 25));
         trades.get(2).add(blueprint("pistol_projectiles", 3, 6, 25));
-        trades.get(2).add(blueprint("shotgun_casing_molds", 3, 6, 25));
-        trades.get(2).add(blueprint("shotgun_projectiles", 3, 6, 25));
+        trades.get(2).add(buy(GunsmithTrades::leadIngot, 4, 8, 16, 10));
 
-        trades.get(3).add(blueprint("rifle_casing_molds", 5, 9, 30));
         trades.get(3).add(blueprint("rifle_projectiles", 5, 9, 30));
         trades.get(3).add(buy(GunsmithTrades::leadIngot, 4, 8, 16, 10));
 
-        trades.get(4).add(blueprint("heavy_casing_molds", 8, 14, 30));
         trades.get(4).add(blueprint("heavy_projectiles", 8, 14, 30));
 
-        trades.get(5).add(blueprint("grenade_casing_molds", 10, 16, 30));
-        trades.get(5).add(blueprint("grenade_projectiles", 10, 16, 30));
+        // Zero Contact's variant blueprints, only with Zero Contact (their recipes don't load without it)
+        if (ZeroContactCompat.loaded())
+            for (String category : ZERO_CONTACT_BLUEPRINTS) trades.get(5).add(blueprint(category, 10, 16, 30));
+        else trades.get(5).add(blueprint("heavy_projectiles", 8, 14, 30));
     }
+
+    // the variant blueprints (tools/CasingRecipes.java, ZC_BLUEPRINTS)
+    private static final List<String> ZERO_CONTACT_BLUEPRINTS = List.of(
+            "zerocontact_9mm_45acp", "zerocontact_556_57", "zerocontact_545_58", "zerocontact_762", "zerocontact_308_338",
+            "zerocontact_50bmg_12g_40mm");
 
     /**
      * Whether one of IE's listings deals in a removed item. IE's listings don't need the villager to build an offer,

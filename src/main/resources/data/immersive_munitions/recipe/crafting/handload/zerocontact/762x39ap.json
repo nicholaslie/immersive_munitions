@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_762x39"},
+    {"item": "immersive_munitions:projectile_762x39ap"},
+    {"tag": "c:gunpowders"}
+  ],
+  "result": {"id": "zerocontact:762x39ap", "count": 1}
+}

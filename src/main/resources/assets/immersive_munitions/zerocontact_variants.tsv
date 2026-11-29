@@ -1,0 +1,66 @@
+# Zero Contact's ammo variants (zerocontact:<variant>), one projectile each (immersive_munitions:projectile_<variant>),
+# made into the variant round in the Ammunition Assembler from that caliber's casing. Read by the mod
+# (compat/ZeroContactCompat), tools/CasingRecipes.java, art/labels/Labels.java and art/sprites/source.
+#
+# variant	caliber	label	kind	look	name (the projectile is "<name> Projectile")
+#   kind: the projectile's recipe (tools/CasingRecipes.java): gilding, steel_jacket, clad, ap, ap_rod, carbide, steel_tip, epr,
+#         tracer, steel_tip_tracer, ap_tracer, expanding, softpoint, steel_hollow, solid, subsonic,
+#         api_t, slug, flechette, dragons_breath, grenade_incendiary, grenade_smoke
+#   look: the art's markings (art/sprites/source/zerocontact.py): tip=<ramp>:<share of the nose>,
+#         band=<ramp>:<where on the nose, 0 base..1 tip>, jacket=<ramp>, hollow (=wide for a big cavity), softpoint, shot=<slug|darts|db>, hull=<ramp>,
+#         warhead=<ramp>, or - for none
+9x19ap	9mm	AP	ap	tip=steel:0.3	9x19mm AP 6.3
+9x19luger_cci	9mm	CCI	gilding	jacket=gilding	9x19mm Luger CCI
+9x19pbp	9mm	PBP	ap_rod	tip=blue:0.3	9x19mm PBP
+9x19pst	9mm	PST	steel_jacket	jacket=alu	9x19mm PST
+9x19rip	9mm	RIP	solid	jacket=solid_copper;hollow=wide	9x19mm RIP
+45acp_ap	45acp	AP	ap	tip=steel:0.3	.45 ACP AP
+45acp_fmj	45acp	FMJ	gilding	jacket=gilding	.45 ACP FMJ
+45acp_hs	45acp	HS	expanding	hollow	.45 ACP Hydra-Shok
+45acp_rip	45acp	RIP	solid	jacket=solid_copper;hollow=wide	.45 ACP RIP
+57x28l191	57x28	L191	tracer	band=paint_red:0.45	5.7x28mm L191 Tracer
+57x28sb193	57x28	SB193	subsonic	band=plastic:0.45	5.7x28mm SB193 Subsonic
+57x28ss190	57x28	SS190	ap	tip=steel:0.3	5.7x28mm SS190
+556x45ap	556x45	AP	ap_rod	tip=blue:0.3	5.56x45mm SSA AP
+556x45hp	556x45	HP	expanding	hollow	5.56x45mm Hollow-Point
+556x45m855	556x45	M855	steel_tip	tip=paint_green:0.3	5.56x45mm M855
+556x45m855a1	556x45	M855A1	epr	tip=alu:0.2	5.56x45mm M855A1
+556x45m856	556x45	M856	tracer	band=paint_red:0.45	5.56x45mm M856 Tracer
+556x45m856a1	556x45	M856A1	steel_tip_tracer	tip=paint_green:0.3;band=paint_red:0.45	5.56x45mm M856A1 Tracer
+556x45m995	556x45	M995	carbide	tip=violet:0.3	5.56x45mm M995 AP
+545x39bp	545x39	BP	ap_rod	tip=blue:0.3	5.45x39mm BP
+545x39bs	545x39	BS	carbide	tip=violet:0.3	5.45x39mm BS
+545x39bt	545x39	BT	ap_tracer	tip=steel:0.3;band=paint_red:0.45	5.45x39mm BT
+545x39pp	545x39	PP	ap	tip=steel:0.3	5.45x39mm PP
+545x39ps	545x39	PS	clad	jacket=clad	5.45x39mm PS
+545x39t	545x39	T	tracer	band=paint_red:0.45	5.45x39mm T Tracer
+58x42dbp191	58x42	DBP191	ap	tip=steel:0.3	5.8x42mm DBP191
+58x42dbx95	58x42	DBX95	gilding	jacket=gilding	5.8x42mm DBX95
+58x42dvc12	58x42	DVC12	ap_rod	tip=blue:0.3	5.8x42mm DVC12
+762x39ap	762x39	AP	carbide	tip=violet:0.3	7.62x39mm MAI AP
+762x39bp	762x39	BP	ap_rod	tip=blue:0.3	7.62x39mm BP
+762x39hp	762x39	HP	expanding	hollow	7.62x39mm Hollow-Point
+762x39pp	762x39	PP	ap	tip=steel:0.3	7.62x39mm PP
+762x39ps	762x39	PS	clad	jacket=clad	7.62x39mm PS
+762x39sp	762x39	SP	softpoint	softpoint	7.62x39mm Soft-Point
+762x54bt	762x54	BT	ap_tracer	tip=steel:0.3;band=paint_red:0.45	7.62x54mmR BT
+762x54fmj	762x54	FMJHP	steel_hollow	hollow;jacket=alu	7.62x54mmR FMJ Hollow-Point
+762x54hp	762x54	HP	expanding	hollow	7.62x54mmR Hollow-Point
+762x54lps	762x54	LPS	clad	jacket=clad	7.62x54mmR LPS
+762x54snb	762x54	SNB	ap	tip=steel:0.3	7.62x54mmR SNB
+308_m62	308	M62	tracer	band=paint_red:0.45	.308 M62 Tracer
+308_m80	308	M80	gilding	jacket=gilding	.308 M80
+308_m80a1	308	M80A1	epr	tip=alu:0.2	.308 M80A1
+308_m993	308	M993	carbide	tip=violet:0.3	.308 M993 AP
+308_sp	308	SP	softpoint	softpoint	.308 Soft-Point
+308_un	308	UN	steel_jacket	jacket=alu	.308 UN
+338_ap	338	AP	ap	tip=steel:0.3	.338 Lapua AP
+338_fmj	338	FMJ	gilding	jacket=gilding	.338 Lapua FMJ
+338_tacx	338	TACX	solid	jacket=solid_copper;hollow	.338 Lapua TAC-X
+338_ucw	338	UCW	steel_jacket	jacket=alu	.338 Lapua UCW
+50bmg_api_t	50bmg	API-T	api_t	tip=paint_orange:0.3;band=paint_red:0.45	.50 BMG API-T
+12g_ap	12g	SLUG	slug	shot=slug;hull=olive	12 Gauge AP Slug
+12g_db	12g	DRAGON	dragons_breath	shot=db;hull=orange	12 Gauge Dragon's Breath
+12g_flechette	12g	FLECH	flechette	shot=darts;hull=blue	12 Gauge Flechette
+40mm_incendiary	40mm	INC	grenade_incendiary	warhead=red	40mm Incendiary Grenade
+40mm_smoke	40mm	SMOKE	grenade_smoke	warhead=plastic	40mm Smoke Grenade

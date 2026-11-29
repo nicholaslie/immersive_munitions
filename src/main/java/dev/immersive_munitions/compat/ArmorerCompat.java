@@ -19,7 +19,7 @@ import java.util.Set;
 
 /**
  * Support for the Immersive Armorer gun pack (Koei, CC BY-NC-ND 4.0; nothing of it is included). Its three
- * cartridges get casings, projectiles and molds like TaCZ's (on blueprints of their own), made into rounds by the Ammunition Assembler; its other
+ * cartridges get casings, projectiles and molds like TaCZ's (their projectiles on our pistol and heavy blueprints), made into rounds by the Ammunition Assembler; its other
  * ammo comes from IE's machines: cut steel rods from the Metal Press, the three capacitor cells from the Engineer's
  * Workbench (on the {@value #CELLS_BLUEPRINT} blueprint, shown as Special Ammunition, with the empty fuel canister), and
  * the flammable chemical from the Bottling Machine, filling that canister with fuel.
@@ -30,8 +30,8 @@ import java.util.Set;
 public final class ArmorerCompat {
     public static final String NAMESPACE = "immersive_armorer";
     public static final String CELLS_BLUEPRINT = "energy_cells";
-    // the pack's blueprints: its cartridges' molds and projectiles, and the capacitor cells
-    private static final Set<String> BLUEPRINTS = Set.of(CELLS_BLUEPRINT, "immersive_armorer_casing_molds", "immersive_armorer_projectiles");
+    // the pack's own blueprint: the capacitor cells (its cartridges' projectiles share our pistol and heavy blueprints)
+    private static final Set<String> BLUEPRINTS = Set.of(CELLS_BLUEPRINT);
     private static final ResourceLocation PROBE = ResourceLocation.fromNamespaceAndPath(NAMESPACE, "454_casul");
 
     private static Set<Item> items;
@@ -64,6 +64,27 @@ public final class ArmorerCompat {
         if (items().contains(stack.getItem())) return true;
         if (stack.getItem() instanceof IAmmo ammo) return NAMESPACE.equals(ammo.getAmmoId(stack).getNamespace());
         return stack.getItem() == IEItems.Misc.BLUEPRINT.asItem() && BLUEPRINTS.contains(IEApiDataComponents.getBlueprintType(stack));
+    }
+
+    /**
+     * Ammo the pack's guns no longer fire with Zero Contact installed (ArmorerZeroContact): the pack's own rounds and
+     * our casing, projectile and mold for them.
+     */
+    public static boolean isReplacedStack(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        Set<String> replaced = ArmorerZeroContact.replacedAmmo();
+        if (replaced.isEmpty()) return false;
+        if (stack.getItem() instanceof IAmmo ammo) {
+            ResourceLocation id = ammo.getAmmoId(stack);
+            return NAMESPACE.equals(id.getNamespace()) && replaced.contains(id.getPath());
+        }
+        for (String caliber : replaced)
+            for (Map<String, DeferredHolder<Item, Item>> map : List.of(
+                    AmmoComponentItems.EMPTY_CASINGS, AmmoComponentItems.PROJECTILES, AmmoComponentItems.CASING_MOLDS)) {
+                DeferredHolder<Item, Item> item = map.get(caliber);
+                if (item != null && stack.getItem() == item.get()) return true;
+            }
+        return false;
     }
 
     private ArmorerCompat() {}

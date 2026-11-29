@@ -1,0 +1,28 @@
+# Ammo that Zero Contact has no stats for, and the Immersive Armorer's ammo with Zero Contact installed
+# (compat/ArmorerZeroContact; config sections armorer_zerocontact and zerocontact).
+#
+# ammo	instead	gun	penetration	flesh	armor
+#   ammo: the ammo id
+#   instead: for the Immersive Armorer's ammo, a standard TaCZ caliber its guns fire instead (use_zerocontact_ammo), so
+#            Zero Contact's variants fit them, or one per gun (gun=caliber,gun=caliber: list every gun that fires it);
+#            - to keep the ammo
+#   gun: the gun whose bullet (speed, gravity, explosion, ignition) the ammo keeps under Zero Contact, or - for Zero
+#            Contact's standard bullet, which it gives TaCZ's own calibers. A bare name is an Immersive Armorer gun
+#   penetration, flesh, armor: Zero Contact's stats: penetration class against armour, damage when it gets through (in
+#            place of the gun's own), and share of armour durability taken. For scale, Zero Contact's 5.56 is 5 / 4 / 0.1,
+#            its .308 is 10 / 8 / 0.27, its .338 14 / 15 / 0.6 and its .50 BMG 18 / 18.5 / 1.0
+#
+# TaCZ calibers Zero Contact's table leaves out (zerocontact.default_round_stats); skipped if Zero Contact adds its own
+tacz:545x39	-	-	5	4	0.1
+tacz:300blk	-	-	5	5.5	0.14
+tacz:792x57	-	-	9	10	0.27
+tacz:40mm	-	tacz:m320	8	10	1.0
+# The Immersive Armorer gun pack (armorer_zerocontact)
+immersive_armorer:ap_ammo	tacz:308	assult_rifle	10	8	0.3
+immersive_armorer:454_casul	revolver=tacz:357mag,pistol_9mm=tacz:45acp	revolver	7	9	0.2
+immersive_armorer:20mm	-	dual_barrel_cannon	20	35	1.5
+immersive_armorer:cut_steel_rod	-	railgun	16	22	0.8
+immersive_armorer:burst_capacitor	-	standard_rail_pistol_mk2	6	6	0.15
+immersive_armorer:stream_capacitor	-	standard_rail_smg_mk1	5	4.5	0.1
+immersive_armorer:high_power_capacitor	-	plasma_gun	12	18	0.6
+immersive_armorer:chemical	-	chemical_thrower	1	2	0.02

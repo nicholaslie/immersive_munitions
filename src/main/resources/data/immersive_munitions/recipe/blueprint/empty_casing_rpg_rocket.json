@@ -1,6 +1,6 @@
 {
   "type": "immersiveengineering:blueprint",
-  "category": "grenade_projectiles",
+  "category": "heavy_projectiles",
   "inputs": [
     {"basePredicate": {"tag": "c:paper"}, "count": 3},
     {"tag": "c:plates/steel"}

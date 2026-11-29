@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "zerocontact"}],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "immersive_munitions:empty_casing_50bmg"},
+    {"item": "immersive_munitions:projectile_50bmg_api_t"},
+    {"tag": "c:gunpowders"}
+  ],
+  "result": {"id": "zerocontact:50bmg_api_t", "count": 1}
+}

@@ -8,7 +8,11 @@ import blusunrize.immersiveengineering.api.crafting.TagOutputList;
 import blusunrize.immersiveengineering.api.crafting.cache.CachedRecipeList;
 import dev.immersive_munitions.registry.ModRecipes;
 import dev.immersive_munitions.tacz.TaczAmmoStacks;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
@@ -31,7 +35,7 @@ public class AmmoAssemblyRecipe extends MultiblockRecipe {
 
     public AmmoAssemblyRecipe(IngredientWithSize casing, IngredientWithSize projectile, IngredientWithSize gunpowder,
                               String ammoId, int count, int time, int energy, boolean hideProjectile) {
-        super(new TagOutput(TaczAmmoStacks.create(ammoId, count)), ModRecipes.AMMO_ASSEMBLY, time, energy, () -> AS_WRITTEN);
+        super(new TagOutput(output(ammoId, count)), ModRecipes.AMMO_ASSEMBLY, time, energy, () -> AS_WRITTEN);
         this.casing = casing;
         this.projectile = projectile;
         this.gunpowder = gunpowder;
@@ -40,18 +44,39 @@ public class AmmoAssemblyRecipe extends MultiblockRecipe {
         this.hideProjectile = hideProjectile;
 
         setInputListWithSizes(List.of(casing, projectile, gunpowder));
-        outputList = new TagOutputList(new TagOutput(TaczAmmoStacks.create(ammoId, count)));
+        outputList = new TagOutputList(new TagOutput(output(ammoId, count)));
         fluidInputList = List.of();
         fluidOutputList = List.of();
     }
 
+    /**
+     * What a recipe makes: a TaCZ round by ammo id ("9mm", or with a namespace, "immersive_armorer:20mm"), or with
+     * "item:" an item of its own (Zero Contact's ammo variants, "item:zerocontact:9x19ap").
+     */
+    public static ItemStack output(String ammoId, int count) {
+        if (!ammoId.startsWith(ITEM)) return TaczAmmoStacks.create(ammoId, count);
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(ammoId.substring(ITEM.length())));
+        return item == Items.AIR ? ItemStack.EMPTY : item.getDefaultInstance().copyWithCount(count);
+    }
+
+    private static final String ITEM = "item:";
+
+    /**
+     * The recipe for a casing, picked by the projectile loaded in the assembler: a caliber's casing goes into several
+     * recipes (the plain round and Zero Contact's variants), told apart by their projectile. With no match (or none
+     * loaded) the plain round's, the one that makes TaCZ ammo.
+     */
     @Nullable
-    public static RecipeHolder<AmmoAssemblyRecipe> findForCasing(Level level, ItemStack casingStack) {
+    public static RecipeHolder<AmmoAssemblyRecipe> findForCasing(Level level, ItemStack casingStack, ItemStack loadedProjectile) {
         if (casingStack.isEmpty()) return null;
+        RecipeHolder<AmmoAssemblyRecipe> fallback = null;
         for (RecipeHolder<AmmoAssemblyRecipe> recipe : RECIPES.getRecipes(level)) {
-            if (recipe.value().casing.test(casingStack)) return recipe;
+            if (!recipe.value().casing.test(casingStack)) continue;
+            if (!loadedProjectile.isEmpty() && recipe.value().projectile.testIgnoringSize(loadedProjectile)) return recipe;
+            if (fallback == null || (fallback.value().ammoId.startsWith(ITEM) && !recipe.value().ammoId.startsWith(ITEM)))
+                fallback = recipe;
         }
-        return null;
+        return fallback;
     }
 
     @Override
