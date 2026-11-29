@@ -4,6 +4,10 @@
 
 Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.7.0-beta), only Fixed raises the last (0.6.1-beta).
 
+### Changed
+
+- New mod logo: the redrawn 5.56 round on the badge, at 160x160 so it keeps the new art's detail.
+
 ## 0.6.0-beta (2026-11-29)
 
 Zero Contact support, the Immersive Armorer working with it, hand-loading, fewer blueprints and Engineer's Manual pages.
