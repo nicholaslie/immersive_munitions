@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.6.0-beta), only Fixed raises the last (0.5.2-beta).
+Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.7.0-beta), only Fixed raises the last (0.6.1-beta).
+
+## 0.6.0-beta (2026-11-29)
+
+Zero Contact support, the Immersive Armorer working with it, hand-loading, fewer blueprints and Engineer's Manual pages.
 
 ### Added
 
