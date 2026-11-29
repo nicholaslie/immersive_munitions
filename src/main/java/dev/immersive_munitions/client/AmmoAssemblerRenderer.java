@@ -299,8 +299,15 @@ public class AmmoAssemblerRenderer implements BlockEntityRenderer<MultiblockBloc
         pose.translate(cx + SCREEN_ICON_DX, SCREEN_Y, SCREEN_Z + SCREEN_ICON_SIZE * 0.05f);
         pose.mulPose(Axis.YP.rotationDegrees(180));    // face the front
         pose.scale(SCREEN_ICON_SIZE, SCREEN_ICON_SIZE, SCREEN_ICON_SIZE * 0.1f);
-        mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, overlay, pose,
-                buffers, level, 0);
+        // projectiles show their unlabeled inventory icon, so every caliber fills the screen alike (their world
+        // sprite is drawn at true scale and would be tiny); anything else draws as usual
+        BakedModel icon = LabeledItemModels.screenModel(stack);
+        if (icon != null)
+            mc.getItemRenderer().render(stack, ItemDisplayContext.FIXED, false, pose, buffers, LightTexture.FULL_BRIGHT,
+                    overlay, icon);
+        else
+            mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, overlay, pose,
+                    buffers, level, 0);
         pose.popPose();
         drawText(font, String.valueOf(stack.getCount()), cx + SCREEN_COUNT_DX, SCREEN_Y, SCREEN_TEXT, pose, buffers);
     }
