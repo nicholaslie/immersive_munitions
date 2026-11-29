@@ -260,3 +260,43 @@ def twenty_set(shank=True):
                 'projectile':Obj(proj,pz,scale=scale,center=OAL),
                 'seated':Obj([(y+sh,r) for y,r in proj],[(a+sh,bb+sh,m) for a,bb,m in pz],scale=scale,center=OAL)}
     return b
+
+# ---------- RPG-7 round: a body of revolution plus fins ----------
+class Rocket:
+    """A body of revolution (pts, zones) plus four fins: thin plates at 45 degrees, from radius r_in out to
+    r_out(y) between heights y0..y1, coloured fin_mat. Radii are drawn `wide` times true so the long, thin round
+    reads in an inventory slot."""
+    def __init__(self, pts, zones, fins, scale=1.0, fin_mat='grey', fin_t=0.8, wide=1.8):
+        pts=[(y,r*wide) for y,r in pts]
+        fins=[(y0,y1,r_in*wide,(lambda f:lambda y:f(y)*wide)(r_out)) for y0,y1,r_in,r_out in fins]
+        self.body=Obj(pts,zones,scale=scale)
+        self.s=scale; self.fins=fins; self.fin_mat=fin_mat; self.t=fin_t*scale
+        self.base,self.H=self.body.base,self.body.H
+        self.C=self.body.C; self.wall=0.0; self.crimp=False
+    def _fins(self,X,Yo,Z):
+        d=np.full(np.shape(X),1e9)
+        for y0,y1,r_in,r_out in self.fins:
+            y0,y1,r_in=y0*self.s,y1*self.s,r_in*self.s
+            ro=r_out(Yo/self.s)*self.s
+            for a in (math.pi/4,3*math.pi/4,5*math.pi/4,7*math.pi/4):
+                u=X*math.cos(a)+Z*math.sin(a); v=-X*math.sin(a)+Z*math.cos(a)
+                d=np.minimum(d,np.maximum.reduce([np.abs(v)-self.t,r_in-u,u-ro,y0-Yo,Yo-y1]))
+        return d
+    def sdf(self,X,Y,Z):
+        Yo=Y+self.C/2
+        return np.minimum(self.body.sdf(X,Yo-self.body.C/2,Z),self._fins(X,Yo,Z))
+    def mat_xyz(self,X,Y,Z):
+        Yo=Y+self.C/2
+        fin=self._fins(X,Yo,Z)<self.body.sdf(X,Yo-self.body.C/2,Z)
+        return np.where(fin,MATS.index(self.fin_mat),self.body.mat_at(Yo))
+
+def rpg_rocket(scale):
+    """The PG-7V as it's loaded: khaki paper booster at the back with the fins folded flat along it, a nozzle ring,
+    the grey sustainer motor, a brass band, the olive warhead (short cylinder, long cone) and the fuze tip."""
+    pts=[(0,3.8),(0.8,4.2),(30,4.2),(30.01,3.0),(32,3.0),(32.01,2.6),(52,2.6)]
+    y=52; R=4.25; top=y+34
+    pts+=[(y+0.01,3.6),(y+2,3.6),(y+2.01,R),(y+12,R)]+[(y+12+22*i/8,R+(1.2-R)*i/8) for i in range(1,9)]
+    pts+=[(top+0.01,1.0),(top+5,0.7),(top+5.6,0.35)]
+    zones=[(0,30,'khaki'),(30,32,'steel'),(32,y,'grey'),(y,y+2,'brass'),(y+2,top,'olive'),(top,top+6,'steel')]
+    folded=[(4,27,4.0,lambda yy:np.full(np.shape(yy),4.75))]
+    return Rocket(pts,zones,folded,scale)

@@ -15,6 +15,7 @@ RAMPS = {k:[hexc(c) for c in v] for k,v in {
  'alu'   :['#202326','#34383d','#50565c','#6f767c','#8d949b','#aab1b7','#dce1e4','#f1f4f6'],   # the 40mm's case
  'plastic':['#2a2b2e','#45474c','#64676d','#878a91','#a9acb2','#c8cacf','#e2e3e6','#f7f7f8'],   # the 12 gauge's shot cup
  'lead'  :['#1a1c21','#22252d','#2b2e38','#373b47','#474c5c','#5c6277','#6b728a','#7a829b'],   # IE's lead (its nugget and ingot)
+ 'khaki' :['#231c12','#3a2f1e','#54452c','#6f5c3b','#8c7650','#a99268','#c6b088','#e2d2b0'],   # the RPG round's paper booster
 }.items()}
 MATS = list(RAMPS)
 

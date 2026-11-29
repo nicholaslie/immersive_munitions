@@ -14,7 +14,7 @@ except ImportError:
     sys.path.insert(0, os.path.join(here, 'pilshim'))
 from engine import make_set, make_icon, View, Rx
 import math
-from calibers import CAL, cartridge_set, grenade_set, shell_set, twenty_set
+from calibers import CAL, cartridge_set, grenade_set, shell_set, twenty_set, rpg_rocket
 
 # one camera for every part: steep enough that a casing's open mouth reads, close to the old loaded-round angle
 VIEW = View(Rx(math.radians(24)), Rx(math.radians(24)))
@@ -57,4 +57,11 @@ if __name__ == '__main__':
             make_icon(lambda s, part=part: build(s)[part], view, size=SIZE).save(
                 os.path.join(out, 'icons', folder, prefix + n + '.png'))
         print(n, end=' ', flush=True)
+    # the RPG-7 round: no casing or projectile, so just the round, filling the frame (sprite and icon alike)
+    if not only or 'rpg_rocket' in only:
+        im = make_icon(rpg_rocket, VIEW, size=SIZE)
+        for folder in ('rounds', os.path.join('icons', 'rounds')):
+            os.makedirs(os.path.join(out, folder), exist_ok=True)
+            im.save(os.path.join(out, folder, 'round_rpg_rocket.png'))
+        print('rpg_rocket', end=' ', flush=True)
     print()

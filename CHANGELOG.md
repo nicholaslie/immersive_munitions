@@ -13,6 +13,7 @@ Changes since the last release. The next version number follows from them: anyth
 - The 12 gauge hull is red again, with a clearer crimp, and its projectile is now a shot cup full of lead buckshot.
 - The 20mm is drawn as a conventional 20x102 cannon round with an olive high-explosive shell.
 - The AP round's black paint covers only its tip.
+- The RPG-7 round's icon is redrawn at 128x128 as a loaded PG-7V: olive warhead, grey motor and the paper booster charge with its fins folded.
 
 ### Fixed
 
