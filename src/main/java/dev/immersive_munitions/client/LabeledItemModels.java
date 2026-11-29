@@ -2,10 +2,13 @@ package dev.immersive_munitions.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.immersive_munitions.ImmersiveMunitions;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.model.BakedModelWrapper;
@@ -35,9 +38,27 @@ public final class LabeledItemModels {
         return ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/labeled/" + item.getPath());
     }
 
+    // Projectiles also have their inventory icon without the label (models/item/screen/), for the Ammunition
+    // Assembler's front screen: their world sprite is drawn at true scale, so it'd be tiny there
+    private static ResourceLocation screen(ResourceLocation item) {
+        return ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/screen/" + item.getPath());
+    }
+
+    /** The model to show this item on a screen (its unlabeled inventory icon), or null to draw it as usual. */
+    public static BakedModel screenModel(ItemStack stack) {
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (id == null || !id.getNamespace().equals(ImmersiveMunitions.MODID) || !id.getPath().startsWith("projectile_"))
+            return null;
+        ModelManager models = Minecraft.getInstance().getModelManager();
+        BakedModel model = models.getModel(screen(id));
+        return model == models.getMissingModel() ? null : model;
+    }
+
     @SubscribeEvent
     public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         items().forEach(item -> event.register(labeled(item)));
+        items().stream().filter(item -> item.getPath().startsWith("projectile_"))
+                .forEach(item -> event.register(screen(item)));
     }
 
     @SubscribeEvent

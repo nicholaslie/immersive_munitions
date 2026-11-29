@@ -151,9 +151,11 @@ public class Labels {
      * One of our items that shows its label only in inventories: the item model uses the plain sprite
      * (textures/.../unlabeled/), and models/item/labeled/ holds the labeled one, which
      * client/LabeledItemModels swaps in for GUI rendering. Skipped if the mod has no such item.
+     * With screen, it also writes the icon without its label (textures/.../icon/) and models/item/screen/, which the
+     * Ammunition Assembler's front screens draw, so every projectile shows there at the same size.
      */
     static BufferedImage item(Cal c, String itemPrefix, String texDir, String texPrefix, BufferedImage plain,
-                              BufferedImage icon) throws Exception {
+                              BufferedImage icon, boolean screen) throws Exception {
         BufferedImage labeled = stamp(icon, c);
         String item = itemPrefix + c.id(), tex = texPrefix + c.id();
         if (!c.armorer() && !new File(MODELS + item + ".json").exists()) return labeled;
@@ -161,6 +163,10 @@ public class Labels {
         write(plain, TEX + texDir + "unlabeled/" + tex + ".png", false);
         writeModel(MODELS + item + ".json", texDir + "unlabeled/" + tex);
         writeModel(MODELS + "labeled/" + item + ".json", texDir + tex);
+        if (screen) {
+            write(icon, TEX + texDir + "icon/" + tex + ".png", false);
+            writeModel(MODELS + "screen/" + item + ".json", texDir + "icon/" + tex);
+        }
         return labeled;
     }
 
@@ -198,11 +204,11 @@ public class Labels {
                 checkClear(casingIcon, c, "casing");
                 checkClear(bulletIcon, c, "projectile");
                 casing = item(c, "empty_casing_", "ammo/empty_casings/", "casing_",
-                        read("art/sprites/casings/casing_" + c.id() + ".png"), casingIcon);
+                        read("art/sprites/casings/casing_" + c.id() + ".png"), casingIcon, false);
                 bullet = item(c, "projectile_", "ammo/projectiles/", "bullet_",
-                        read("art/sprites/bullets/bullet_" + c.id() + ".png"), bulletIcon);
+                        read("art/sprites/bullets/bullet_" + c.id() + ".png"), bulletIcon, true);
                 BufferedImage moldArt = read("art/molds/categories/mold_" + c.cat() + ".png");
-                mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt);
+                mold = item(c, "mold_casing_", "molds/", "mold_casing_", moldArt, moldArt, false);
             }
             previewRows.add(new BufferedImage[]{round, casing, bullet, mold});
         }
