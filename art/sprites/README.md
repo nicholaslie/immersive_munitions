@@ -15,8 +15,12 @@ The matched sprites are what items look like in the world, and what the Ammuniti
 projectile rests in the casing's shaded mouth, then the press pushes it down into the round. The icons are only
 used in inventories (with the caliber label) and as TaCZ's ammo icons in the bundled icon pack.
 
-The non-cartridge ammo in `rounds/` stays 64x64 and has no icon of its own: `round_rpg_rocket.png` (drawn by
-`art/labels/Rocket.java`) and the Immersive Armorer's rod, capacitor cells and chemical (`art/labels/ArmorerAmmo.java`).
+`round_rpg_rocket.png` is the RPG-7 round, a loaded PG-7V (olive warhead, brass band, grey motor, khaki paper
+booster with the fins folded along it), also made by `build_sets.py` (`calibers.rpg_rocket`, radii drawn 1.8x true
+so it reads in a slot). It has no casing or projectile, so its sprite and icon are the same image.
+
+The Immersive Armorer's rod, capacitor cells and chemical in `rounds/` stay 64x64 and have no icon of their own
+(drawn by `art/labels/ArmorerAmmo.java`).
 
 ## Calibers
 

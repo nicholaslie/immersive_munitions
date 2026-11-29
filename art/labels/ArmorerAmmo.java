@@ -6,7 +6,7 @@ import javax.imageio.ImageIO;
 /*
  * Draws the Immersive Armorer gun pack's ammo that isn't a cartridge (no label), to match the other ammo art: upright,
  * lit from the upper left, the ramps of sprites/source/engine.py plus glass and liquid ones. Each is turned like a
- * lathe part, as in Rocket.java.
+ * lathe part.
  *   - cut_steel_rod: a short steel bar with cut ends (railgun)
  *   - burst_capacitor, stream_capacitor, high_power_capacitor: glass cells with copper end caps and a copper coil
  *     around a glowing core; burst short and red, stream long and slim and blue, high power wide and yellow
