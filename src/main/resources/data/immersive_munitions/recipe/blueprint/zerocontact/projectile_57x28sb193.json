@@ -6,5 +6,5 @@
     {"tag": "c:plates/copper"},
     {"basePredicate": {"tag": "c:wires/lead"}, "count": 2}
   ],
-  "result": {"id": "immersive_munitions:projectile_57x28sb193", "count": 2}
+  "result": {"id": "immersive_munitions:projectile_57x28sb193", "count": 16}
 }

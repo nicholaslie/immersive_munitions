@@ -5,5 +5,5 @@
   "inputs": [
     {"basePredicate": {"tag": "c:plates/copper"}, "count": 2}
   ],
-  "result": {"id": "immersive_munitions:projectile_45acp_rip", "count": 2}
+  "result": {"id": "immersive_munitions:projectile_45acp_rip", "count": 16}
 }

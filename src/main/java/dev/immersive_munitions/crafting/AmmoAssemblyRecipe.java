@@ -6,6 +6,7 @@ import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.crafting.TagOutputList;
 import blusunrize.immersiveengineering.api.crafting.cache.CachedRecipeList;
+import dev.immersive_munitions.ServerConfig;
 import dev.immersive_munitions.registry.ModRecipes;
 import dev.immersive_munitions.tacz.TaczAmmoStacks;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,7 +24,10 @@ import java.util.List;
 public class AmmoAssemblyRecipe extends MultiblockRecipe {
     public static final CachedRecipeList<AmmoAssemblyRecipe> RECIPES = new CachedRecipeList<>(ModRecipes.AMMO_ASSEMBLY);
     // IE scales its machines' time and energy by config; the assembler has no such config, so it runs as written
-    private static final RecipeMultiplier AS_WRITTEN = new RecipeMultiplier(() -> 1, () -> 1);
+    // the per-world speed and power settings (ServerConfig), 1 until a world's config has loaded
+    private static final RecipeMultiplier AS_WRITTEN = new RecipeMultiplier(
+            () -> ServerConfig.SPEC.isLoaded() ? ServerConfig.ASSEMBLER_TIME.get() : 1,
+            () -> ServerConfig.SPEC.isLoaded() ? ServerConfig.ASSEMBLER_ENERGY.get() : 1);
 
     public final IngredientWithSize casing;
     public final IngredientWithSize projectile;

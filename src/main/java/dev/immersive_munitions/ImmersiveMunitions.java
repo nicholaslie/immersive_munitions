@@ -6,6 +6,7 @@ import dev.immersive_munitions.compat.ZeroContactCompat;
 import dev.immersive_munitions.registry.AmmoComponentItems;
 import dev.immersive_munitions.registry.CreativeIconItems;
 import dev.immersive_munitions.registry.ModBlocks;
+import dev.immersive_munitions.registry.ModBlueprintBook;
 import dev.immersive_munitions.registry.ModItems;
 import dev.immersive_munitions.registry.ModMenus;
 import dev.immersive_munitions.registry.ModMultiblocks;
@@ -42,12 +43,14 @@ public class ImmersiveMunitions {
         ModParticles.TYPES.register(bus);
         ModSounds.SOUNDS.register(bus);
         ModMenus.MENUS.register(bus);
+        ModBlueprintBook.register(bus);
         ModTabs.TABS.register(bus);
         ModBiomeModifiers.SERIALIZERS.register(bus);
         RemovedWeaponLoot.LOOT_MODIFIERS.register(bus);
 
         bus.addListener(this::commonSetup);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

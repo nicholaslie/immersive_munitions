@@ -30,7 +30,7 @@ public final class ZeroContactModels {
 
     @SubscribeEvent
     public static void onRegisterModels(ModelEvent.RegisterAdditional event) {
-        if (!ZeroContactCompat.loaded()) return;
+        if (!ZeroContactCompat.enabled()) return;
         for (ZeroContactCompat.Variant v : ZeroContactCompat.VARIANTS) {
             event.register(round(v.id(), false));
             event.register(round(v.id(), true));
@@ -39,7 +39,7 @@ public final class ZeroContactModels {
 
     @SubscribeEvent
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        if (!ZeroContactCompat.loaded()) return;
+        if (!ZeroContactCompat.enabled()) return;
         if (!Minecraft.getInstance().getResourcePackRepository().getSelectedIds().contains(BundledAmmoResourcePack.PACK_ID)) return;
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         BakedModel missing = models.get(ModelBakery.MISSING_MODEL_VARIANT);

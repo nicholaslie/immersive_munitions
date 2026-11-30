@@ -1,0 +1,36 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cover": "immersive_munitions:block/blueprint_book_cover",
+    "pages": "immersive_munitions:block/blueprint_book_pages",
+    "spread": "immersive_munitions:block/blueprint_book_spread",
+    "spine": "immersive_munitions:block/blueprint_book_spine",
+    "particle": "immersive_munitions:block/blueprint_book_cover"
+  },
+  "elements": [
+    {"name": "spine", "from": [7.5, 0, 3], "to": [8.5, 0.5, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 1, 10], "texture": "#spine"}, "down": {"uv": [0, 0, 1, 10], "texture": "#spine"},
+        "north": {"uv": [0, 0, 1, 0.5], "texture": "#spine"}, "south": {"uv": [0, 0, 1, 0.5], "texture": "#spine"}}},
+    {"name": "left board", "from": [0.5, 0, 3], "to": [7.5, 0.5, 13],
+      "faces": {
+        "down": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "up": {"uv": [0, 0, 7, 10], "texture": "#cover"},
+        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
+        "west": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}},
+    {"name": "right board", "from": [8.5, 0, 3], "to": [15.5, 0.5, 13],
+      "faces": {
+        "down": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "up": {"uv": [0, 0, 7, 10], "texture": "#cover"},
+        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
+        "east": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}},
+    {"name": "left pages", "from": [1, 0.5, 3.25], "to": [7.5, 1.25, 12.75],
+      "faces": {
+        "up": {"uv": [0, 0, 6.5, 9.5], "texture": "#spread"},
+        "north": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"}, "south": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"},
+        "west": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}, "east": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}}},
+    {"name": "right pages", "from": [8.5, 0.5, 3.25], "to": [15, 1.25, 12.75],
+      "faces": {
+        "up": {"uv": [7, 0, 13.5, 9.5], "texture": "#spread"},
+        "north": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"}, "south": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"},
+        "west": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}, "east": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}}}
+  ]
+}

@@ -3,6 +3,7 @@ package dev.immersive_munitions.compat;
 import blusunrize.immersiveengineering.common.register.IEItems;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IAmmo;
+import dev.immersive_munitions.Config;
 import dev.immersive_munitions.registry.AmmoComponentItems;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +42,7 @@ public final class ArmorerCompat {
      * from the server's. A dedicated server always asks its own.
      */
     public static boolean packLoaded(boolean client) {
+        if (!Config.ARMORER_ENABLED.get()) return false;   // switched off: treated as if the pack were missing
         return client && FMLEnvironment.dist == Dist.CLIENT ? TimelessAPI.getClientAmmoIndex(PROBE).isPresent() : TimelessAPI.getCommonAmmoIndex(PROBE).isPresent();
     }
 

@@ -3,8 +3,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_50bmg_12g_40mm",
   "inputs": [
-    {"tag": "c:dusts/aluminum"},
+    {"basePredicate": {"tag": "c:dusts/aluminum"}, "count": 2},
     {"item": "minecraft:blaze_powder"}
   ],
-  "result": {"id": "immersive_munitions:projectile_12g_db", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_12g_db", "count": 8}
 }

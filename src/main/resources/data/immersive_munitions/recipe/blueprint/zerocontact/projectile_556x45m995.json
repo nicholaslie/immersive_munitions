@@ -3,9 +3,9 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_556_57",
   "inputs": [
-    {"tag": "c:plates/copper"},
-    {"tag": "c:rods/steel"},
+    {"basePredicate": {"tag": "c:plates/copper"}, "count": 2},
+    {"basePredicate": {"tag": "c:rods/steel"}, "count": 2},
     {"tag": "c:dusts/coal_coke"}
   ],
-  "result": {"id": "immersive_munitions:projectile_556x45m995", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_556x45m995", "count": 8}
 }

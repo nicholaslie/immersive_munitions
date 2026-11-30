@@ -65,6 +65,18 @@ public final class ZeroContactCompat {
         return ModList.get().isLoaded(MODID);
     }
 
+    /** Whether Zero Contact is installed and our support for it is on (config zerocontact.enabled). */
+    public static boolean enabled() {
+        return loaded() && Config.ZERO_CONTACT_ENABLED.get();
+    }
+
+    /** One of Zero Contact's ammo variant items (what our assembler and hand-loading recipes make). */
+    public static boolean isVariantRound(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return MODID.equals(id.getNamespace()) && VARIANTS.stream().anyMatch(v -> v.id().equals(id.getPath()));
+    }
+
     private static Set<Item> items;
 
     /** Our projectiles for the variants. */
@@ -92,7 +104,7 @@ public final class ZeroContactCompat {
      * field of WorkBenchEntity; it's read on both sides, so this runs in common setup on both.
      */
     public static void removeWorkbenchAmmo() {
-        if (!loaded() || !Config.REMOVE_ZERO_CONTACT_AMMO.get()) return;
+        if (!enabled() || !Config.REMOVE_ZERO_CONTACT_AMMO.get()) return;
         try {
             Field field = Class.forName("net.zerocontact.item.block.WorkBenchEntity").getField("recipeData");
             List<?> recipes = (List<?>) field.get(null);

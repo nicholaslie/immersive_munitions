@@ -60,7 +60,7 @@ public class ImmersiveMunitionsJei implements IModPlugin {
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         var ingredients = runtime.getIngredientManager();
         boolean ieWeapons = Config.REMOVE_IE_WEAPONS.get(), noArmorer = !ArmorerCompat.packLoaded(true);
-        boolean noZeroContact = !ZeroContactCompat.loaded();
+        boolean noZeroContact = !ZeroContactCompat.enabled();
         List<ItemStack> hidden = ingredients.getAllIngredients(VanillaTypes.ITEM_STACK).stream()
                 .filter(stack -> MaterialCompat.isHidden(stack.getItem()) || (ieWeapons && RemovedRecipes.isIeWeaponStack(stack))
                         || (noArmorer && ArmorerCompat.isArmorerStack(stack)) || ArmorerCompat.isReplacedStack(stack)

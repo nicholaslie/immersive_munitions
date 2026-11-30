@@ -67,8 +67,11 @@ public final class ModTabs {
         switch (section) {
             // ModItems also holds the block items, so this covers the ore and storage blocks. Leaves out what Create or
             // Immersive Geology already provide (MaterialCompat)
-            case MATERIALS -> ModItems.ITEMS.getEntries().stream().map(DeferredHolder::get)
-                    .filter(item -> !MaterialCompat.isHidden(item)).forEach(item -> out.add(new ItemStack(item)));
+            case MATERIALS -> {
+                out.add(new ItemStack(ModBlueprintBook.ITEM.get()));
+                ModItems.ITEMS.getEntries().stream().map(DeferredHolder::get)
+                        .filter(item -> !MaterialCompat.isHidden(item)).forEach(item -> out.add(new ItemStack(item)));
+            }
             case MOLDS -> addParts(AmmoComponentItems.CASING_MOLDS, out);
             case SHELLS -> {
                 addParts(AmmoComponentItems.EMPTY_CASINGS, out);
@@ -76,7 +79,7 @@ public final class ModTabs {
             }
             case PROJECTILES -> {
                 addParts(AmmoComponentItems.PROJECTILES, out);
-                if (ZeroContactCompat.loaded())    // Zero Contact's ammo variants, after the plain calibers
+                if (ZeroContactCompat.enabled())    // Zero Contact's ammo variants, after the plain calibers
                     AmmoComponentItems.ZERO_CONTACT_PROJECTILES.values().forEach(item -> out.add(new ItemStack(item.get())));
             }
         }

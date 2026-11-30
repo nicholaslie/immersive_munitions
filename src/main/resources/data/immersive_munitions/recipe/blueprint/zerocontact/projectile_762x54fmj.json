@@ -3,8 +3,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_762",
   "inputs": [
-    {"tag": "c:plates/steel"},
-    {"basePredicate": {"tag": "c:wires/lead"}, "count": 2}
+    {"basePredicate": {"tag": "c:plates/steel"}, "count": 2},
+    {"basePredicate": {"tag": "c:wires/lead"}, "count": 3}
   ],
-  "result": {"id": "immersive_munitions:projectile_762x54fmj", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_762x54fmj", "count": 8}
 }

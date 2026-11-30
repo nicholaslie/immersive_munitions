@@ -3,7 +3,7 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_50bmg_12g_40mm",
   "inputs": [
-    {"basePredicate": {"tag": "c:wires/lead"}, "count": 2}
+    {"basePredicate": {"tag": "c:wires/lead"}, "count": 4}
   ],
-  "result": {"id": "immersive_munitions:projectile_12g_ap", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_12g_ap", "count": 8}
 }

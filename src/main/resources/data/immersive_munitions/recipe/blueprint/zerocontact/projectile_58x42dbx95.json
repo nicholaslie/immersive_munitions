@@ -3,8 +3,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_545_58",
   "inputs": [
-    {"tag": "c:plates/brass"},
-    {"tag": "c:wires/lead"}
+    {"basePredicate": {"tag": "c:plates/brass"}, "count": 2},
+    {"basePredicate": {"tag": "c:wires/lead"}, "count": 2}
   ],
-  "result": {"id": "immersive_munitions:projectile_58x42dbx95", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_58x42dbx95", "count": 8}
 }

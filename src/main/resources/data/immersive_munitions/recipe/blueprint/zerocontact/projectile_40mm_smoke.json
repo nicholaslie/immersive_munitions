@@ -7,5 +7,5 @@
     {"item": "immersiveengineering:component_iron"},
     {"basePredicate": {"tag": "c:dusts/sulfur"}, "count": 2}
   ],
-  "result": {"id": "immersive_munitions:projectile_40mm_smoke", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_40mm_smoke", "count": 4}
 }

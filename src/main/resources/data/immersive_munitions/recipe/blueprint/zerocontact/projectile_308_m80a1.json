@@ -3,8 +3,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_308_338",
   "inputs": [
-    {"basePredicate": {"tag": "c:plates/copper"}, "count": 2},
+    {"basePredicate": {"tag": "c:plates/copper"}, "count": 3},
     {"tag": "c:nuggets/steel"}
   ],
-  "result": {"id": "immersive_munitions:projectile_308_m80a1", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_308_m80a1", "count": 8}
 }

@@ -3,7 +3,7 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_50bmg_12g_40mm",
   "inputs": [
-    {"tag": "c:wires/steel"}
+    {"basePredicate": {"tag": "c:wires/steel"}, "count": 2}
   ],
-  "result": {"id": "immersive_munitions:projectile_12g_flechette", "count": 1}
+  "result": {"id": "immersive_munitions:projectile_12g_flechette", "count": 8}
 }
