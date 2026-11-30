@@ -34,7 +34,7 @@ All of it turns on by itself when the other mod is installed, and can be turned 
 
 ## Building from source
 
-The primary branch is `1.21.1` (NeoForge 1.21.1, Java 21); `main` is the Forge 1.20.1 version (Java 17). Features land on `1.21.1` first and are carried to `main`.
+The primary branch is `1.21.1` (NeoForge 1.21.1, Java 21); `main` is the Forge 1.20.1 version (Java 17). Features land on `1.21.1` first and are carried to `main`. [DEVELOPMENT.md](DEVELOPMENT.md) covers carrying work between them, releasing, and picking the project back up after a break.
 
 ### 1.21.1 (this branch)
 
@@ -64,6 +64,12 @@ Run these from the repo root.
 | `java art/blueprint_book/BookArt.java` | The Blueprint Book's textures |
 
 `tools/gen_resources.py` rebuilds the zinc/brass models, tags, loot tables, recipes and worldgen; see [art/README.md](art/README.md) for the art sources.
+
+## Permission to continue this mod
+
+You don't need to ask before taking this mod further. Anyone may fork, update, port to other Minecraft or mod loader versions, rework, rebalance or republish Immersive Munitions, in whole or in part, on GitHub, CurseForge, Modrinth or anywhere else.
+
+The license's conditions still apply: what you publish stays GPL-3.0-or-later with its source available, and keeps the credits in [NOTICE.md](NOTICE.md). Material from other mods listed there stays under its own license, which this permission can't change.
 
 ## Credits and license
 

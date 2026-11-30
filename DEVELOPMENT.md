@@ -1,0 +1,85 @@
+# Picking the project back up
+
+Everything needed to resume work on Immersive Munitions after a break: where things stand, how the two branches are kept in step, how a release goes out, and the design rules agreed so far. [README.md](README.md) covers building and the generator scripts; [CHANGELOG.md](CHANGELOG.md) has what changed in each version.
+
+## Where things stand (2026-11-30)
+
+- **Released:** `0.6.0-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.6.0-beta` (main) and `v0.6.0-beta-1.21.1`.
+- **Done but not released:** the 0.7 work, on both branches, logged under `## Unreleased` in the changelog: the Blueprint Book, the config options, casing and projectile yields by size, the Gunsmith's copper trade, the README charts.
+- **Next:** test both 0.7 jars, then release `0.7.0-beta` (checklist below).
+
+## Roadmap
+
+| Version | Focus |
+|---|---|
+| 0.7.0 | Blueprint Book, config, production balance (done, to release) |
+| 0.8.0 | Reloading Press: a small hand-operated IE-style bench with its own recipe type. Hand-loading moves there, off the crafting table (`crafting/handload/` today) |
+| 0.9.0 | Zero Contact armour: IE recipes for its plates, carriers and helmets (made at Zero Contact's own Workbench today) |
+| 0.10.0 | Attachment recipes: TaCZ's and the Immersive Armorer's |
+| 0.11.0 | Gun recipes, and the Weapon Station. The biggest job, kept for last |
+| 1.0.0 | Full release, balance tuned from tester feedback |
+
+Bug fixes from testers go out as patch releases (0.7.1 …) whenever needed. Recipe changes that replace another mod's recipes (attachments, guns) go behind a config switch, like the existing ones.
+
+## Branches
+
+- **`1.21.1`** is the primary branch (NeoForge 21.1, ModDevGradle, Java 21). New work lands here first. IE, TaCZ and JEI come from Maven; nothing to download.
+- **`main`** is Forge 1.20.1 (ForgeGradle 6, Java 17). It needs the IE and TaCZ jars in `libs/` ([libs/README.md](libs/README.md)). Keep Gradle on 8.x there.
+- Both share the feature version (`mod_version` in `gradle.properties`). The 1.21.1 jar is named `immersive_munitions-1.21.1-<version>.jar`; main's builds as `immersive_munitions-<version>.jar`, renamed `immersive_munitions-1.20.1-<version>.jar` when handed out.
+- Dev worlds: `run-1.21.1/` (1.21.1) and `run/` (1.20.1), both ignored by git.
+
+### Carrying work from 1.21.1 to main
+
+1. Commit the work on `1.21.1`.
+2. Make a worktree of main next to the repo, with the dependency jars: `git worktree add ../im-main-wt main`, then copy `libs/*.jar` into `../im-main-wt/libs/`.
+3. In the worktree: `git cherry-pick --no-commit <commit>`.
+4. **Data:** 1.21.1 uses singular folders (`recipe/`, `loot_table/`), main plural (`recipes/`, `loot_tables/`). Delete the singular ones the cherry-pick brought in, keep main's files, then regenerate the cartridge recipes with `sh tools/port120/port-recipes.sh` (it converts the generator from 1.21.1 and runs it). `git diff` should then show only the changes being carried over. Hand-written data (loot tables, single recipes) is converted by hand: `c:` tags become `forge:`, `basePredicate` → `base_ingredient`, result `"id"` → `"item"`, `neoforge:conditions` → `conditions`, data components → `nbt`, `copy_components` → `copy_name` / `copy_nbt`.
+5. **Java:** the usual differences: `DeferredHolder` → `RegistryObject`, data components → item NBT, `player.openMenu(provider, buf -> …)` → `NetworkHooks.openScreen`, `IMenuTypeExtension` → `IForgeMenuType`, `ModConfigSpec` → `ForgeConfigSpec` (no `gameRestart()`), `RecipeHolder` → the recipe itself (`getId()`), `ResourceLocation.fromNamespaceAndPath` → `new ResourceLocation`, `mouseScrolled` takes one delta, `useWithoutItem` → `use`. Item model loaders are `forge:` instead of `neoforge:`. Main has no in-game config screen (Configured provides one).
+6. **Access transformers** on main use SRG names (`f_40220_`, not `x`). Look a field up in `~/.gradle/caches/forge_gradle/.../client_mappings.txt` (official → obfuscated) and then `mcp_config-1.20.1-obf_to_srg.tsrg` (obfuscated → SRG).
+7. The worktree checks files out with CRLF (`core.autocrlf=true`); convert edited files to LF (`sed -i 's/\r$//'`) before patching them with scripts. Git stores LF either way.
+8. `gradlew.bat build`, commit, push, then `git worktree remove ../im-main-wt`.
+
+## Releasing
+
+1. Test both jars in a real instance (the test instance with Immersive Armorer and Zero Contact: `F:/CurseForge/Instances/IE testing instance`).
+2. Raise `mod_version` on both branches: Added or Changed in the Unreleased section means a MINOR bump (`0.7.0-beta`), Fixed only means PATCH (`0.6.1-beta`).
+3. In `CHANGELOG.md`, rename `## Unreleased` to `## <version> (<date>)` and start a new empty Unreleased section.
+4. Build both, commit "Release <version> …", tag (`v<version>` on main, `v<version>-1.21.1` on 1.21.1), push both branches and the tags.
+5. Jars for testing and upload go in `Desktop/Immersive Munitions/Immersive Munitions <version> jars/`, both Minecraft versions together.
+6. Upload to CurseForge with the changelog section; the description and gallery images (including `art/charts/`) live there.
+
+Log every change under `## Unreleased` as it's made; that list decides the next version number.
+
+## Generated files
+
+Most data and art is generated; edit the generator, not its output. The full list of commands is in the README. The important ones:
+
+- `tools/CasingRecipes.java`: every casing, mold, projectile, blueprint and hand-loading recipe. Yields and costs are in `SIZES` (casings per ingot = projectiles per craft: pistol 16, magnum 12, rifle 8, heavy 4). Projectiles are split over 10 blueprints, each kept to 11 recipes or fewer: IE's workbench crashes the client past 12.
+- `java art/labels/Labels.java`: writes every labelled texture into the mod and the bundled TaCZ icon pack. Never hand-edit labelled textures under `src/`.
+- `java art/charts/AmmoCharts.java`: the README and gallery charts; rerun after changing yields or costs.
+- Zero Contact variants are all driven by `src/main/resources/assets/immersive_munitions/zerocontact_variants.tsv`; the mod, the generator, the sprite scripts and Labels.java read it.
+- Sprites: `art/sprites/` (see its README), generated with Blender's Python.
+
+## Design rules agreed so far
+
+- **The mod's aim:** the bridge between IE and TaCZ, meant to be played with the Immersive Armorer gun pack. Every integration is optional and on by default when the other mod is installed, with a config switch to turn it off.
+- **Standard ammunition first:** where another pack's ammo has a standard TaCZ equivalent, use the standard one (so Zero Contact's variants fit); keep a pack's own ammo only where there's none, with Zero Contact-compatible stats.
+- **One colour code for every nation** ("same factory, no bureaucracy"): tip = core (green steel tip, black steel core, blue hardened rod, violet carbide, orange incendiary), ring = function (red tracer, white subsonic). Default rounds carry no paint, except AP Ammo's black tip and the 20mm ring.
+- **Production balance:** a casing always costs one ingot; a press cycle and a workbench craft give the same number, so one press keeps pace with one workbench.
+- **Art:** ammo sprites are 128x128 matched sets (casing, projectile and round from one profile); the projectile fits the case mouth. Labels show only in inventories. Art changes are previewed before they're applied.
+- **Blueprint Book:** leather binding with brass corners, blueprint-blue pages, the screen in the same style.
+
+## Licences to respect
+
+- The mod is GPL-3.0-or-later; TaCZ's code (GPLv3) may be adapted with credit in [NOTICE.md](NOTICE.md).
+- **Never copy or trace** TaCZ's assets (CC BY-NC-ND 4.0), Zero Contact's assets (All Rights Reserved) or the Immersive Armorer pack (CC BY-NC-ND 4.0); never ship edited copies of its files. Draw our own art.
+- IE textures may be recoloured for addons, with credit; Immersive Geology's are LGPL. Only Immersive Farming's badge frame (MIT) may be used for the logo; the other Immersive mods reserve theirs.
+- Never ship vanilla textures (the zinc ores are an overlay on Minecraft's own stone).
+- Keep NOTICE.md current when any of this changes.
+
+## Gotchas
+
+- Singleplayer pauses when the game window loses focus (F3+P toggles it), so machines look frozen while you're in the editor.
+- VS Code's Java extension must import Gradle with a JDK 17–21 (`java.import.gradle.java.home` in user settings), not its bundled Java 25.
+- Don't let VS Code upgrade the Gradle wrapper to 9 on main: ForgeGradle 6 doesn't run on it.
+- Local copies of other mods' source for reference go in `reference/` (ignored by git). Read them for APIs; never copy them into `src/`.
