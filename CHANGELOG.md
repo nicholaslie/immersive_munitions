@@ -4,9 +4,16 @@
 
 Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.7.0-beta), only Fixed raises the last (0.6.1-beta).
 
+### Added
+
+- **More config options, with descriptions and names** for NeoForge's in-game config screen (Mods, Immersive Munitions, Config) and mods like Configured: switches for the Immersive Armorer support, the Zero Contact support, hand-loading, the Sphalerite vein, the Gunsmith's trades and Immersive Petroleum's fuels for the chemical, plus the Ammunition Assembler's time and energy per round (per world, so every player's belt runs in step). Options that need a world or game restart say so.
+- **Blueprint Book**: a leather-bound book with a slot for every blueprint in the game, grouped by mod, one each, that takes only that blueprint; hover a slot for its name. With many blueprint addons the index scrolls (mouse wheel or its scrollbar), and blueprints from a mod that has since been removed stay in the book, under "Unused", so they can be taken out. Crafted from a book, blue dye, paper and a steel plate. Its index follows the blueprints that are loaded: IE's, this mod's and any other addon's. In hand, right-click opens it and sneak-right-click on a block sets it down; while it's open, everyone nearby sees it open in your hand. Set down, it starts closed: right-click opens its blueprints (and the book, until you close the screen), and sneak-right-click with an empty hand leaves it lying open or closes it. Breaking it keeps the blueprints inside, like a shulker box.
+
 ### Changed
 
 - New mod logo: the redrawn 5.56 round on the badge, at 160x160 so it keeps the new art's detail.
+- Faster ammunition lines. Casings always cost one ingot in the metal press, and how many you get goes by size: pistol 16, magnum 12, rifle and 12 gauge 8, .338, .50 BMG, 20mm and 40mm 4 (40mm from aluminium). A workbench craft makes the same number of that caliber's projectiles, so one press keeps pace with one workbench, bigger ones costing more per batch: pistol 1 copper plate and 1 lead wire, magnum 1 plate and 2 wire, rifle 2 plates and 2 wire (AP: steel wire), .338 and .50 BMG 2 plates and 4 wire, 12 gauge 2 lead wire, 20mm a steel plate, copper plate and gunpowder, 40mm the same plus an iron mechanical component. Zero Contact variants cost what their caliber does, plus their own extras.
+- The Gunsmith buys copper ingots at Apprentice level instead of lead, so it no longer repeats his Journeyman trade.
 
 ## 0.6.0-beta (2026-11-29)
 

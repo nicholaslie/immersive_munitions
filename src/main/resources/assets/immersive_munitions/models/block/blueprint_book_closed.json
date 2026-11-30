@@ -1,0 +1,30 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cover": "immersive_munitions:block/blueprint_book_cover",
+    "pages": "immersive_munitions:block/blueprint_book_pages",
+    "spine": "immersive_munitions:block/blueprint_book_spine",
+    "particle": "immersive_munitions:block/blueprint_book_cover"
+  },
+  "elements": [
+    {"name": "spine", "from": [4, 0, 3], "to": [5, 2.5, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 1, 10], "texture": "#spine"}, "down": {"uv": [0, 0, 1, 10], "texture": "#spine"},
+        "west": {"uv": [0, 0, 10, 2.5], "texture": "#spine"}, "east": {"uv": [0, 0, 10, 2.5], "texture": "#spine"},
+        "north": {"uv": [0, 0, 1, 2.5], "texture": "#spine"}, "south": {"uv": [0, 0, 1, 2.5], "texture": "#spine"}}},
+    {"name": "back board", "from": [5, 0, 3], "to": [12, 0.5, 13],
+      "faces": {
+        "down": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "up": {"uv": [0, 0, 7, 10], "texture": "#cover"},
+        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
+        "east": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}},
+    {"name": "pages", "from": [5, 0.5, 3.25], "to": [11.5, 2, 12.75],
+      "faces": {
+        "north": {"uv": [0, 6, 6.5, 7.5], "texture": "#pages"}, "south": {"uv": [0, 6, 6.5, 7.5], "texture": "#pages"},
+        "east": {"uv": [0, 6, 9.5, 7.5], "texture": "#pages"}}},
+    {"name": "front board", "from": [5, 2, 3], "to": [12, 2.5, 13],
+      "faces": {
+        "up": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "down": {"uv": [0, 0, 7, 10], "texture": "#cover"},
+        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
+        "east": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}}
+  ]
+}

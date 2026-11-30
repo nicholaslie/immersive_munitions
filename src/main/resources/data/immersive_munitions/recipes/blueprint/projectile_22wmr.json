@@ -5,5 +5,5 @@
     {"tag": "forge:plates/copper"},
     {"tag": "forge:wires/lead"}
   ],
-  "result": {"item": "immersive_munitions:projectile_22wmr", "count": 2}
+  "result": {"item": "immersive_munitions:projectile_22wmr", "count": 16}
 }

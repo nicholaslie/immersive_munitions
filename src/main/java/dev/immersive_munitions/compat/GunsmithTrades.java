@@ -3,6 +3,7 @@ package dev.immersive_munitions.compat;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.common.register.IEItems;
+import dev.immersive_munitions.Config;
 import dev.immersive_munitions.registry.ModItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.resources.ResourceLocation;
@@ -20,11 +21,11 @@ import java.util.function.Supplier;
 /**
  * IE's Gunsmith villager, reworked around this mod: with IE's guns removed (RemovedRecipes) its bullet, blueprint and
  * revolver part trades are taken out of the pool, and it sells our projectile blueprints instead, one
- * gun type per level, and buys brass, gunpowder and lead. IE's wooden grip trade stays. Like any villager, it gets two
- * offers per level, picked from that level's list.
+ * gun type per level, and buys brass, gunpowder, copper and lead. IE's wooden grip trade stays. Like any villager, it
+ * gets two offers per level, picked from that level's list.
  *
  *   1 Novice      buys brass ingots, gunpowder (plus IE's wooden grip)
- *   2 Apprentice  pistol projectiles; buys lead ingots
+ *   2 Apprentice  pistol projectiles; buys copper ingots
  *   3 Journeyman  rifle projectiles; buys lead ingots
  *   4 Expert      heavy projectiles
  *   5 Master      Zero Contact's variant blueprints (heavy projectiles without it)
@@ -35,12 +36,13 @@ public final class GunsmithTrades {
     /** Called with the Gunsmith's trade lists, after IE has filled them. */
     public static void rework(Int2ObjectMap<List<ItemListing>> trades, boolean removeIeWeapons) {
         if (removeIeWeapons) trades.values().forEach(level -> level.removeIf(GunsmithTrades::isIeWeaponTrade));
+        if (!Config.GUNSMITH_TRADES.get()) return;   // config villagers.gunsmith_trades: leave him IE's own
 
         trades.get(1).add(buy(GunsmithTrades::brassIngot, 6, 10, 16, 2));
         trades.get(1).add(buy(() -> Items.GUNPOWDER, 8, 12, 16, 2));
 
         trades.get(2).add(blueprint("pistol_projectiles", 3, 6, 25));
-        trades.get(2).add(buy(GunsmithTrades::leadIngot, 4, 8, 16, 10));
+        trades.get(2).add(buy(() -> Items.COPPER_INGOT, 8, 12, 16, 10));   // for the projectiles' jackets
 
         trades.get(3).add(blueprint("rifle_projectiles", 5, 9, 30));
         trades.get(3).add(buy(GunsmithTrades::leadIngot, 4, 8, 16, 10));
@@ -48,7 +50,7 @@ public final class GunsmithTrades {
         trades.get(4).add(blueprint("heavy_projectiles", 8, 14, 30));
 
         // Zero Contact's variant blueprints, only with Zero Contact (their recipes don't load without it)
-        if (ZeroContactCompat.loaded())
+        if (ZeroContactCompat.enabled())
             for (String category : ZERO_CONTACT_BLUEPRINTS) trades.get(5).add(blueprint(category, 10, 16, 30));
         else trades.get(5).add(blueprint("heavy_projectiles", 8, 14, 30));
     }

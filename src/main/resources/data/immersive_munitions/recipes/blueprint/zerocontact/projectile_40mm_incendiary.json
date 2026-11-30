@@ -8,5 +8,5 @@
     {"item": "minecraft:blaze_powder"},
     {"tag": "forge:gunpowder"}
   ],
-  "result": {"item": "immersive_munitions:projectile_40mm_incendiary", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_40mm_incendiary", "count": 4}
 }

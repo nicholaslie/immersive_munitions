@@ -7,5 +7,5 @@
     {"item": "immersiveengineering:component_iron"},
     {"tag": "forge:gunpowder"}
   ],
-  "result": {"item": "immersive_munitions:projectile_40mm", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_40mm", "count": 4}
 }

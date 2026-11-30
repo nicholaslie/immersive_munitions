@@ -6,5 +6,5 @@
     {"tag": "forge:plates/copper"},
     {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
   ],
-  "result": {"item": "immersive_munitions:projectile_57x28sb193", "count": 2}
+  "result": {"item": "immersive_munitions:projectile_57x28sb193", "count": 16}
 }

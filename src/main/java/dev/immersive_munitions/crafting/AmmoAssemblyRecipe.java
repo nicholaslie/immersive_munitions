@@ -5,6 +5,7 @@ import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
 import blusunrize.immersiveengineering.api.crafting.cache.CachedRecipeList;
+import dev.immersive_munitions.ServerConfig;
 import dev.immersive_munitions.registry.ModRecipes;
 import dev.immersive_munitions.tacz.TaczAmmoStacks;
 import net.minecraft.core.NonNullList;
@@ -87,12 +88,13 @@ public class AmmoAssemblyRecipe extends MultiblockRecipe {
 
     @Override
     public int getTotalProcessTime() {
-        return time;
+        // the per-world speed and power settings (ServerConfig), as written until a world's config has loaded
+        return ServerConfig.SPEC.isLoaded() ? (int) Math.max(1, time * ServerConfig.ASSEMBLER_TIME.get()) : time;
     }
 
     @Override
     public int getTotalProcessEnergy() {
-        return energy;
+        return ServerConfig.SPEC.isLoaded() ? (int) Math.max(1, energy * ServerConfig.ASSEMBLER_ENERGY.get()) : energy;
     }
 
     @Override

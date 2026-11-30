@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "minecraft:book"},
+    {"tag": "forge:dyes/blue"},
+    {"item": "minecraft:paper"},
+    {"tag": "forge:plates/steel"}
+  ],
+  "result": {"item": "immersive_munitions:blueprint_book", "count": 1}
+}

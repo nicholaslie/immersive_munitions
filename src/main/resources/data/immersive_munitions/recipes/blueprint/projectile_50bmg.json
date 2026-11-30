@@ -2,8 +2,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "heavy_projectiles",
   "inputs": [
-    {"tag": "forge:plates/copper"},
-    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
+    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2},
+    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 4}
   ],
-  "result": {"item": "immersive_munitions:projectile_50bmg", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_50bmg", "count": 4}
 }

@@ -10,7 +10,8 @@ import java.util.Map;
 /*
  * Writes the recipes that make cartridge parts, all IE data, no code:
  *   - metal press: each caliber's mold presses a brass ingot (forge:ingots/brass) into that caliber's casings, like
- *     IE's copper ingot to casings (the 40mm grenade's from aluminium, CASING_METAL); yields go by size (CASINGS)
+ *     IE's copper ingot to casings (the 40mm grenade's from aluminium, CASING_METAL); one ingot per press, the casings
+ *     it makes by size (SIZES)
  *   - crafting: each mold from 3 steel plates, a wire cutter (damaged, kept) and one of its caliber's projectiles,
  *     which picks the mold
  *   - Engineer's Workbench, projectile blueprints: each caliber's projectiles assembled like real bullets, a lead core
@@ -31,21 +32,34 @@ public class CasingRecipes {
     static final int PRESS_ENERGY = 2400;    // IE's own press recipes
     static final int MAX_PER_BLUEPRINT = 12; // IE's workbench limit (see above)
 
-    // Casings per brass ingot, by size: small pistol 4, big pistol 3, rifle and shotgun 2, heavy 1
+    // Casings always cost one ingot in the press, and how many it makes goes by size (SIZES: pistol 16, rifle 8,
+    // .50 BMG 4); a workbench craft makes the same number of that caliber's projectiles, so one press keeps pace with
+    // one workbench. The cost of a batch goes by caliber class. The Ammunition Assembler uses one of each per round
+
     // Casings not pressed from brass: the 40mm grenade's case is aluminium, like real 40x46mm grenade cartridges
     static final Map<String, String> CASING_METAL = Map.of("40mm", "forge:ingots/aluminum");
 
-    static final Map<String, Integer> CASINGS = new LinkedHashMap<>();
+    // A caliber class: casings pressed from one brass (or aluminium) ingot (and projectiles per craft), and the copper
+    // plates (jackets) and lead wires (cores) a batch of projectiles takes (IE presses 1 lead ingot into 2 wires)
+    record Size(int casings, int plates, int wires) {}
+    static final Size PISTOL = new Size(16, 1, 1), MAGNUM = new Size(12, 1, 2), RIFLE = new Size(8, 2, 2),
+            HEAVY_RIFLE = new Size(4, 2, 4), SHOTGUN = new Size(8, 0, 2), CANNON = new Size(4, 0, 0);
+    static final Map<String, Size> SIZES = new LinkedHashMap<>();
     static {
-        for (String c : new String[]{"9mm", "45acp", "357mag", "762x25", "22wmr", "57x28", "46x30"}) CASINGS.put(c, 4);
-        for (String c : new String[]{"50ae", "500mag", "454_casul"}) CASINGS.put(c, 3);
+        for (String c : new String[]{"9mm", "45acp", "357mag", "762x25", "22wmr", "57x28", "46x30"}) SIZES.put(c, PISTOL);
+        for (String c : new String[]{"50ae", "500mag", "454_casul"}) SIZES.put(c, MAGNUM);
         for (String c : new String[]{"556x45", "545x39", "762x39", "300blk", "58x42", "308", "762x54", "68x51fury",
-                "792x57", "30_06", "45_70", "12g", "ap_ammo"}) CASINGS.put(c, 2);
-        for (String c : new String[]{"338", "50bmg", "40mm", "20mm"}) CASINGS.put(c, 1);
+                "792x57", "30_06", "45_70", "ap_ammo"}) SIZES.put(c, RIFLE);
+        for (String c : new String[]{"338", "50bmg"}) SIZES.put(c, HEAVY_RIFLE);
+        SIZES.put("12g", SHOTGUN);
+        for (String c : new String[]{"40mm", "20mm"}) SIZES.put(c, CANNON);
+    }
+    static final Map<String, Integer> CASINGS = new LinkedHashMap<>();   // casings per ingot
+    static {
+        SIZES.forEach((c, s) -> CASINGS.put(c, s.casings()));
     }
 
-    // Projectile recipes: inputs (a tag, or "item:<id>" for one item, and a count) and how many projectiles. IE presses
-    // 1 lead ingot into 2 lead wires, so the lead per projectile matches the casings per brass ingot above
+    // Projectile recipes: inputs (a tag, or "item:<id>" for one item, and a count) and how many projectiles
     record Part(String tag, int count) {
         String json() {
             String ing = tag.startsWith("item:") ? "{\"item\": \"%s\"}".formatted(tag.substring(5)) : "{\"tag\": \"%s\"}".formatted(tag);
@@ -53,26 +67,27 @@ public class CasingRecipes {
         }
     }
     record Projectile(List<Part> inputs, int count) {}
-    static final Part COPPER_JACKET = new Part("forge:plates/copper", 1);
-    static Projectile jacketed(int wires, int count) { return new Projectile(List.of(COPPER_JACKET, new Part("forge:wires/lead", wires)), count); }
+    /** A caliber's jackets: its class's copper plates. */
+    static Part jackets(String caliber, String metal) { return new Part("forge:plates/" + metal, SIZES.get(caliber).plates()); }
+    /** Projectiles per craft: as many as the caliber's casings from one ingot. */
+    static int batch(String caliber) { return SIZES.get(caliber).casings(); }
+    static Projectile jacketed(String c) {
+        return new Projectile(List.of(jackets(c, "copper"), new Part("forge:wires/lead", SIZES.get(c).wires())), batch(c));
+    }
     static final Map<String, Projectile> PROJECTILES = new LinkedHashMap<>();
     static {
-        for (String c : new String[]{"9mm", "45acp", "357mag", "762x25", "22wmr", "57x28", "46x30"}) PROJECTILES.put(c, jacketed(1, 2));
-        for (String c : new String[]{"50ae", "500mag", "454_casul"}) PROJECTILES.put(c, jacketed(2, 3));
-        for (String c : new String[]{"556x45", "545x39", "762x39", "300blk", "58x42", "308", "762x54", "68x51fury",
-                "792x57", "30_06", "45_70"}) PROJECTILES.put(c, jacketed(1, 1));
-        for (String c : new String[]{"338", "50bmg"}) PROJECTILES.put(c, jacketed(2, 1));
+        for (String c : SIZES.keySet()) if (!List.of("ap_ammo", "12g", "40mm", "20mm").contains(c)) PROJECTILES.put(c, jacketed(c));
         // armor-piercing: a hardened steel core (IE's steel wire) in the copper jacket, in place of lead
-        PROJECTILES.put("ap_ammo", new Projectile(List.of(COPPER_JACKET, new Part("forge:wires/steel", 1)), 1));
+        PROJECTILES.put("ap_ammo", new Projectile(List.of(jackets("ap_ammo", "copper"), new Part("forge:wires/steel", 2)), batch("ap_ammo")));
         // 20mm cannon shell: a steel body with a copper driving band, filled with high explosive (gunpowder)
         PROJECTILES.put("20mm", new Projectile(List.of(new Part("forge:plates/steel", 1), new Part("forge:plates/copper", 1),
-                new Part("forge:gunpowder", 1)), 1));
-        PROJECTILES.put("12g", new Projectile(List.of(new Part("forge:wires/lead", 1)), 1));       // bare lead shot
+                new Part("forge:gunpowder", 1)), batch("20mm")));
+        PROJECTILES.put("12g", new Projectile(List.of(new Part("forge:wires/lead", 2)), batch("12g")));       // bare lead shot
         // 40mm HEDP warhead, like the M433: a steel body (fragments), a copper shaped-charge liner, and a mechanical
         // impact fuze (IE's Iron Mechanical Component), filled with high explosive (gunpowder). The Ammunition
         // Assembler's gunpowder is the propellant in the case
         PROJECTILES.put("40mm", new Projectile(List.of(new Part("forge:plates/steel", 1), new Part("forge:plates/copper", 1),
-                new Part("item:immersiveengineering:component_iron", 1), new Part("forge:gunpowder", 1)), 1));
+                new Part("item:immersiveengineering:component_iron", 1), new Part("forge:gunpowder", 1)), batch("40mm")));
     }
 
     // Projectile blueprints ("<name>_projectiles"): the calibers on each, and the top crafting row of the blueprint
@@ -97,12 +112,12 @@ public class CasingRecipes {
             write("metal_press/casing_" + c, """
                     {
                       "type": "immersiveengineering:metal_press",
-                      "input": {"tag": "%s"},
+                      "input": %s,
                       "mold": "%s:mold_casing_%s",
                       "result": {"item": "%s:empty_casing_%s", "count": %d},
                       "energy": %d
                     }
-                    """.formatted(CASING_METAL.getOrDefault(c, "forge:ingots/brass"), MOD, c, MOD, c, e.getValue(), PRESS_ENERGY));
+                    """.formatted(new Part(CASING_METAL.getOrDefault(c, "forge:ingots/brass"), 1).json(), MOD, c, MOD, c, e.getValue(), PRESS_ENERGY));
             n++;
         }
         // the projectile blueprints, by gun type, and each caliber's mold
@@ -187,31 +202,32 @@ public class CasingRecipes {
 
     static final Part GLOWSTONE = new Part("forge:dusts/glowstone", 1);        // tracer compound
     static final Part BLAZE = new Part("item:minecraft:blaze_powder", 1);  // incendiary
-    static final Part BRASS_JACKET = new Part("forge:plates/brass", 1);
-    static final Part STEEL_JACKET = new Part("forge:plates/steel", 1);
-    static final Part STEEL_ROD = new Part("forge:rods/steel", 1);
     static final Part STEEL_NUGGET = new Part("forge:nuggets/steel", 1);
     static final Part LEAD_NUGGET = new Part("forge:nuggets/lead", 1);
     static final Part COKE_DUST = new Part("forge:dusts/coal_coke", 1);
     static Part lead(int n) { return new Part("forge:wires/lead", n); }
     static Part steel(int n) { return new Part("forge:wires/steel", n); }
 
-    /** A variant's projectile: from its caliber's plain one (its lead core count and yield) and the variant's kind. */
+    /**
+     * A variant's projectile, a batch the size of its caliber's: its caliber class's jackets (copper, or the variant's metal) and cores
+     * (lead wires, or steel), changed where the variant differs; tips, tracer and incendiary compounds one per batch.
+     */
     static Projectile zcProjectile(String caliber, String kind) {
-        Projectile plain = PROJECTILES.get(caliber);
-        int core = plain.inputs().stream().filter(p -> p.tag().equals("forge:wires/lead")).mapToInt(Part::count).findFirst().orElse(1);
-        int yield = plain.count();
+        Size size = SIZES.get(caliber);
+        int core = Math.max(1, size.wires()), yield = size.casings();
+        Part COPPER_JACKET = jackets(caliber, "copper"), BRASS_JACKET = jackets(caliber, "brass"), STEEL_JACKET = jackets(caliber, "steel");
+        Part STEEL_ROD = new Part("forge:rods/steel", size.plates());
         return switch (kind) {
             // ball rounds: never the plain one's copper jacket, so each differs from TaCZ's default round
             case "gilding" -> new Projectile(List.of(BRASS_JACKET, lead(core)), yield);         // gilding metal jacket
             case "steel_jacket" -> new Projectile(List.of(STEEL_JACKET, lead(core)), yield);
-            case "clad" -> new Projectile(List.of(STEEL_JACKET, COPPER_JACKET, lead(core)), yield);   // copper-clad steel jacket
+            case "clad" -> new Projectile(List.of(STEEL_JACKET, new Part("forge:plates/copper", 1), lead(core)), yield);   // copper-clad steel jacket
             // jacketed bullets: the plain one's copper jacket and lead core, changed where the variant differs
             case "ap" -> new Projectile(List.of(COPPER_JACKET, steel(core)), yield);              // steel core
             case "ap_rod" -> new Projectile(List.of(COPPER_JACKET, STEEL_ROD), yield);            // hardened steel penetrator
             case "carbide" -> new Projectile(List.of(COPPER_JACKET, STEEL_ROD, COKE_DUST), yield);   // tungsten carbide stand-in
             case "steel_tip" -> new Projectile(List.of(COPPER_JACKET, lead(core), STEEL_NUGGET), yield);   // M855: steel tip on lead
-            case "epr" -> new Projectile(List.of(new Part("forge:plates/copper", 2), STEEL_NUGGET), yield);   // copper slug, steel tip
+            case "epr" -> new Projectile(List.of(new Part("forge:plates/copper", size.plates() + 1), STEEL_NUGGET), yield);   // copper slug, steel tip
             case "steel_tip_tracer" -> new Projectile(List.of(COPPER_JACKET, lead(core), STEEL_NUGGET, GLOWSTONE), yield);
             case "softpoint" -> new Projectile(List.of(COPPER_JACKET, lead(core), LEAD_NUGGET), yield);   // exposed lead nose
             case "steel_hollow" -> new Projectile(List.of(STEEL_JACKET, lead(core + 1)), yield);
@@ -219,16 +235,16 @@ public class CasingRecipes {
             case "ap_tracer" -> new Projectile(List.of(COPPER_JACKET, steel(core), GLOWSTONE), yield);
             case "api_t" -> new Projectile(List.of(COPPER_JACKET, steel(core), BLAZE, GLOWSTONE), yield);
             case "expanding", "subsonic" -> new Projectile(List.of(COPPER_JACKET, lead(core + 1)), yield);   // heavier lead
-            case "solid" -> new Projectile(List.of(new Part("forge:plates/copper", 2)), yield);       // monolithic copper
+            case "solid" -> new Projectile(List.of(new Part("forge:plates/copper", size.plates() + 1)), yield);       // monolithic copper
             // 12 gauge: a solid lead slug; steel darts; magnesium (aluminium dust stands in) and incendiary pellets
-            case "slug" -> new Projectile(List.of(lead(2)), 1);
-            case "flechette" -> new Projectile(List.of(steel(1)), 1);
-            case "dragons_breath" -> new Projectile(List.of(new Part("forge:dusts/aluminum", 1), BLAZE), 1);
+            case "slug" -> new Projectile(List.of(lead(4)), yield);
+            case "flechette" -> new Projectile(List.of(steel(2)), yield);
+            case "dragons_breath" -> new Projectile(List.of(new Part("forge:dusts/aluminum", 2), BLAZE), yield);
             // 40mm: the plain warhead's steel body and fuze, filled with an incendiary or smoke (sulfur) charge
             case "grenade_incendiary" -> new Projectile(List.of(new Part("forge:plates/steel", 1),
-                    new Part("item:immersiveengineering:component_iron", 1), BLAZE, new Part("forge:gunpowder", 1)), 1);
+                    new Part("item:immersiveengineering:component_iron", 1), BLAZE, new Part("forge:gunpowder", 1)), yield);
             case "grenade_smoke" -> new Projectile(List.of(new Part("forge:plates/aluminum", 1),
-                    new Part("item:immersiveengineering:component_iron", 1), new Part("forge:dusts/sulfur", 2)), 1);
+                    new Part("item:immersiveengineering:component_iron", 1), new Part("forge:dusts/sulfur", 2)), yield);
             default -> throw new IllegalArgumentException("unknown Zero Contact projectile kind " + kind);
         };
     }

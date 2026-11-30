@@ -3,7 +3,7 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_308_338",
   "inputs": [
-    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2}
+    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 3}
   ],
-  "result": {"item": "immersive_munitions:projectile_338_tacx", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_338_tacx", "count": 4}
 }

@@ -5,5 +5,5 @@
     {"tag": "forge:plates/copper"},
     {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
   ],
-  "result": {"item": "immersive_munitions:projectile_454_casul", "count": 3}
+  "result": {"item": "immersive_munitions:projectile_454_casul", "count": 12}
 }

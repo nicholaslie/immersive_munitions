@@ -111,7 +111,7 @@ public final class ArmorerZeroContact {
 
     /** Whether the pack's guns fire standard ammo where there is one (both mods installed and the option on). */
     public static boolean replacing() {
-        return ZeroContactCompat.loaded() && Config.ARMORER_USE_ZERO_CONTACT_AMMO.get();
+        return ZeroContactCompat.enabled() && Config.ARMORER_USE_ZERO_CONTACT_AMMO.get();
     }
 
     /** The pack's ammo ids its guns no longer fire (empty unless {@link #replacing}). */
@@ -128,7 +128,7 @@ public final class ArmorerZeroContact {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDatapackSync(OnDatapackSyncEvent event) {
         CommonAssetsManager manager = CommonAssetsManager.getInstance();
-        if (manager == null || manager == applied || !ZeroContactCompat.loaded()) return;
+        if (manager == null || manager == applied || !ZeroContactCompat.enabled()) return;
         applied = manager;
         boolean armorer = ArmorerCompat.packLoaded(false);
         if (armorer && Config.ARMORER_USE_ZERO_CONTACT_AMMO.get()) replaceAmmo(manager);

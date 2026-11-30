@@ -6,5 +6,5 @@
     {"tag": "forge:plates/copper"},
     {"tag": "forge:wires/steel"}
   ],
-  "result": {"item": "immersive_munitions:projectile_9x19ap", "count": 2}
+  "result": {"item": "immersive_munitions:projectile_9x19ap", "count": 16}
 }

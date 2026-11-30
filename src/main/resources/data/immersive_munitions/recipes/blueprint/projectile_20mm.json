@@ -6,5 +6,5 @@
     {"tag": "forge:plates/copper"},
     {"tag": "forge:gunpowder"}
   ],
-  "result": {"item": "immersive_munitions:projectile_20mm", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_20mm", "count": 4}
 }

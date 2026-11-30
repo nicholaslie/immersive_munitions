@@ -3,8 +3,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_545_58",
   "inputs": [
-    {"tag": "forge:plates/brass"},
-    {"tag": "forge:wires/lead"}
+    {"base_ingredient": {"tag": "forge:plates/brass"}, "count": 2},
+    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
   ],
-  "result": {"item": "immersive_munitions:projectile_58x42dbx95", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_58x42dbx95", "count": 8}
 }

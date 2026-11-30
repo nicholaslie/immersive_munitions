@@ -5,5 +5,5 @@
   "inputs": [
     {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2}
   ],
-  "result": {"item": "immersive_munitions:projectile_45acp_rip", "count": 2}
+  "result": {"item": "immersive_munitions:projectile_45acp_rip", "count": 16}
 }

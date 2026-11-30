@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "immersive_munitions:blueprint_book",
+          "functions": [
+            {"function": "minecraft:copy_name", "source": "block_entity"},
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [{"source": "Blueprints", "target": "BlockEntityTag.Blueprints", "op": "replace"}]
+            }
+          ]
+        }
+      ],
+      "conditions": [{"condition": "minecraft:survives_explosion"}]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "rifle_projectiles",
   "inputs": [
-    {"tag": "forge:plates/copper"},
-    {"tag": "forge:wires/lead"}
+    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2},
+    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
   ],
-  "result": {"item": "immersive_munitions:projectile_762x54", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_762x54", "count": 8}
 }

@@ -3,9 +3,9 @@
   "type": "immersiveengineering:blueprint",
   "category": "zerocontact_556_57",
   "inputs": [
-    {"tag": "forge:plates/copper"},
-    {"tag": "forge:wires/lead"},
+    {"base_ingredient": {"tag": "forge:plates/copper"}, "count": 2},
+    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2},
     {"tag": "forge:dusts/glowstone"}
   ],
-  "result": {"item": "immersive_munitions:projectile_556x45m856", "count": 1}
+  "result": {"item": "immersive_munitions:projectile_556x45m856", "count": 8}
 }
