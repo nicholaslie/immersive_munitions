@@ -4,6 +4,12 @@ Immersive Munitions is licensed under the **GNU General Public License v3.0 or l
 
 This is an unofficial addon, not made or endorsed by the authors of Immersive Engineering, Timeless and Classics Zero (TaCZ), Immersive Armorer, Zero Contact, Immersive Farming or Immersive Geology.
 
+## Permission to continue this mod
+
+You don't need to ask before taking this mod further. Anyone may fork, update, port to other Minecraft or mod loader versions, rework, rebalance or republish Immersive Munitions, in whole or in part, on GitHub, CurseForge, Modrinth or anywhere else.
+
+The license's conditions still apply: what you publish stays GPL-3.0-or-later with its source available, and keeps the credits in this file. Material from other mods listed here stays under its own license, which this permission can't change.
+
 ## Timeless and Classics Zero (TaCZ), by Serene Wave Studio / Timeless Squad
 
 TaCZ's code is GPLv3 and its assets are CC BY-NC-ND 4.0.
