@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "immersive_munitions:block/reloading_press/steel_dark",
+    "powder": "immersive_munitions:block/reloading_press/powder"
+  },
+  "elements": [
+    {"from": [3.2, 19, 5.2544], "to": [6.8, 22.9, 6.7456],
+      "faces": {"north": {"uv": [9.2, 9.1, 12.8, 13], "texture": "#powder"}, "east": {"uv": [9.254, 9.1, 10.746, 13], "texture": "#powder"}, "south": {"uv": [3.2, 9.1, 6.8, 13], "texture": "#powder"}, "west": {"uv": [5.254, 9.1, 6.746, 13], "texture": "#powder"}, "up": {"uv": [3.2, 5.254, 6.8, 6.746], "texture": "#powder"}, "down": {"uv": [3.2, 9.254, 6.8, 10.746], "texture": "#powder"}}},
+    {"from": [4.2544, 19, 4.2], "to": [5.7456, 22.9, 7.8],
+      "faces": {"north": {"uv": [10.254, 9.1, 11.746, 13], "texture": "#powder"}, "east": {"uv": [8.2, 9.1, 11.8, 13], "texture": "#powder"}, "south": {"uv": [4.254, 9.1, 5.746, 13], "texture": "#powder"}, "west": {"uv": [4.2, 9.1, 7.8, 13], "texture": "#powder"}, "up": {"uv": [4.254, 4.2, 5.746, 7.8], "texture": "#powder"}, "down": {"uv": [4.254, 8.2, 5.746, 11.8], "texture": "#powder"}}},
+    {"from": [3.2, 19.01, 5.2544], "to": [6.8, 22.89, 6.7456], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"north": {"uv": [9.2, 9.11, 12.8, 12.99], "texture": "#powder"}, "east": {"uv": [9.254, 9.11, 10.746, 12.99], "texture": "#powder"}, "south": {"uv": [3.2, 9.11, 6.8, 12.99], "texture": "#powder"}, "west": {"uv": [5.254, 9.11, 6.746, 12.99], "texture": "#powder"}, "up": {"uv": [3.2, 5.254, 6.8, 6.746], "texture": "#powder"}, "down": {"uv": [3.2, 9.254, 6.8, 10.746], "texture": "#powder"}}},
+    {"from": [4.2544, 19.01, 4.2], "to": [5.7456, 22.89, 7.8], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"north": {"uv": [10.254, 9.11, 11.746, 12.99], "texture": "#powder"}, "east": {"uv": [8.2, 9.11, 11.8, 12.99], "texture": "#powder"}, "south": {"uv": [4.254, 9.11, 5.746, 12.99], "texture": "#powder"}, "west": {"uv": [4.2, 9.11, 7.8, 12.99], "texture": "#powder"}, "up": {"uv": [4.254, 4.2, 5.746, 7.8], "texture": "#powder"}, "down": {"uv": [4.254, 8.2, 5.746, 11.8], "texture": "#powder"}}}
+  ]
+}

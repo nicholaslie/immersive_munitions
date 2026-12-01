@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "immersive_munitions:block/reloading_press/steel_dark",
+    "iron": "immersive_munitions:block/reloading_press/iron",
+    "steel": "immersive_munitions:block/reloading_press/steel"
+  },
+  "elements": [
+    {"from": [6.7, 4, 8.4615], "to": [9.3, 8.5, 9.5385],
+      "faces": {"north": {"uv": [6.7, 7.5, 9.3, 12], "texture": "#iron"}, "east": {"uv": [6.462, 7.5, 7.538, 12], "texture": "#iron"}, "south": {"uv": [6.7, 7.5, 9.3, 12], "texture": "#iron"}, "west": {"uv": [8.462, 7.5, 9.538, 12], "texture": "#iron"}, "up": {"uv": [6.7, 8.462, 9.3, 9.538], "texture": "#iron"}, "down": {"uv": [6.7, 6.462, 9.3, 7.538], "texture": "#iron"}}},
+    {"from": [7.4615, 4, 7.7], "to": [8.5385, 8.5, 10.3],
+      "faces": {"north": {"uv": [7.462, 7.5, 8.538, 12], "texture": "#iron"}, "east": {"uv": [5.7, 7.5, 8.3, 12], "texture": "#iron"}, "south": {"uv": [7.462, 7.5, 8.538, 12], "texture": "#iron"}, "west": {"uv": [7.7, 7.5, 10.3, 12], "texture": "#iron"}, "up": {"uv": [7.462, 7.7, 8.538, 10.3], "texture": "#iron"}, "down": {"uv": [7.462, 5.7, 8.538, 8.3], "texture": "#iron"}}},
+    {"from": [6.7, 4.01, 8.4615], "to": [9.3, 8.49, 9.5385], "rotation": {"angle": 45, "axis": "y", "origin": [8, 4, 9]},
+      "faces": {"north": {"uv": [6.7, 7.51, 9.3, 11.99], "texture": "#iron"}, "east": {"uv": [6.462, 7.51, 7.538, 11.99], "texture": "#iron"}, "south": {"uv": [6.7, 7.51, 9.3, 11.99], "texture": "#iron"}, "west": {"uv": [8.462, 7.51, 9.538, 11.99], "texture": "#iron"}, "up": {"uv": [6.7, 8.462, 9.3, 9.538], "texture": "#iron"}, "down": {"uv": [6.7, 6.462, 9.3, 7.538], "texture": "#iron"}}},
+    {"from": [7.4615, 4.01, 7.7], "to": [8.5385, 8.49, 10.3], "rotation": {"angle": 45, "axis": "y", "origin": [8, 4, 9]},
+      "faces": {"north": {"uv": [7.462, 7.51, 8.538, 11.99], "texture": "#iron"}, "east": {"uv": [5.7, 7.51, 8.3, 11.99], "texture": "#iron"}, "south": {"uv": [7.462, 7.51, 8.538, 11.99], "texture": "#iron"}, "west": {"uv": [7.7, 7.51, 10.3, 11.99], "texture": "#iron"}, "up": {"uv": [7.462, 7.7, 8.538, 10.3], "texture": "#iron"}, "down": {"uv": [7.462, 5.7, 8.538, 8.3], "texture": "#iron"}}},
+    {"from": [6, 8.5, 8.1716], "to": [10, 9.5, 9.8284],
+      "faces": {"north": {"uv": [6, 6.5, 10, 7.5], "texture": "#steel"}, "east": {"uv": [6.172, 6.5, 7.828, 7.5], "texture": "#steel"}, "south": {"uv": [6, 6.5, 10, 7.5], "texture": "#steel"}, "west": {"uv": [8.172, 6.5, 9.828, 7.5], "texture": "#steel"}, "up": {"uv": [6, 8.172, 10, 9.828], "texture": "#steel"}, "down": {"uv": [6, 6.172, 10, 7.828], "texture": "#steel"}}},
+    {"from": [7.1716, 8.5, 7], "to": [8.8284, 9.5, 11],
+      "faces": {"north": {"uv": [7.172, 6.5, 8.828, 7.5], "texture": "#steel"}, "east": {"uv": [5, 6.5, 9, 7.5], "texture": "#steel"}, "south": {"uv": [7.172, 6.5, 8.828, 7.5], "texture": "#steel"}, "west": {"uv": [7, 6.5, 11, 7.5], "texture": "#steel"}, "up": {"uv": [7.172, 7, 8.828, 11], "texture": "#steel"}, "down": {"uv": [7.172, 5, 8.828, 9], "texture": "#steel"}}},
+    {"from": [6, 8.51, 8.1716], "to": [10, 9.49, 9.8284], "rotation": {"angle": 45, "axis": "y", "origin": [8, 8.5, 9]},
+      "faces": {"north": {"uv": [6, 6.51, 10, 7.49], "texture": "#steel"}, "east": {"uv": [6.172, 6.51, 7.828, 7.49], "texture": "#steel"}, "south": {"uv": [6, 6.51, 10, 7.49], "texture": "#steel"}, "west": {"uv": [8.172, 6.51, 9.828, 7.49], "texture": "#steel"}, "up": {"uv": [6, 8.172, 10, 9.828], "texture": "#steel"}, "down": {"uv": [6, 6.172, 10, 7.828], "texture": "#steel"}}},
+    {"from": [7.1716, 8.51, 7], "to": [8.8284, 9.49, 11], "rotation": {"angle": 45, "axis": "y", "origin": [8, 8.5, 9]},
+      "faces": {"north": {"uv": [7.172, 6.51, 8.828, 7.49], "texture": "#steel"}, "east": {"uv": [5, 6.51, 9, 7.49], "texture": "#steel"}, "south": {"uv": [7.172, 6.51, 8.828, 7.49], "texture": "#steel"}, "west": {"uv": [7, 6.51, 11, 7.49], "texture": "#steel"}, "up": {"uv": [7.172, 7, 8.828, 11], "texture": "#steel"}, "down": {"uv": [7.172, 5, 8.828, 9], "texture": "#steel"}}}
+  ]
+}

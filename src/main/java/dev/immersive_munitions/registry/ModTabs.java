@@ -68,6 +68,7 @@ public final class ModTabs {
             // ModItems also holds the block items, so this covers the ore and storage blocks. Leaves out what Create or
             // Immersive Geology already provide (MaterialCompat)
             case MATERIALS -> {
+                out.add(new ItemStack(ModReloadingPress.ITEM.get()));
                 out.add(new ItemStack(ModBlueprintBook.ITEM.get()));
                 ModItems.ITEMS.getEntries().stream().map(DeferredHolder::get)
                         .filter(item -> !MaterialCompat.isHidden(item)).forEach(item -> out.add(new ItemStack(item)));

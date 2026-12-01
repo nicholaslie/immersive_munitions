@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 /**
- * A placed Blueprint Book: its blueprints (one per blueprint type), whether it's been left open, and who's reading
+ * A placed Blueprint Binder: its blueprints (one per blueprint type), whether it's been left open, and who's reading
  * it, counted like a barrel's viewers. The contents and name move to and from the item as components when the book is
  * placed and broken (the loot table copies them).
  */

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "immersive_munitions:block/reloading_press/steel_dark",
+    "glass": "immersive_munitions:block/reloading_press/glass"
+  },
+  "elements": [
+    {"from": [4.1716, 19, 4], "to": [5.8284, 23, 4.05],
+      "faces": {"north": {"uv": [10.172, 9, 11.828, 13], "texture": "#glass"}, "south": {"uv": [4.172, 9, 5.828, 13], "texture": "#glass"}}},
+    {"from": [4.1716, 19, 7.95], "to": [5.8284, 23, 8],
+      "faces": {"north": {"uv": [10.172, 9, 11.828, 13], "texture": "#glass"}, "south": {"uv": [4.172, 9, 5.828, 13], "texture": "#glass"}}},
+    {"from": [3, 19, 5.1716], "to": [3.05, 23, 6.8284],
+      "faces": {"east": {"uv": [9.172, 9, 10.828, 13], "texture": "#glass"}, "west": {"uv": [5.172, 9, 6.828, 13], "texture": "#glass"}}},
+    {"from": [6.95, 19, 5.1716], "to": [7, 23, 6.8284],
+      "faces": {"east": {"uv": [9.172, 9, 10.828, 13], "texture": "#glass"}, "west": {"uv": [5.172, 9, 6.828, 13], "texture": "#glass"}}},
+    {"from": [4.1716, 19, 4], "to": [5.8284, 23, 4.05], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"north": {"uv": [10.172, 9, 11.828, 13], "texture": "#glass"}, "south": {"uv": [4.172, 9, 5.828, 13], "texture": "#glass"}}},
+    {"from": [4.1716, 19, 7.95], "to": [5.8284, 23, 8], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"north": {"uv": [10.172, 9, 11.828, 13], "texture": "#glass"}, "south": {"uv": [4.172, 9, 5.828, 13], "texture": "#glass"}}},
+    {"from": [3, 19, 5.1716], "to": [3.05, 23, 6.8284], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"east": {"uv": [9.172, 9, 10.828, 13], "texture": "#glass"}, "west": {"uv": [5.172, 9, 6.828, 13], "texture": "#glass"}}},
+    {"from": [6.95, 19, 5.1716], "to": [7, 23, 6.8284], "rotation": {"angle": 45, "axis": "y", "origin": [5, 19, 6]},
+      "faces": {"east": {"uv": [9.172, 9, 10.828, 13], "texture": "#glass"}, "west": {"uv": [5.172, 9, 6.828, 13], "texture": "#glass"}}}
+  ]
+}

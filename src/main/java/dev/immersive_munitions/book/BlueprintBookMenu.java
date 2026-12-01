@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * The Blueprint Book's screen: one slot for each registered blueprint type (from the loaded blueprint recipes), named,
+ * The Blueprint Binder's screen: one slot for each registered blueprint type (from the loaded blueprint recipes), named,
  * that takes only that blueprint, one each; then the player's inventory. Backed by a placed book's block entity or the
  * book in the player's hand, whose inventory slot is then locked. The type list is worked out on the server and sent
  * with the screen, so both sides lay it out the same.

@@ -22,7 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The Blueprint Book: its block (placed), item, block entity and menu. */
+/** The Blueprint Binder: its block (placed), item, block entity and menu. */
 public final class ModBlueprintBook {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, ImmersiveMunitions.MODID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ImmersiveMunitions.MODID);

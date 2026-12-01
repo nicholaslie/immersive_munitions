@@ -51,6 +51,7 @@ public class ImmersiveMunitionsJei implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModMultiblocks.AMMO_ASSEMBLER.iconStack(), AmmoAssemblyCategory.TYPE);
+        registration.addRecipeCatalyst(new net.minecraft.world.item.ItemStack(dev.immersive_munitions.registry.ModReloadingPress.ITEM.get()), AmmoAssemblyCategory.TYPE);
     }
 
     // hides our zinc and brass items that Create or Immersive Geology already provide (MaterialCompat), and IE's

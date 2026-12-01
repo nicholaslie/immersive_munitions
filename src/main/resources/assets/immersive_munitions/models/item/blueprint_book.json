@@ -1,14 +1,14 @@
 {
   "parent": "immersive_munitions:block/blueprint_book_closed",
   "display": {
-    "thirdperson_righthand": {"rotation": [-60, 0, 0], "translation": [0, -0.5, 1.5], "scale": [0.6, 0.6, 0.6]},
-    "thirdperson_lefthand": {"rotation": [-60, 0, 0], "translation": [0, -0.5, 1.5], "scale": [0.6, 0.6, 0.6]},
-    "firstperson_righthand": {"rotation": [40, -15, 0], "translation": [0, 6, 0], "scale": [0.75, 0.75, 0.75]},
-    "firstperson_lefthand": {"rotation": [40, 15, 0], "translation": [0, 6, 0], "scale": [0.75, 0.75, 0.75]},
-    "ground": {"translation": [0, 3, 0], "scale": [0.6, 0.6, 0.6]},
-    "head": {"translation": [0, 14, 0], "scale": [1, 1, 1]},
-    "fixed": {"rotation": [-90, 0, 0], "translation": [0, 0, -7], "scale": [1, 1, 1]},
-    "gui": {"rotation": [55, 20, 0], "translation": [0, 4.7, 0], "scale": [1.2, 1.2, 1.2]}
+    "thirdperson_righthand": {"rotation": [-80, 0, 0], "translation": [0.5, 2.5, -3], "scale": [0.66, 0.66, 0.66]},
+    "thirdperson_lefthand": {"rotation": [-80, 0, 0], "translation": [-0.5, 2.5, -3], "scale": [0.66, 0.66, 0.66]},
+    "firstperson_righthand": {"rotation": [40, -15, 0], "translation": [0, 6, 0], "scale": [0.82, 0.82, 0.82]},
+    "firstperson_lefthand": {"rotation": [40, 15, 0], "translation": [0, 6, 0], "scale": [0.82, 0.82, 0.82]},
+    "ground": {"translation": [0, 3, 0], "scale": [0.66, 0.66, 0.66]},
+    "head": {"translation": [0, 14, 0], "scale": [1.1, 1.1, 1.1]},
+    "fixed": {"rotation": [-90, 0, 0], "translation": [0, 0, -7], "scale": [1.1, 1.1, 1.1]},
+    "gui": {"rotation": [55, 20, 0], "translation": [0.6, 4.55, 0], "scale": [1.32, 1.32, 1.32]}
   },
   "overrides": [
     {"predicate": {"immersive_munitions:reading": 1}, "model": "immersive_munitions:item/blueprint_book_open"}

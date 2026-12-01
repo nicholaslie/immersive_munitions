@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The blueprints of the Blueprint Book in a player's hand, read from and written to the stack's contents component.
+ * The blueprints of the Blueprint Binder in a player's hand, read from and written to the stack's contents component.
  * Valid while that same stack is still in the hand. While it's open, the book shows open in the reader's hand.
  */
 public class HeldBook implements BlueprintStorage {

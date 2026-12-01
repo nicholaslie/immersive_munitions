@@ -4,6 +4,7 @@
     "category_weight": 110,
     "entry_list": [
       "immersive_munitions:making_ammunition",
+      "immersive_munitions:reloading_press",
       "immersive_munitions:ammo_assembler"
     ]
   }

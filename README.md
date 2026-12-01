@@ -1,4 +1,5 @@
-<p align="center"><img src="art/logo.png" alt="Immersive Munitions" width="160"></p>
+| `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Reloading Press's textures and models, and its screen |
+| `java tools/CasingRecipes.java` | Casing, mold, projectile and blueprint recipes |<p align="center"><img src="art/logo.png" alt="Immersive Munitions" width="160"></p>
 
 # Immersive Munitions
 
@@ -10,9 +11,9 @@ An Immersive Engineering addon that makes TaCZ ammunition the IE way: casings pr
 
 - **Ammunition Assembler**: casing + projectile + gunpowder = one round, for every TaCZ caliber.
 - **Casings** from one brass ingot in the Metal Press with the caliber's mold; **projectiles** from copper plates and lead wire on the Pistol, Rifle and Heavy Projectiles blueprints. A press cycle and a workbench craft give the same number, so a line keeps pace.
-- **Hand-loading** at the crafting table from the same three parts, for before you have the machines.
+- **Reloading Press**: a hand-operated turret press for the early game, no power needed. Four pulls of the lever make a round (size, powder, seat, crimp), at the same cost as the Assembler; a redstone pulse can work the lever, but you restock it by hand.
 - **Zinc and brass**: zinc ore, a Sphalerite excavator vein, and brass ingots, plates and blocks. They step aside when Immersive Geology or Create provides them.
-- **Blueprint Book** (coming in 0.7): holds one of every blueprint, grouped by mod. Set it down, or carry it.
+- **Blueprint Binder** (coming in 0.7): holds one of every blueprint, grouped by mod. Set it down, or carry it.
 - **Gunsmith trades** reworked around the projectile blueprints.
 - TaCZ's gun smith table ammo and IE's own guns are removed by default, so ammunition comes from the line.
 - An optional resource pack that swaps TaCZ's ammo icons for this mod's art.
@@ -60,8 +61,8 @@ Run these from the repo root.
 | `java art/charts/AmmoCharts.java` | The two recipe charts above, from those recipes (after a build) |
 | `java art/labels/Labels.java` | Caliber labels on the ammo and mold textures, and the TaCZ icon pack |
 | `java art/materials/Materials.java` | Zinc and brass textures |
-| `java art/gui/AssemblerGui.java`, `java art/gui/BookGui.java` | The Ammunition Assembler's and Blueprint Book's screens |
-| `java art/blueprint_book/BookArt.java` | The Blueprint Book's textures |
+| `java art/gui/AssemblerGui.java`, `java art/gui/BookGui.java` | The Ammunition Assembler's and Blueprint Binder's screens |
+| `java art/blueprint_book/BookArt.java` | The Blueprint Binder's textures |
 
 `tools/gen_resources.py` rebuilds the zinc/brass models, tags, loot tables, recipes and worldgen; see [art/README.md](art/README.md) for the art sources.
 

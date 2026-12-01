@@ -30,7 +30,7 @@ public class AmmoCharts {
     static final String MC_JAR = "build/moddev/artifacts/neoforge-21.1.233-client-extra-aka-minecraft-resources.jar";
     static final Set<String> ARMORER = Set.of("454_casul", "ap_ammo", "20mm");
 
-    // the Blueprint Book's palette
+    // the Blueprint Binder's palette
     static final Color BG = new Color(0x1f3f74), GRID = new Color(0x26498a), PANEL = new Color(0x183461), EDGE = new Color(0x9fbbe2);
     static final int WHITE = 0xe4edf8, PALE = 0x9fbbe2, GOLD = 0xd9b765, DIM = 0x7f9cc8;
 
@@ -300,7 +300,7 @@ public class AmmoCharts {
         y += rowH + 10;
 
         text("Ammunition Assembler: 1 casing + 1 projectile + 1 gunpowder = 1 round.   (IA) = Immersive Armorer gun pack.", 40, y + 18, PALE, 2);
-        text("40mm casings are pressed from aluminium.   Hand-loading at the crafting table uses the same three parts.", 40, y + 42, PALE, 2);
+        text("40mm casings are pressed from aluminium.   The Reloading Press makes rounds from the same three parts, by hand.", 40, y + 42, PALE, 2);
         ImageIO.write(canvas, "png", out);
     }
 

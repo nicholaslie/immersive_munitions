@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "immersive_munitions:block/reloading_press/steel_dark",
+    "steel": "immersive_munitions:block/reloading_press/steel",
+    "black": "immersive_munitions:block/reloading_press/black"
+  },
+  "elements": [
+    {"from": [12.6, 7, 6], "to": [13.6, 8, 17],
+      "faces": {"north": {"uv": [2.4, 8, 3.4, 9], "texture": "#steel"}, "east": {"uv": [0, 8, 11, 9], "texture": "#steel"}, "south": {"uv": [12.6, 8, 13.6, 9], "texture": "#steel"}, "west": {"uv": [0, 8, 11, 9], "texture": "#steel"}, "up": {"uv": [12.6, 0, 13.6, 11], "texture": "#steel"}, "down": {"uv": [12.6, 0, 13.6, 11], "texture": "#steel"}}},
+    {"from": [12.1, 6.5, 15.5], "to": [14.1, 8.5, 18],
+      "faces": {"north": {"uv": [1.9, 7.5, 3.9, 9.5], "texture": "#black"}, "east": {"uv": [0, 7.5, 2.5, 9.5], "texture": "#black"}, "south": {"uv": [12.1, 7.5, 14.1, 9.5], "texture": "#black"}, "west": {"uv": [0, 7.5, 2.5, 9.5], "texture": "#black"}, "up": {"uv": [12.1, 0, 14.1, 2.5], "texture": "#black"}, "down": {"uv": [12.1, 0, 14.1, 2.5], "texture": "#black"}}}
+  ]
+}

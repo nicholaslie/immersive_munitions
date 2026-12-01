@@ -1,36 +1,49 @@
 {
   "parent": "block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "cover": "immersive_munitions:block/blueprint_book_cover",
     "pages": "immersive_munitions:block/blueprint_book_pages",
     "spread": "immersive_munitions:block/blueprint_book_spread",
     "spine": "immersive_munitions:block/blueprint_book_spine",
+    "fold": "immersive_munitions:block/blueprint_book_fold",
     "particle": "immersive_munitions:block/blueprint_book_cover"
   },
   "elements": [
-    {"name": "spine", "from": [7.5, 0, 3], "to": [8.5, 0.5, 13],
+    {"name": "spine, lying flat under the fold (as wide as the closed binder is thick)", "from": [6.1765, 0, 3.3272], "to": [9.8235, 0.4559, 12.6728],
       "faces": {
-        "up": {"uv": [0, 0, 1, 10], "texture": "#spine"}, "down": {"uv": [0, 0, 1, 10], "texture": "#spine"},
-        "north": {"uv": [0, 0, 1, 0.5], "texture": "#spine"}, "south": {"uv": [0, 0, 1, 0.5], "texture": "#spine"}}},
-    {"name": "left board", "from": [0.5, 0, 3], "to": [7.5, 0.5, 13],
+        "up": {"uv": [0, 11, 4, 16], "texture": "#spine"}, "down": {"uv": [0, 11, 4, 16], "texture": "#spine"},
+        "north": {"uv": [0, 11, 4, 11.5], "texture": "#spine"}, "south": {"uv": [0, 11, 4, 11.5], "texture": "#spine"},
+        "west": {"uv": [0, 11, 10.5, 11.5], "texture": "#spine"}, "east": {"uv": [0, 11, 10.5, 11.5], "texture": "#spine"}}},
+    {"name": "left board", "from": [0.25, 0, 3.4412], "to": [6.1765, 0.4559, 12.5588],
+      "faces": {
+        "down": {"uv": [7, 0, 0, 10], "texture": "#cover"}, "up": {"uv": [7, 0, 0, 10], "texture": "#cover"},
+        "north": {"uv": [0, 10, 7, 10.5], "texture": "#cover"}, "south": {"uv": [7, 10, 0, 10.5], "texture": "#cover"},
+        "west": {"uv": [0, 10.5, 10, 11], "texture": "#cover"}}},
+    {"name": "right board", "from": [9.8235, 0, 3.4412], "to": [15.75, 0.4559, 12.5588],
       "faces": {
         "down": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "up": {"uv": [0, 0, 7, 10], "texture": "#cover"},
-        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
-        "west": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}},
-    {"name": "right board", "from": [8.5, 0, 3], "to": [15.5, 0.5, 13],
+        "north": {"uv": [7, 10, 0, 10.5], "texture": "#cover"}, "south": {"uv": [0, 10, 7, 10.5], "texture": "#cover"},
+        "east": {"uv": [0, 10.5, 10, 11], "texture": "#cover"}}},
+    {"name": "left pages", "from": [0.7059, 0.4559, 3.6691], "to": [6.1765, 1.8235, 12.3309],
       "faces": {
-        "down": {"uv": [0, 0, 7, 10], "texture": "#cover"}, "up": {"uv": [0, 0, 7, 10], "texture": "#cover"},
-        "north": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}, "south": {"uv": [0, 9.5, 7, 10], "texture": "#cover"},
-        "east": {"uv": [0, 9.5, 7, 10], "texture": "#cover"}}},
-    {"name": "left pages", "from": [1, 0.5, 3.25], "to": [7.5, 1.25, 12.75],
+        "up": {"uv": [0, 0, 6, 9.5], "texture": "#spread"},
+        "north": {"uv": [0, 6, 6, 7.5], "texture": "#pages"}, "south": {"uv": [0, 6, 6, 7.5], "texture": "#pages"},
+        "west": {"uv": [0, 6, 9.5, 7.5], "texture": "#pages"}}},
+    {"name": "right pages", "from": [9.8235, 0.4559, 3.6691], "to": [15.2941, 1.8235, 12.3309],
       "faces": {
-        "up": {"uv": [0, 0, 6.5, 9.5], "texture": "#spread"},
-        "north": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"}, "south": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"},
-        "west": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}, "east": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}}},
-    {"name": "right pages", "from": [8.5, 0.5, 3.25], "to": [15, 1.25, 12.75],
-      "faces": {
-        "up": {"uv": [7, 0, 13.5, 9.5], "texture": "#spread"},
-        "north": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"}, "south": {"uv": [0, 6, 6.5, 6.75], "texture": "#pages"},
-        "west": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}, "east": {"uv": [0, 6, 9.5, 6.75], "texture": "#pages"}}}
+        "up": {"uv": [7.5, 0, 13.5, 9.5], "texture": "#spread"},
+        "north": {"uv": [0, 6, 6, 7.5], "texture": "#pages"}, "south": {"uv": [0, 6, 6, 7.5], "texture": "#pages"},
+        "east": {"uv": [0, 6, 9.5, 7.5], "texture": "#pages"}}},
+    {"name": "left pages, curving", "from": [6.1765, 1.7324, 3.6691], "to": [7.3608, 1.8235, 12.3309], "rotation": {"origin": [6.1765, 1.8235, 8], "axis": "z", "angle": -22.5},
+      "faces": {"up": {"uv": [6, 0, 6.5, 9.5], "texture": "#spread"}}},
+    {"name": "left pages, into the fold", "from": [7.2706, 1.2791, 3.6691], "to": [8.3022, 1.3703, 12.3309], "rotation": {"origin": [7.2706, 1.3703, 8], "axis": "z", "angle": -45.0},
+      "faces": {"up": {"uv": [6.5, 0, 7, 9.5], "texture": "#spread"}}},
+    {"name": "right pages, into the fold", "from": [7.6978, 1.2791, 3.6691], "to": [8.7294, 1.3703, 12.3309], "rotation": {"origin": [8.7294, 1.3703, 8], "axis": "z", "angle": 45.0},
+      "faces": {"up": {"uv": [6.5, 0, 7, 9.5], "texture": "#spread"}}},
+    {"name": "right pages, curving", "from": [8.6392, 1.7324, 3.6691], "to": [9.8235, 1.8235, 12.3309], "rotation": {"origin": [9.8235, 1.8235, 8], "axis": "z", "angle": 22.5},
+      "faces": {"up": {"uv": [7, 0, 7.5, 9.5], "texture": "#spread"}}},
+    {"name": "the fold's ends", "from": [6.1765, 0.4559, 3.6691], "to": [9.8235, 1.8235, 12.3309],
+      "faces": {"north": {"uv": [16, 0, 0, 8], "texture": "#fold"}, "south": {"uv": [0, 0, 16, 8], "texture": "#fold"}}}
   ]
 }

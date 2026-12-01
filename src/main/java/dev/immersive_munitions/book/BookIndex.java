@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The Blueprint Book's index: every blueprint type with recipes in this world, each with the group it's shown under
+ * The Blueprint Binder's index: every blueprint type with recipes in this world, each with the group it's shown under
  * (the mod whose recipes make it: a namespace, or "zerocontact" for this mod's Zero Contact blueprints), sorted by
  * group and then in a fixed order, plus any blueprint the book holds whose type has no recipes now, under UNUSED.
  * Worked out on the server and sent with the screen, so both sides lay it out alike.
