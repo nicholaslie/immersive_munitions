@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * The Reloading Press's screen (textures/gui/reloading_press.png, from art/gui/PressGui.java): casings and projectiles,
+ * The Turret Press's screen (textures/gui/reloading_press.png, from art/gui/PressGui.java): casings and projectiles,
  * gunpowder under a glass gauge that shows how much is loaded, an arrow that fills in brass as the round's four steps
  * are done (one per pull of the lever), and the finished rounds.
  */

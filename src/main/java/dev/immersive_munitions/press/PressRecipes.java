@@ -5,7 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
-/** What the Reloading Press's slots take: any casing, projectile or gunpowder of an Ammunition Assembler recipe. */
+/** What the Turret Press's slots take: any casing, projectile or gunpowder of an Ammunition Assembler recipe. */
 final class PressRecipes {
     static boolean isCasing(Level level, ItemStack stack) {
         if (level == null) return true;   // still loading: trust what was saved

@@ -1,4 +1,4 @@
-| `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Reloading Press's textures and models, and its screen |
+| `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Turret Press's textures and models, and its screen |
 | `java tools/CasingRecipes.java` | Casing, mold, projectile and blueprint recipes |<p align="center"><img src="art/logo.png" alt="Immersive Munitions" width="160"></p>
 
 # Immersive Munitions
@@ -11,7 +11,7 @@ An Immersive Engineering addon that makes TaCZ ammunition the IE way: casings pr
 
 - **Ammunition Assembler**: casing + projectile + gunpowder = one round, for every TaCZ caliber.
 - **Casings** from one brass ingot in the Metal Press with the caliber's mold; **projectiles** from copper plates and lead wire on the Pistol, Rifle and Heavy Projectiles blueprints. A press cycle and a workbench craft give the same number, so a line keeps pace.
-- **Reloading Press**: a hand-operated turret press for the early game, no power needed. Four pulls of the lever make a round (size, powder, seat, crimp), at the same cost as the Assembler; a redstone pulse can work the lever, but you restock it by hand.
+- **No. 4 Turret Press**: a hand-operated turret press for the early game, no power needed. Four pulls of the lever make a round (size, powder, seat, crimp), at the same cost as the Assembler; a redstone pulse can work the lever, but you restock it by hand.
 - **Zinc and brass**: zinc ore, a Sphalerite excavator vein, and brass ingots, plates and blocks. They step aside when Immersive Geology or Create provides them.
 - **Blueprint Binder** (coming in 0.7): holds one of every blueprint, grouped by mod. Set it down, or carry it.
 - **Gunsmith trades** reworked around the projectile blueprints.

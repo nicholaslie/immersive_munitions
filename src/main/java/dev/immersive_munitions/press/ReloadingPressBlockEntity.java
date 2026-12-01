@@ -27,7 +27,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import javax.annotation.Nullable;
 
 /**
- * The Reloading Press: casings, projectiles and gunpowder in, finished rounds out, one turret step per pull of its
+ * The Turret Press: casings, projectiles and gunpowder in, finished rounds out, one turret step per pull of its
  * lever. Like a real auto-indexing turret press, a round takes four pulls: size and prime, drop the powder, seat the
  * bullet, crimp. Each pull takes PULL_TICKS whoever (or whatever redstone) pulls it, and a round costs what it costs in
  * the Ammunition Assembler (its recipes decide what a casing and projectile make). It's filled and emptied by hand,
@@ -35,7 +35,7 @@ import javax.annotation.Nullable;
  */
 public class ReloadingPressBlockEntity extends BlockEntity implements MenuProvider {
     public static final int CASING = 0, PROJECTILE = 1, GUNPOWDER = 2, OUTPUT = 3, SLOTS = 4;
-    public static final int STEPS = 4, PULL_TICKS = 10;
+    public static final int STEPS = 4, PULL_TICKS = 16;   // a pull: 8 ticks down, a 2-tick dwell, 5 back, a tick at rest
 
     private final ItemStackHandler items = new ItemStackHandler(SLOTS) {
         @Override
@@ -80,23 +80,80 @@ public class ReloadingPressBlockEntity extends BlockEntity implements MenuProvid
 
     // ---- pulling the lever ----
 
-    /** One pull: the turret's next step, or nothing if the press is mid-pull or can't make a round. */
+    /**
+     * One pull: the turret's next step, or nothing if the press is mid-pull or can't go on. A round's first pull takes
+     * its casing, projectile and gunpowder out of the slots and into the press, so once begun it can be finished whatever
+     * is taken out of the slots; the last pull needs room in the output slot.
+     */
     public boolean pull() {
         Level level = getLevel();
         if (level == null || level.isClientSide) return false;
         long now = level.getGameTime();
         if (now < pullStart + PULL_TICKS) return false;
-        RecipeHolder<AmmoAssemblyRecipe> recipe = roundRecipe();
-        if (recipe == null) {
+        int station = step();   // the die over the ram this pull: 0 size, 1 powder, 2 seat, 3 crimp
+        boolean ok = !workRound.isEmpty() || load();   // (a press saved mid-round before this took its parts in then)
+        if (ok && station == STEPS - 1 && !fits(workRound)) ok = false;
+        if (!ok) {
             level.playSound(null, worldPosition, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 0.5f, 1.4f);
             return false;
         }
         pullStart = now;
         turns++;
-        level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.35f, 1.6f);
-        if (step() == 0) finishRound(recipe.value());   // the fourth pull: crimped, the round comes off
+        switch (station) {        // each stage sounds like its work
+            case 0 -> level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.35f, 1.6f);
+            case 1 -> level.playSound(null, worldPosition, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.5f, 1.5f);
+            case 2 -> level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.12f, 1.8f);
+            default -> level.playSound(null, worldPosition, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.4f, 1.7f);
+        }
+        if (step() == 0) finishRound();   // the fourth pull: crimped, the round comes off
         changed();
         return true;
+    }
+
+    // the round being made: its parts, taken in on its first pull, and what it makes
+    private ItemStack workCasing = ItemStack.EMPTY, workProjectile = ItemStack.EMPTY, workGunpowder = ItemStack.EMPTY;
+    private ItemStack workRound = ItemStack.EMPTY;
+    // the round just finished, for the renderer to show through the crimp
+    private ItemStack lastRound = ItemStack.EMPTY;
+
+    public ItemStack workCasing() {
+        return workCasing;
+    }
+
+    public ItemStack workProjectile() {
+        return workProjectile;
+    }
+
+    public ItemStack workRound() {
+        return workRound;
+    }
+
+    public ItemStack lastRound() {
+        return lastRound;
+    }
+
+    /** The parts of an unfinished round, given back when the press is broken. */
+    public java.util.List<ItemStack> workParts() {
+        return java.util.List.of(workCasing, workProjectile, workGunpowder);
+    }
+
+    // takes the next round's parts in, if the slots hold a whole round
+    private boolean load() {
+        RecipeHolder<AmmoAssemblyRecipe> holder = roundRecipe();
+        if (holder == null) return false;
+        AmmoAssemblyRecipe recipe = holder.value();
+        workCasing = items.extractItem(CASING, recipe.casing.getCount(), false);
+        workProjectile = items.extractItem(PROJECTILE, recipe.projectile.getCount(), false);
+        workGunpowder = items.extractItem(GUNPOWDER, recipe.gunpowder.getCount(), false);
+        workRound = AmmoAssemblyRecipe.output(recipe.ammoId, recipe.count);
+        lastRound = ItemStack.EMPTY;
+        return true;
+    }
+
+    // room for this in the output slot (which takes nothing from outside, so it's checked directly)
+    private boolean fits(ItemStack round) {
+        ItemStack out = items.getStackInSlot(OUTPUT);
+        return out.isEmpty() || (ItemStack.isSameItemSameComponents(out, round) && out.getCount() + round.getCount() <= out.getMaxStackSize());
     }
 
     /** The recipe for what's loaded, if a round can be made and its output fits; null otherwise. */
@@ -109,19 +166,15 @@ public class ReloadingPressBlockEntity extends BlockEntity implements MenuProvid
         AmmoAssemblyRecipe recipe = holder.value();
         if (!recipe.casing.test(casing) || !recipe.projectile.test(projectile) || !recipe.gunpowder.test(items.getStackInSlot(GUNPOWDER)))
             return null;
-        // room for the round: the output slot takes nothing from outside (isItemValid), so check it directly
-        ItemStack round = AmmoAssemblyRecipe.output(recipe.ammoId, recipe.count), out = items.getStackInSlot(OUTPUT);
-        boolean fits = out.isEmpty() || (ItemStack.isSameItemSameComponents(out, round) && out.getCount() + round.getCount() <= out.getMaxStackSize());
-        return !round.isEmpty() && fits ? holder : null;
+        ItemStack round = AmmoAssemblyRecipe.output(recipe.ammoId, recipe.count);
+        return !round.isEmpty() && fits(round) ? holder : null;
     }
 
-    private void finishRound(AmmoAssemblyRecipe recipe) {
-        items.extractItem(CASING, recipe.casing.getCount(), false);
-        items.extractItem(PROJECTILE, recipe.projectile.getCount(), false);
-        items.extractItem(GUNPOWDER, recipe.gunpowder.getCount(), false);
-        ItemStack round = AmmoAssemblyRecipe.output(recipe.ammoId, recipe.count);
+    private void finishRound() {
         ItemStack out = items.getStackInSlot(OUTPUT);
-        items.setStackInSlot(OUTPUT, out.isEmpty() ? round : out.copyWithCount(out.getCount() + round.getCount()));
+        items.setStackInSlot(OUTPUT, out.isEmpty() ? workRound : out.copyWithCount(out.getCount() + workRound.getCount()));
+        lastRound = workRound.copyWithCount(1);
+        workCasing = workProjectile = workGunpowder = workRound = ItemStack.EMPTY;
         level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6f, 1.3f);
     }
 
@@ -170,6 +223,11 @@ public class ReloadingPressBlockEntity extends BlockEntity implements MenuProvid
         items.deserializeNBT(registries, tag.getCompound("Items"));
         turns = tag.getInt("Turns");
         if (tag.contains("PullStart")) pullStart = tag.getLong("PullStart");
+        workCasing = ItemStack.parseOptional(registries, tag.getCompound("WorkCasing"));
+        workProjectile = ItemStack.parseOptional(registries, tag.getCompound("WorkProjectile"));
+        workGunpowder = ItemStack.parseOptional(registries, tag.getCompound("WorkGunpowder"));
+        workRound = ItemStack.parseOptional(registries, tag.getCompound("WorkRound"));
+        lastRound = ItemStack.parseOptional(registries, tag.getCompound("LastRound"));
     }
 
     @Override
@@ -177,6 +235,11 @@ public class ReloadingPressBlockEntity extends BlockEntity implements MenuProvid
         super.saveAdditional(tag, registries);
         tag.put("Items", items.serializeNBT(registries));
         tag.putInt("Turns", turns);
+        tag.put("WorkCasing", workCasing.saveOptional(registries));
+        tag.put("WorkProjectile", workProjectile.saveOptional(registries));
+        tag.put("WorkGunpowder", workGunpowder.saveOptional(registries));
+        tag.put("WorkRound", workRound.saveOptional(registries));
+        tag.put("LastRound", lastRound.saveOptional(registries));
     }
 
     @Override

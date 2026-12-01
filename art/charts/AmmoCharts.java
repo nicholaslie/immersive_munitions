@@ -300,7 +300,7 @@ public class AmmoCharts {
         y += rowH + 10;
 
         text("Ammunition Assembler: 1 casing + 1 projectile + 1 gunpowder = 1 round.   (IA) = Immersive Armorer gun pack.", 40, y + 18, PALE, 2);
-        text("40mm casings are pressed from aluminium.   The Reloading Press makes rounds from the same three parts, by hand.", 40, y + 42, PALE, 2);
+        text("40mm casings are pressed from aluminium.   The Turret Press makes rounds from the same three parts, by hand.", 40, y + 42, PALE, 2);
         ImageIO.write(canvas, "png", out);
     }
 

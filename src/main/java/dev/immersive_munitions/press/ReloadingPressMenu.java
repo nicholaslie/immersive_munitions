@@ -16,7 +16,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 import javax.annotation.Nullable;
 
 /**
- * The Reloading Press's screen: casings, projectiles and gunpowder in, rounds out, and the step its turret is at.
+ * The Turret Press's screen: casings, projectiles and gunpowder in, rounds out, and the step its turret is at.
  * Slot positions must match art/gui/PressGui.java.
  */
 public class ReloadingPressMenu extends AbstractContainerMenu {

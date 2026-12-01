@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,16 +28,16 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * The Reloading Press on its wooden base, its front toward the player who placed it. Right-click pulls the lever;
+ * The Turret Press on its wooden base, its front toward the player who placed it. Right-click pulls the lever;
  * sneak-right-click (with an empty hand) opens its screen; each redstone pulse pulls the lever too.
  */
 public class ReloadingPressBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final MapCodec<ReloadingPressBlock> CODEC = simpleCodec(ReloadingPressBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-    // the base, the press's body and the two boxes, facing south; turned for the other facings
+    // the base, the press's body and the lever, facing south; turned for the other facings
     private static final VoxelShape SOUTH = Shapes.or(box(0.5, 0, 0.5, 15.5, 2, 15.5), box(2.5, 2, 3, 13.5, 16, 11.5),
-            box(1.2, 2, 12.3, 6.4, 5.6, 15.6), box(9.6, 2, 12.3, 14.8, 5.6, 15.6));
+            box(3.75, 2, 10.5, 12.25, 6.4, 13.5), box(13.8, 2, 11.2, 15.2, 11, 16));   // the lever's lugs on their feet, and its handle on the right
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     public ReloadingPressBlock(Properties properties) {
@@ -98,9 +99,12 @@ public class ReloadingPressBlock extends HorizontalDirectionalBlock implements E
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ReloadingPressBlockEntity press)
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ReloadingPressBlockEntity press) {
             for (int i = 0; i < ReloadingPressBlockEntity.SLOTS; i++)
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.items().getStackInSlot(i));
+            // an unfinished round's parts come back out
+            for (ItemStack part : press.workParts()) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), part);
+        }
         super.onRemove(state, level, pos, newState, moving);
     }
 

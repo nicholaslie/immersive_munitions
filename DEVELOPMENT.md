@@ -2,17 +2,16 @@
 
 Everything needed to resume work on Immersive Munitions after a break: where things stand, how the two branches are kept in step, how a release goes out, and the design rules agreed so far. [README.md](README.md) covers building and the generator scripts; [CHANGELOG.md](CHANGELOG.md) has what changed in each version.
 
-## Where things stand (2026-11-30)
+## Where things stand (2026-12-01)
 
-- **Released:** `0.6.0-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.6.0-beta` (main) and `v0.6.0-beta-1.21.1`.
-- **In progress, unreleased:** 0.7.0. Done on both branches and logged under `## Unreleased`: the Blueprint Binder, the config options, casing and projectile yields by size, the Gunsmith's copper trade, the README charts. The Reloading Press, 0.7's main feature, is built on 1.21.1 (`press/`, art in `art/reloading_press/`) and not yet carried to main or tested in game.
-- **Next:** test the Reloading Press, carry it to main, test both jars, then release `0.7.0-beta` (checklist below).
+- **Released:** `0.7.0-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.7.0-beta` (main) and `v0.7.0-beta-1.21.1`. Its main feature is the No. 4 Turret Press (`press/`, art in `art/reloading_press/`; ids keep `reloading_press`), with the Blueprint Binder (it also goes on a lectern).
+- **Next:** 0.8.0, Zero Contact armour (roadmap below). Bug fixes from testers go out as 0.7.x.
 
 ## Roadmap
 
 | Version | Focus |
 |---|---|
-| 0.7.0 | **Reloading Press** (main feature; hand-loading moves there, off the crafting table), Blueprint Binder, config, production balance |
+| 0.7.0 | **Turret Press** (main feature; hand-loading moves there, off the crafting table), Blueprint Binder, config, production balance |
 | 0.8.0 | Zero Contact armour: IE recipes for its plates, carriers and helmets (made at Zero Contact's own Workbench today) |
 | 0.9.0 | Attachment recipes: TaCZ's and the Immersive Armorer's |
 | 0.10.0 | Gun recipes, and the Weapon Station. The biggest job, kept for last |
@@ -56,7 +55,7 @@ Most data and art is generated; edit the generator, not its output. The full lis
 - `tools/CasingRecipes.java`: every casing, mold, projectile and blueprint recipe. Yields and costs are in `SIZES` (casings per ingot = projectiles per craft: pistol 16, magnum 12, rifle 8, heavy 4). Projectiles are split over 10 blueprints, each kept to 11 recipes or fewer: IE's workbench crashes the client past 12.
 - `java art/labels/Labels.java`: writes every labelled texture into the mod and the bundled TaCZ icon pack. Never hand-edit labelled textures under `src/`.
 - `java art/charts/AmmoCharts.java`: the README and gallery charts; rerun after changing yields or costs.
-- `java art/reloading_press/PressArt.java`: the Reloading Press's textures and models (one model per moving part; positions shared with `client/ReloadingPressRenderer`). `java art/gui/PressGui.java`: its screen, from the Assembler's.
+- `java art/reloading_press/PressArt.java`: the Turret Press's textures and models (one model per moving part; positions shared with `client/ReloadingPressRenderer`). `java art/gui/PressGui.java`: its screen, from the Assembler's.
 - Zero Contact variants are all driven by `src/main/resources/assets/immersive_munitions/zerocontact_variants.tsv`; the mod, the generator, the sprite scripts and Labels.java read it.
 - Sprites: `art/sprites/` (see its README), generated with Blender's Python.
 

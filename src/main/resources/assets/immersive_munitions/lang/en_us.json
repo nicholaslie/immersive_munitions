@@ -107,7 +107,7 @@
   "item.immersive_munitions.tab_icon_materials": "Creative Tab Icon — Materials",
   "block.immersive_munitions.ammo_assembler": "Ammunition Assembler",
   "block.immersive_munitions.blueprint_book": "Blueprint Binder",
-  "block.immersive_munitions.reloading_press": "Reloading Press",
+  "block.immersive_munitions.reloading_press": "No. 4 Turret Press",
   "gui.immersive_munitions.reloading_press.gunpowder": "Gunpowder: %s",
   "gui.immersive_munitions.reloading_press.step": "Pull %s/4",
   "gui.immersive_munitions.reloading_press.steps": "Size, powder, seat, crimp: one step per pull",

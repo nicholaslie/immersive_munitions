@@ -4,7 +4,7 @@ import java.util.Random;
 import javax.imageio.ImageIO;
 
 /*
- * Draws the Reloading Press's GUI background (textures/gui/reloading_press.png) from the Ammunition Assembler's
+ * Draws the Turret Press's GUI background (textures/gui/reloading_press.png) from the Ammunition Assembler's
  * (textures/gui/ammo_assembler.png, made by AssemblerGui.java): the same riveted steel panel and treated-wood inventory,
  * its slots and gauge cleared away, then the press's: casing and projectile slots, the gunpowder slot under a glass
  * hopper gauge, an arrow with the turret's four steps under it, and a large output slot. Past x 176 are the pieces the
