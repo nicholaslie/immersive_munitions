@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What a Blueprint Book holds: one blueprint per blueprint type ("molds", "rifle_projectiles", ...), keyed by type, so
+ * What a Blueprint Binder holds: one blueprint per blueprint type ("molds", "rifle_projectiles", ...), keyed by type, so
  * adding or removing a mod never moves a blueprint into another type's slot. Immutable; change it with with().
  * <p>
  * On an item it lives in the stack's BlockEntityTag ("Blueprints"), so placing the book hands it to the block entity,

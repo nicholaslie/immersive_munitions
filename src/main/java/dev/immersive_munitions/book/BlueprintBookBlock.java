@@ -29,7 +29,7 @@ import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 /**
- * The Blueprint Book set down on a block, lying flat and facing the player who placed it. Right-click opens its
+ * The Blueprint Binder set down on a block, lying flat and facing the player who placed it. Right-click opens its
  * blueprints; while anyone has them open it lies open (OPEN), and closes when the last one leaves. Sneak-right-click
  * with an empty hand leaves it open or closes it. Its blueprints live in the block entity and go back into the item
  * when it's broken (the loot table copies them).
@@ -37,10 +37,12 @@ import javax.annotation.Nullable;
 public class BlueprintBookBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
-    // closed: a book 8 wide (7 board + 1 spine) and 10 deep, 2.5 high; open: the same boards and pages laid flat
-    // either side of the spine, 15 wide, 10 deep, 1.25 high
-    private static final VoxelShape CLOSED_NS = box(4, 0, 3, 12, 2.5, 13), CLOSED_EW = box(3, 0, 4, 13, 2.5, 12);
-    private static final VoxelShape OPEN_NS = box(0.5, 0, 3, 15.5, 1.25, 13), OPEN_EW = box(3, 0, 0.5, 13, 1.25, 15.5);
+    // The models are drawn at 15.5/17 of their design size about the block's centre, so the open binder (covers either
+    // side of a spine as wide as the closed binder is thick) is 15.5 wide and sits within its block. Closed: the boards
+    // and spine (its plate standing a little proud), kept symmetric about the centre so it fits either way the spine
+    // faces, 3.7 high with the brass. Open: the boards, pages and spine lying flat, 15.5 wide, 1.9 high
+    private static final VoxelShape CLOSED_NS = box(3.75, 0, 3.3, 12.25, 3.75, 12.7), CLOSED_EW = box(3.3, 0, 3.75, 12.7, 3.75, 12.25);
+    private static final VoxelShape OPEN_NS = box(0.25, 0, 3.3, 15.75, 1.9, 12.7), OPEN_EW = box(3.3, 0, 0.25, 12.7, 1.9, 15.75);
 
     public BlueprintBookBlock(Properties properties) {
         super(properties);

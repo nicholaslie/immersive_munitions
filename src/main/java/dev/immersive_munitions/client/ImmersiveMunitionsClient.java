@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
- * Client-only setup for the Blueprint Book: its screen, and its "reading" item property, 1 while its screen is open (the
+ * Client-only setup for the Blueprint Binder and the Turret Press: their screens, and its "reading" item property, 1 while its screen is open (the
  * item model then shows the open book in hand). (Forge 1.20.1 has no built-in config screen; mods like Configured edit
  * the config.)
  */
@@ -22,6 +22,7 @@ public final class ImmersiveMunitionsClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(ModBlueprintBook.MENU.get(), BlueprintBookScreen::new);
+            MenuScreens.register(dev.immersive_munitions.registry.ModReloadingPress.MENU.get(), ReloadingPressScreen::new);
             ItemProperties.register(ModBlueprintBook.ITEM.get(), new ResourceLocation(ImmersiveMunitions.MODID, "reading"),
                     (stack, level, entity, seed) -> HeldBook.isReading(stack) ? 1 : 0);
         });

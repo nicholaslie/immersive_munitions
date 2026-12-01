@@ -70,7 +70,7 @@ public final class ZeroContactCompat {
         return loaded() && Config.ZERO_CONTACT_ENABLED.get();
     }
 
-    /** One of Zero Contact's ammo variant items (what our assembler and hand-loading recipes make). */
+    /** One of Zero Contact's ammo variant items (what our Ammunition Assembler and Turret Press recipes make). */
     public static boolean isVariantRound(ItemStack stack) {
         if (stack.isEmpty()) return false;
         ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());

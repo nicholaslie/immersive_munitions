@@ -11,6 +11,7 @@ import dev.immersive_munitions.registry.ModItems;
 import dev.immersive_munitions.registry.ModMenus;
 import dev.immersive_munitions.registry.ModMultiblocks;
 import dev.immersive_munitions.registry.ModParticles;
+import dev.immersive_munitions.registry.ModReloadingPress;
 import dev.immersive_munitions.registry.ModRecipes;
 import dev.immersive_munitions.registry.ModSounds;
 import dev.immersive_munitions.registry.ModTabs;
@@ -43,6 +44,7 @@ public class ImmersiveMunitions {
         ModSounds.SOUNDS.register(bus);
         ModMenus.MENUS.register(bus);
         ModBlueprintBook.register(bus);
+        ModReloadingPress.register(bus);
         ModTabs.TABS.register(bus);
         ModBiomeModifiers.SERIALIZERS.register(bus);
         RemovedWeaponLoot.LOOT_MODIFIERS.register(bus);

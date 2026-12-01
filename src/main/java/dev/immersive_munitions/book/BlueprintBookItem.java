@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * The Blueprint Book in hand: right-click opens its blueprints, sneak-right-click on a block sets it down there.
+ * The Blueprint Binder in hand: right-click opens its blueprints, sneak-right-click on a block sets it down there.
  * (Right-clicking a placed book opens that one: the block's own use comes first.)
  */
 public class BlueprintBookItem extends BlockItem {

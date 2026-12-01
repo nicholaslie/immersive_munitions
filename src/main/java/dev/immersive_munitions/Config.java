@@ -19,7 +19,6 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue REMOVE_TACZ_AMMO;
     public static final ForgeConfigSpec.BooleanValue REMOVE_IE_WEAPONS;
     public static final ForgeConfigSpec.BooleanValue REMOVE_ZERO_CONTACT_AMMO;
-    public static final ForgeConfigSpec.BooleanValue HAND_LOADING;
     // villagers
     public static final ForgeConfigSpec.BooleanValue GUNSMITH_TRADES;
     // integrations
@@ -70,11 +69,6 @@ public final class Config {
                         "Items already in a world keep working.")
                 .translation(KEY + "remove_ie_weapons").worldRestart()
                 .define("remove_ie_weapons", true);
-        HAND_LOADING = builder
-                .comment("Let every round be crafted by hand from its casing, projectile and gunpowder, at the same cost as",
-                        "the Ammunition Assembler. Set to false to make the assembler the only way to make ammo.")
-                .translation(KEY + "hand_loading").worldRestart()
-                .define("hand_loading", true);
         REMOVE_ZERO_CONTACT_AMMO = builder
                 .comment("With Zero Contact: remove its Workbench recipes for its ammo variants (AP, tracer, hollow point and",
                         "the rest), which the Ammunition Assembler makes from their own projectiles. Its armour and gear",

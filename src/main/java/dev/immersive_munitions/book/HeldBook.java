@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The blueprints of the Blueprint Book in a player's hand, read from and written to the stack's NBT. Valid while that
+ * The blueprints of the Blueprint Binder in a player's hand, read from and written to the stack's NBT. Valid while that
  * same stack is still in the hand. While it's open, the book shows open in the reader's hand ("Reading" tag, cleared
  * again by BlueprintBookItem if the screen closed some other way).
  */

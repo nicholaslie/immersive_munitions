@@ -18,27 +18,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Blueprint Book's screen: a leather-bound book with brass corners. The index sheet lists the blueprint types by
- * mod, a slot each with no label (hovering shows the blueprint, or for an empty slot the type's name, over a faded
- * blueprint); a stitched band; then the inventory sheet, its slots drawn in white ink. The pieces come from
- * textures/gui/blueprint_book.png (art/gui/BookGui.java). If the index doesn't fit the window, it scrolls by whole
- * lines (mouse wheel, or the brass scrollbar beside it), moving the slots (Slot.x/y are opened by the access
- * transformer) and hiding those out of view.
+ * The Blueprint Binder's screen, a drafting table: pale vellum with a faint grid and a ruler along its head. The index
+ * lists the blueprint types by mod, a standard slot each with no label: a held blueprint shows as itself, an empty slot
+ * as a greyed blueprint in a dashed outline (hovering it names the type). A double rule, then the inventory. The vellum
+ * comes from textures/gui/blueprint_book.png (art/gui/BookGui.java); the rest is drawn here. If the index doesn't fit
+ * the window, it scrolls by whole lines (mouse wheel, or the scrollbar beside it), moving the slots (Slot.x/y are
+ * opened by the access transformer) and hiding those out of view.
  */
 public class BlueprintBookScreen extends AbstractContainerScreen<BlueprintBookMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(ImmersiveMunitions.MODID, "textures/gui/blueprint_book.png");
     private static final int TEX = 512;
-    // texture regions (art/gui/BookGui.java)
-    private static final int LEATHER_U = 0, LEATHER_H = 400, INDEX_U = 176, INDEX_H = 300, INV_U = 342, INV_H = 90, CORNER_U = 342, CORNER_V = 100;
+    // texture region (art/gui/BookGui.java): vellum, its grid every 8 pixels
+    private static final int VELLUM_U = 0, VELLUM_H = 400, GRID = 8;
     private static final int MARGIN = 8, THUMB = 15;
 
-    private static final int EDGE = 0xFF000000, LEATHER_LIGHT = 0xFF7A4F31, LEATHER_DARK = 0xFF24150B;
-    private static final int SHEET_SHADOW = 0xFF0E1A2E, SHEET_LIGHT = 0xFF4A6A9C;
-    private static final int STITCH = 0xFFC9B48A, STITCH_HOLE = 0xFF34200F;
-    private static final int INK = 0xE4EDF8, RULE = 0xFF9FBBE2;
-    private static final int SLOT_DARK = 0xFF1A3A6E, SLOT_FILL = 0xFFD8E3F2, GHOST = 0xB4D8E3F2;
-    private static final int INK_SLOT = 0xFFCFDCEF, INK_WELL = 0xFF193562, INK_WELL_SHADE = 0xFF12274A;
-    private static final int BRASS_LIGHT = 0xFFD9B765, BRASS = 0xFFB48D42, BRASS_DARK = 0xFF8C6A2C;
+    private static final int EDGE = 0xFF5C594F, LIGHT = 0xFFFDFCF7, SHADE = 0xFF8F8B7C;
+    private static final int TITLE = 0x1F3F74, INK = 0x2655A1, RULE = 0xFF8FB0DE;
+    // a standard Minecraft slot, and an empty index slot's greying and dashed outline
+    private static final int SLOT_DARK = 0xFF373737, SLOT = 0xFF8B8B8B, SLOT_LIGHT = 0xFFFFFFFF, GHOST = 0x998B8B8B, DASH = 0xFFC6C6C6;
+    private static final int THUMB_FILL = 0xFFC6C6C6;
 
     private final List<Component> names = new ArrayList<>();
     private final List<ItemStack> ghosts = new ArrayList<>();
@@ -179,89 +177,80 @@ public class BlueprintBookScreen extends AbstractContainerScreen<BlueprintBookMe
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos, w = imageWidth, h = imageHeight;
-        // the cover: leather in a black outline, lit top and left
+        // the vellum in a thin dark outline, lit top and left, a ruler's ticks along its head
         graphics.fill(x + 1, y, x + w - 1, y + h, EDGE);
         graphics.fill(x, y + 1, x + w, y + h - 1, EDGE);
-        tiled(graphics, x + 1, y + 1, LEATHER_U, w - 2, h - 2, LEATHER_H);
-        graphics.fill(x + 1, y + 1, x + w - 1, y + 2, LEATHER_LIGHT);
-        graphics.fill(x + 1, y + 1, x + 2, y + h - 1, LEATHER_LIGHT);
-        graphics.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, LEATHER_DARK);
-        graphics.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, LEATHER_DARK);
-        for (int[] c : new int[][]{{1, 1}, {w - 8, 1}, {1, h - 8}, {w - 8, h - 8}})
-            graphics.blit(TEXTURE, x + c[0], y + c[1], CORNER_U, CORNER_V, 7, 7, TEX, TEX);
+        tiled(graphics, x + 1, y + 1, VELLUM_U, w - 2, h - 2, VELLUM_H);
+        graphics.fill(x + 1, y + 1, x + w - 1, y + 2, LIGHT);
+        graphics.fill(x + 1, y + 1, x + 2, y + h - 1, LIGHT);
+        graphics.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, SHADE);
+        graphics.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, SHADE);
+        for (int tx = x + 4; tx < x + w - 4; tx += 2) graphics.fill(tx, y + 3, tx + 1, y + (((tx - x) % 10 == 4) ? 5 : 4), SHADE);
 
-        // the index sheet, its slots in view
-        int s = BookLayout.SHEET;
-        sheet(graphics, x + s, y + s, w - 2 * s, layout.indexBottom() - 1 - s, INDEX_U, INDEX_H);
+        // the index's slots in view: a held blueprint as itself, an empty slot greyed in a dashed outline
         for (int i = 0; i < names.size(); i++) {
             if (!placement.visible(i)) continue;
             int sx = x + placement.slotX()[i], sy = y + placement.slotY()[i];
-            graphics.fill(sx - 1, sy - 1, sx + 17, sy + 17, RULE);
-            graphics.fill(sx - 1, sy - 1, sx + 16, sy + 16, SLOT_DARK);
-            graphics.fill(sx, sy, sx + 16, sy + 16, SLOT_FILL);
-            if (!menu.slots.get(i).hasItem()) {   // a faded blueprint where one goes
+            slot(graphics, sx, sy);
+            if (!menu.slots.get(i).hasItem()) {
                 graphics.renderFakeItem(ghosts.get(i), sx, sy);
                 graphics.pose().pushPose();
                 graphics.pose().translate(0, 0, 200);
                 graphics.fill(sx, sy, sx + 16, sy + 16, GHOST);
+                for (int d = 1; d < 15; d += 3) {
+                    graphics.fill(sx + d, sy + 1, sx + d + 2, sy + 2, DASH);
+                    graphics.fill(sx + d, sy + 14, sx + d + 2, sy + 15, DASH);
+                    graphics.fill(sx + 1, sy + d, sx + 2, sy + d + 2, DASH);
+                    graphics.fill(sx + 14, sy + d, sx + 15, sy + d + 2, DASH);
+                }
                 graphics.pose().popPose();
             }
         }
         if (layout.scrolls()) scrollbar(graphics, x + BookLayout.BAR_X, y + layout.barTop());
 
-        // the stitched band between the sheets
+        // a double rule between the index and the inventory
         int band = y + layout.indexBottom();
-        for (int sx = x + 6; sx < x + w - 6; sx += 4) {
-            graphics.fill(sx, band + 3, sx + 2, band + 4, STITCH);
-            graphics.fill(sx + 2, band + 3, sx + 3, band + 4, STITCH_HOLE);
-        }
+        graphics.fill(x + 4, band + 3, x + w - 4, band + 4, SHADE);
+        graphics.fill(x + 4, band + 4, x + w - 4, band + 5, LIGHT);
 
-        // the inventory sheet, its slots in white ink
-        sheet(graphics, x + s, y + layout.inventoryTop(), w - 2 * s, BookLayout.INVENTORY_HEIGHT - 6, INV_U, INV_H);
+        // the inventory's slots
         for (int row = 0; row < 4; row++)
-            for (int col = 0; col < 9; col++) {
-                int sx = x + layout.inventoryLeft() + col * 18, sy = y + layout.inventorySlotsTop() + row * 18 + (row == 3 ? 4 : 0);
-                graphics.fill(sx - 1, sy - 1, sx + 17, sy + 17, INK_SLOT);
-                graphics.fill(sx, sy, sx + 16, sy + 16, INK_WELL);
-                graphics.fill(sx, sy, sx + 16, sy + 1, INK_WELL_SHADE);
-                graphics.fill(sx, sy, sx + 1, sy + 16, INK_WELL_SHADE);
-            }
+            for (int col = 0; col < 9; col++)
+                slot(graphics, x + layout.inventoryLeft() + col * 18, y + layout.inventorySlotsTop() + row * 18 + (row == 3 ? 4 : 0));
     }
 
-    /** A sunken track on the sheet with a brass thumb, where the first line in view sits in the whole index. */
+    /** A standard Minecraft slot around the 16x16 at (x, y): shadow above and left, light below and right. */
+    private static void slot(GuiGraphics graphics, int x, int y) {
+        graphics.fill(x - 1, y - 1, x + 17, y + 17, SLOT_LIGHT);
+        graphics.fill(x - 1, y - 1, x + 16, y + 16, SLOT_DARK);
+        graphics.fill(x, y, x + 16, y + 16, SLOT);
+    }
+
+    /** A standard sunken track with a raised grey thumb, where the first line in view sits in the whole index. */
     private void scrollbar(GuiGraphics graphics, int x, int y) {
         int w = BookLayout.BAR_WIDTH, h = layout.barHeight();
-        graphics.fill(x - 1, y - 1, x + w + 1, y + h + 1, RULE);
+        graphics.fill(x - 1, y - 1, x + w + 1, y + h + 1, SLOT_LIGHT);
         graphics.fill(x - 1, y - 1, x + w, y + h, SLOT_DARK);
-        graphics.fill(x, y, x + w, y + h, 0xFF16315C);
+        graphics.fill(x, y, x + w, y + h, SLOT);
         int ty = y + (layout.maxFirst() == 0 ? 0 : (h - THUMB) * first / layout.maxFirst());
-        graphics.fill(x, ty, x + w, ty + THUMB, BRASS);
-        graphics.fill(x, ty, x + w, ty + 1, BRASS_LIGHT);
-        graphics.fill(x, ty, x + 1, ty + THUMB, BRASS_LIGHT);
-        graphics.fill(x, ty + THUMB - 1, x + w, ty + THUMB, BRASS_DARK);
-        graphics.fill(x + w - 1, ty, x + w, ty + THUMB, BRASS_DARK);
-        for (int gy = ty + 5; gy <= ty + 9; gy += 2) graphics.fill(x + 2, gy, x + w - 2, gy + 1, BRASS_DARK);   // grip lines
-    }
-
-    /** A blueprint sheet set into the cover: shadow above and left, light below and right. */
-    private static void sheet(GuiGraphics graphics, int x, int y, int w, int h, int u, int maxH) {
-        tiled(graphics, x, y, u, w, h, maxH);
-        graphics.fill(x - 1, y - 1, x + w + 1, y, SHEET_SHADOW);
-        graphics.fill(x - 1, y - 1, x, y + h, SHEET_SHADOW);
-        graphics.fill(x, y + h, x + w + 1, y + h + 1, SHEET_LIGHT);
-        graphics.fill(x + w, y, x + w + 1, y + h + 1, SHEET_LIGHT);
+        graphics.fill(x, ty, x + w, ty + THUMB, THUMB_FILL);
+        graphics.fill(x, ty, x + w, ty + 1, SLOT_LIGHT);
+        graphics.fill(x, ty, x + 1, ty + THUMB, SLOT_LIGHT);
+        graphics.fill(x, ty + THUMB - 1, x + w, ty + THUMB, SHADE);
+        graphics.fill(x + w - 1, ty, x + w, ty + THUMB, SHADE);
+        for (int gy = ty + 5; gy <= ty + 9; gy += 2) graphics.fill(x + 2, gy, x + w - 2, gy + 1, SHADE);   // grip lines
     }
 
     /** Draws a texture column w x h from (u, 0), repeating it down in whole grid cells if it's taller than the piece. */
     private static void tiled(GuiGraphics graphics, int x, int y, int u, int w, int h, int pieceH) {
-        int step = pieceH - pieceH % 6;
+        int step = pieceH - pieceH % GRID;
         for (int dy = 0; dy < h; dy += step)
             graphics.blit(TEXTURE, x, y + dy, u, 0, w, Math.min(step, h - dy), TEX, TEX);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, BookLayout.LEFT, 8, INK, false);
+        graphics.drawString(font, title, BookLayout.LEFT, 8, TITLE, false);
         int right = layout.scrolls() ? BookLayout.BAR_X - 4 : imageWidth - 9;
         for (BookLayout.Header header : placement.headers()) {
             Component name = groupName(header.group());

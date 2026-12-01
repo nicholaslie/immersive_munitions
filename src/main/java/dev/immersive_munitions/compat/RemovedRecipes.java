@@ -72,11 +72,11 @@ public final class RemovedRecipes {
         boolean noArmorer = !ArmorerCompat.packLoaded(false);   // without the gun pack, our recipes for it go too
         // with Zero Contact, the pack's ammo its guns no longer fire (ArmorerZeroContact)
         boolean replaced = !noArmorer && !ArmorerZeroContact.replacedAmmo().isEmpty();
-        // our own recipes switched off in the config: Zero Contact's (installed but its support off), hand-loading,
-        // the Sphalerite vein and Immersive Petroleum's fuels for the chemical
+        // our own recipes switched off in the config: Zero Contact's (installed but its support off), the Sphalerite
+        // vein and Immersive Petroleum's fuels for the chemical
         boolean noZeroContact = ZeroContactCompat.loaded() && !ZeroContactCompat.enabled();
-        boolean noHandLoading = !Config.HAND_LOADING.get(), noVein = !Config.SPHALERITE_VEIN.get(), noFuels = !Config.PETROLEUM_FUELS.get();
-        if (!tacz && !ie && !noArmorer && !replaced && !noZeroContact && !noHandLoading && !noVein && !noFuels) return;
+        boolean noVein = !Config.SPHALERITE_VEIN.get(), noFuels = !Config.PETROLEUM_FUELS.get();
+        if (!tacz && !ie && !noArmorer && !replaced && !noZeroContact && !noVein && !noFuels) return;
         RegistryAccess access = event.getRegistryAccess();
         List<Recipe<?>> kept = new ArrayList<>();
         int removed = 0;
@@ -86,14 +86,14 @@ public final class RemovedRecipes {
                     || (replaced && makes(recipe, access, ArmorerCompat::isReplacedStack))
                     || (noZeroContact && (makes(recipe, access, ZeroContactCompat::isZeroContactStack)
                             || makes(recipe, access, ZeroContactCompat::isVariantRound)))
-                    || switchedOff(recipe.getId(), noHandLoading, noVein, noFuels)) removed++;
+                    || switchedOff(recipe.getId(), noVein, noFuels)) removed++;
             else kept.add(recipe);
         }
         if (removed > 0) {
             recipeManager.replaceRecipes(kept);
             LOG.info("Removed {} recipes (TaCZ ammo: {}, IE guns: {}, Immersive Armorer missing: {}, its ammo replaced: {}, "
-                    + "Zero Contact support off: {}, hand-loading off: {}, Sphalerite vein off: {}, Petroleum fuels off: {})",
-                    removed, tacz, ie, noArmorer, replaced, noZeroContact, noHandLoading, noVein, noFuels);
+                    + "Zero Contact support off: {}, Sphalerite vein off: {}, Petroleum fuels off: {})",
+                    removed, tacz, ie, noArmorer, replaced, noZeroContact, noVein, noFuels);
         }
         recipeManager = null;
     }
@@ -102,11 +102,10 @@ public final class RemovedRecipes {
     private static final Set<String> PETROLEUM_FUELS = Set.of("bottling/chemical_from_diesel", "bottling/chemical_from_gasoline",
             "bottling/chemical_from_napalm");
 
-    private static boolean switchedOff(ResourceLocation id, boolean noHandLoading, boolean noVein, boolean noFuels) {
+    private static boolean switchedOff(ResourceLocation id, boolean noVein, boolean noFuels) {
         if (!ImmersiveMunitions.MODID.equals(id.getNamespace())) return false;
         String path = id.getPath();
-        return (noHandLoading && path.startsWith("crafting/handload/")) || (noVein && path.equals("mineral/sphalerite"))
-                || (noFuels && PETROLEUM_FUELS.contains(path));
+        return (noVein && path.equals("mineral/sphalerite")) || (noFuels && PETROLEUM_FUELS.contains(path));
     }
 
     private static boolean isTaczAmmo(Recipe<?> recipe) {

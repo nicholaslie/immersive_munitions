@@ -169,7 +169,6 @@ public class CasingRecipes {
         n += armorerAmmo();
         n += rpgParts();
         n += zeroContact();
-        n += handloading();
         System.out.println("wrote " + n + " recipes: " + CASINGS.size() + " calibers on " + GUN_TYPES.size()
                 + " projectile blueprints, their molds, the RPG-7's parts, the Immersive Armorer ammo and Zero Contact's ammo variants on "
                 + ZC_BLUEPRINTS.size() + " blueprints");
@@ -417,52 +416,6 @@ public class CasingRecipes {
                 """.formatted(HEAVY, new Part("forge:plates/steel", 2).json(), new Part("forge:plates/copper", 1).json(),
                 new Part("item:immersiveengineering:component_iron", 1).json(), new Part("forge:gunpowder", 1).json(), MOD));
         return RPG_PARTS;
-    }
-
-    /*
-     * Hand-loading, for before the Ammunition Assembler: every assembler recipe (recipe/ammo_assembly, the hand-written
-     * ones and Zero Contact's above) as a shapeless crafting recipe with the same cost, its casing, projectile and
-     * gunpowder making one round. Written to crafting/handload/, mirroring the assembler's folders, with the same load
-     * conditions. Crafting recipes work in IE's Engineer's Crafting Table and the vanilla one alike.
-     */
-    static int handloading() throws IOException {
-        Path from = RECIPES.resolve("ammo_assembly");
-        java.util.regex.Pattern field = java.util.regex.Pattern.compile("\"(casing|projectile|gunpowder|ammo|count)\":\\s*(\\{[^}]*\\}|\"[^\"]*\"|\\d+)");
-        java.util.regex.Pattern conditions = java.util.regex.Pattern.compile("\\s*\"conditions\":\\s*\\[.*?\\],\\n", java.util.regex.Pattern.DOTALL);
-        List<Path> files;
-        try (var walk = Files.walk(from)) { files = walk.filter(p -> p.toString().endsWith(".json")).sorted().toList(); }
-        int n = 0;
-        for (Path file : files) {
-            String json = Files.readString(file, StandardCharsets.UTF_8);
-            Map<String, String> f = new LinkedHashMap<>();
-            for (var m = field.matcher(json); m.find(); ) f.put(m.group(1), m.group(2));
-            for (String key : List.of("casing", "projectile", "gunpowder", "ammo"))
-                if (!f.containsKey(key)) throw new IllegalStateException(file + " has no " + key);
-            int count = Integer.parseInt(f.getOrDefault("count", "1"));
-            if (f.get("gunpowder").contains("\"count\"")) throw new IllegalStateException(file + ": more than one gunpowder; add it to the crafting recipe");
-            String ammo = f.get("ammo").replace("\"", "");
-            String result = ammo.startsWith("item:")
-                    ? "{\"item\": \"%s\", \"count\": %d}".formatted(ammo.substring(5), count)
-                    : "{\"item\": \"tacz:ammo\", \"count\": %d, \"nbt\": \"{AmmoId:\\\"%s\\\"}\"}"
-                            .formatted(count, ammo.contains(":") ? ammo : "tacz:" + ammo);
-            var cond = conditions.matcher(json);
-            String condition = cond.find() ? "  " + cond.group().strip() + "\n" : "";
-            String name = from.relativize(file).toString().replace('\\', '/').replaceFirst("\\.json$", "");
-            write("crafting/handload/" + name, """
-                    {
-                    %s  "type": "minecraft:crafting_shapeless",
-                      "category": "equipment",
-                      "ingredients": [
-                        %s,
-                        %s,
-                        %s
-                      ],
-                      "result": %s
-                    }
-                    """.formatted(condition, f.get("casing"), f.get("projectile"), f.get("gunpowder"), result));
-            n++;
-        }
-        return n;
     }
 
     static int blueprintRecipe(String category, String topRow, String topIngredient) throws IOException {

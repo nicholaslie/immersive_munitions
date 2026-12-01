@@ -1,0 +1,6 @@
+{
+  "recipe": {
+    "type": "crafting",
+    "recipe": "immersive_munitions:crafting/reloading_press"
+  }
+}

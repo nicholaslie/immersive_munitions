@@ -1,0 +1,7 @@
+No. 4 Turret Press
+One step at a time
+<&recipe>The No. 4 Turret Press makes rounds by hand, without power: a turret press on a wooden bench.<br>
+Sneak and right-click it to open its screen. Casings, projectiles and gunpowder go in on the left; finished rounds come out on the right. The glass hopper shows the gunpowder, and the round forms on the shell holder as you go.<np>
+Right-click the press to pull the lever. Each pull does one step, and the turret turns to the next die: size and prime, drop the powder, seat the bullet, crimp. Four pulls make one round, at the same cost as the <link;immersive_munitions:ammo_assembler;Ammunition Assembler>. The first pull takes the casing, projectile and gunpowder in, so a round once begun can be finished even after the slots are emptied.<br>
+<br>
+A redstone pulse pulls the lever too, so a clock can work through what's loaded. Hoppers and conveyors can't reach the press: fill it and collect the rounds by hand. It stays slow: each pull takes most of a second.

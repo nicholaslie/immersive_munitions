@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Where everything sits on the Blueprint Book's screen, shared by the menu (its first slot positions) and the screen.
+ * Where everything sits on the Blueprint Binder's screen, shared by the menu (its first slot positions) and the screen.
  * A leather-bound book: the index sheet at the top (the title, then each group's heading and its slots in rows of 9),
  * a stitched band, then the inventory sheet with the player's inventory where the Ammunition Assembler has it.
  * <p>
