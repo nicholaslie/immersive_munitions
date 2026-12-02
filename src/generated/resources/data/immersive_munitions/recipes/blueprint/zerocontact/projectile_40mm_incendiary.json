@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_50bmg_12g_40mm",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "item": "immersiveengineering:component_iron"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "tag": "forge:gunpowder"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "immersive_munitions:projectile_40mm_incendiary"
+  }
+}

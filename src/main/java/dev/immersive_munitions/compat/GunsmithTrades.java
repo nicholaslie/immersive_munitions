@@ -58,7 +58,7 @@ public final class GunsmithTrades {
         else trades.get(5).add(blueprint("heavy_projectiles", 8, 14, 30));
     }
 
-    // the variant blueprints (tools/CasingRecipes.java, ZC_BLUEPRINTS)
+    // the variant blueprints (datagen/ModRecipeProvider, ZC_BLUEPRINTS)
     private static final List<String> ZERO_CONTACT_BLUEPRINTS = List.of(
             "zerocontact_9mm_45acp", "zerocontact_556_57", "zerocontact_545_58", "zerocontact_762", "zerocontact_308_338",
             "zerocontact_50bmg_12g_40mm");

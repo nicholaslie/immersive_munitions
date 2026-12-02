@@ -1,0 +1,12 @@
+// 1.20.1	2026-12-02T13:30:36.628771	Tags for minecraft:block mod id immersive_munitions
+d1d42fcd86d00a4c03af2cca4e9761c0a6d29cac data/forge/tags/blocks/ores.json
+1a0fdaf4eba41db2cb93a12ffed5e6293d19ca4b data/forge/tags/blocks/ores/zinc.json
+998623cd6c93cfc7d012f027da87dc1b9312e54e data/forge/tags/blocks/ores_in_ground/deepslate.json
+15baa31785ed8ec31d4a273be70c933f28ac1126 data/forge/tags/blocks/ores_in_ground/stone.json
+1a0fdaf4eba41db2cb93a12ffed5e6293d19ca4b data/forge/tags/blocks/ore_rates/singular.json
+3c14faafb5fe761e1c2ebb3cd864eaf55dc8623d data/forge/tags/blocks/storage_blocks.json
+f4cbca9d3148f914977c40f4c2a56abdda22aa67 data/forge/tags/blocks/storage_blocks/brass.json
+46f95c604ebefd0ca09ed7c36372b22a297c5c01 data/forge/tags/blocks/storage_blocks/raw_zinc.json
+f126378b26910e1d7639b473c86c2bc23373ec12 data/forge/tags/blocks/storage_blocks/zinc.json
+df0173b3c1f1f6376edc45fad297384e2586fa72 data/minecraft/tags/blocks/mineable/pickaxe.json
+506b476b0dcba3713491afff017dc3255bde2476 data/minecraft/tags/blocks/needs_stone_tool.json

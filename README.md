@@ -71,15 +71,15 @@ Run these from the repo root.
 
 | Command | What it rebuilds |
 |---|---|
-| `java tools/CasingRecipes.java` | Casing, mold, projectile, blueprint and hand-loading recipes |
-| `java art/charts/AmmoCharts.java` | The two recipe charts above, from those recipes (after a build) |
+| `gradlew.bat runData` | All the mod's data: recipes, tags, loot tables, worldgen and the zinc/brass models (Forge datagen, `datagen/`, into `src/generated/resources`) |
+| `java art/charts/AmmoCharts.java` | The two recipe charts, from the generated recipes (run it on the `1.21.1` branch) |
 | `java art/labels/Labels.java` | Caliber labels on the ammo and mold textures, and the TaCZ icon pack |
 | `java art/materials/Materials.java` | Zinc and brass textures |
 | `java art/gui/AssemblerGui.java`, `java art/gui/BookGui.java` | The Ammunition Assembler's and Blueprint Binder's screens |
 | `java art/blueprint_book/BookArt.java` | The Blueprint Binder's textures |
 | `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Turret Press's textures and models, and its screen |
 
-`tools/gen_resources.py` rebuilds the zinc/brass models, tags, loot tables, recipes and worldgen; see [art/README.md](art/README.md) for the art sources.
+Generated data is committed; edit the providers in `datagen/`, not the JSON. See [art/README.md](art/README.md) for the art sources.
 
 ## Permission to continue this mod
 

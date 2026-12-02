@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:bottling_machine",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersivepetroleum"
+    }
+  ],
+  "fluid": {
+    "amount": 100,
+    "tag": "forge:gasoline"
+  },
+  "input": {
+    "item": "immersive_munitions:empty_fuel_canister"
+  },
+  "results": [
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"immersive_armorer:chemical\"}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "heavy_projectiles",
+  "inputs": [
+    {
+      "base_ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 3
+    },
+    {
+      "tag": "forge:plates/steel"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "immersive_munitions:empty_casing_rpg_rocket"
+  }
+}

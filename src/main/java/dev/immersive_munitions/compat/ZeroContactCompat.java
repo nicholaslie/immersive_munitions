@@ -26,7 +26,7 @@ import java.util.Set;
  * ammo variants (zerocontact:9x19ap, a separate item over a TaCZ caliber) gets a projectile of its own
  * (immersive_munitions:projectile_9x19ap, on the "zerocontact_*" projectile blueprints), which the Ammunition
  * Assembler makes into that variant from the plain caliber's casing. The variants are listed in
- * assets/immersive_munitions/zerocontact_variants.tsv, which tools/CasingRecipes.java and the art scripts read too.
+ * assets/immersive_munitions/zerocontact_variants.tsv, which datagen/ModRecipeProvider and the art scripts read too.
  *
  * Zero Contact crafts its ammo at its own Workbench from a list it loads at startup (not the RecipeManager), so
  * {@link #removeWorkbenchAmmo} filters that list. Its recipes for armour and gear stay.

@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_50bmg_12g_40mm",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "base_ingredient": {
+        "tag": "forge:wires/lead"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "immersive_munitions:projectile_12g_ap"
+  }
+}

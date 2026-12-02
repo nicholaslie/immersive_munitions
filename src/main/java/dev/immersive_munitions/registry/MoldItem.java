@@ -5,7 +5,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * A caliber's casing mold. In the Metal Press it's the press's mold; at the crafting table, with the Engineer's Hammer,
- * it forms casings by hand before there's power (tools/CasingRecipes.java), and stays in the grid like the hammer.
+ * it forms casings by hand before there's power (datagen/ModRecipeProvider), and stays in the grid like the hammer.
  */
 public class MoldItem extends Item {
     public MoldItem(Properties properties) {

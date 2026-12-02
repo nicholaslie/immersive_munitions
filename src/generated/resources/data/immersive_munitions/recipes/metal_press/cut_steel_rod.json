@@ -1,0 +1,13 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "forge:rods/steel"
+  },
+  "mold": "immersiveengineering:mold_rod",
+  "result": {
+    "count": 4,
+    "item": "tacz:ammo",
+    "nbt": "{AmmoId:\"immersive_armorer:cut_steel_rod\"}"
+  }
+}

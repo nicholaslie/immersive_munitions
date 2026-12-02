@@ -1,9 +1,9 @@
 # Zero Contact's ammo variants (zerocontact:<variant>), one projectile each (immersive_munitions:projectile_<variant>),
 # made into the variant round in the Ammunition Assembler from that caliber's casing. Read by the mod
-# (compat/ZeroContactCompat), tools/CasingRecipes.java, art/labels/Labels.java and art/sprites/source.
+# (compat/ZeroContactCompat), datagen/ModRecipeProvider, art/labels/Labels.java and art/sprites/source.
 #
 # variant	caliber	label	kind	look	name (the projectile is "<name> Projectile")
-#   kind: the projectile's recipe (tools/CasingRecipes.java): gilding, steel_jacket, clad, ap, ap_rod, carbide, steel_tip, epr,
+#   kind: the projectile's recipe (datagen/ModRecipeProvider): gilding, steel_jacket, clad, ap, ap_rod, carbide, steel_tip, epr,
 #         tracer, steel_tip_tracer, ap_tracer, expanding, softpoint, steel_hollow, solid, subsonic,
 #         api_t, slug, flechette, dragons_breath, grenade_incendiary, grenade_smoke
 #   look: the art's markings (art/sprites/source/zerocontact.py): tip=<ramp>:<share of the nose>,

@@ -1,0 +1,16 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_12g"
+  },
+  "gunpowder": {
+    "tag": "forge:gunpowder"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_12g"
+  },
+  "result": {
+    "ammo": "12g",
+    "count": 1
+  }
+}

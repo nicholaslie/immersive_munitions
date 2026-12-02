@@ -1,0 +1,25 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_556_57",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "forge:plates/copper"
+    },
+    {
+      "tag": "forge:wires/lead"
+    },
+    {
+      "tag": "forge:dusts/glowstone"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "item": "immersive_munitions:projectile_57x28l191"
+  }
+}

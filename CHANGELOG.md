@@ -6,11 +6,12 @@ Changes since the last release. The next version number follows from them: new f
 
 ## 0.7.2-beta (2026-12-02)
 
-Zinc ore is as common as copper.
+Zinc ore is as common as copper, and the data is generated with Forge datagen.
 
 ### Changed
 
 - Zinc ore is as common as copper: veins are as large (size 10, was 7) and as frequent (16 tries per chunk, was 10). It still generates from y -64 to 55. Only newly generated chunks change.
+- The mod's data (recipes, tags, loot tables, worldgen and the zinc and brass models) is now generated with Forge's own data generation, replacing the old Python and template scripts. Nothing changes in game.
 
 ## 0.7.1-beta (2026-12-01)
 

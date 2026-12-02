@@ -1,0 +1,22 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_45acp"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "gunpowder": {
+    "tag": "forge:gunpowder"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_45acp_ap"
+  },
+  "result": {
+    "ammo": "item:zerocontact:45acp_ap",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_545_58",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "base_ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "base_ingredient": {
+        "tag": "forge:wires/steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "immersive_munitions:projectile_58x42dbp191"
+  }
+}

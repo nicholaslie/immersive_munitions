@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_9mm_45acp",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "tag": "forge:wires/lead"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "item": "immersive_munitions:projectile_9x19pst"
+  }
+}

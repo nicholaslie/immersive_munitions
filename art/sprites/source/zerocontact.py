@@ -4,7 +4,7 @@ the variant's real-world markings: a painted tip, a painted ring, a steel jacket
 hull colour and load, a 40mm warhead colour.
 
 The variants are listed in src/main/resources/assets/immersive_munitions/zerocontact_variants.tsv (also read by the
-mod, tools/CasingRecipes.java and art/labels/Labels.java); its `look` column is parsed here.
+mod, its datagen (ModRecipeProvider) and art/labels/Labels.java); its `look` column is parsed here.
 
     python zerocontact.py <out dir> [variant ...]
 

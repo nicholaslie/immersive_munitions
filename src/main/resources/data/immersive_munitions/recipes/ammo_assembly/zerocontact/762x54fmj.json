@@ -1,8 +1,0 @@
-{
-  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
-  "type": "immersive_munitions:ammo_assembly",
-  "casing": {"item": "immersive_munitions:empty_casing_762x54"},
-  "projectile": {"item": "immersive_munitions:projectile_762x54fmj"},
-  "gunpowder": {"tag": "forge:gunpowder"},
-  "result": {"ammo": "item:zerocontact:762x54fmj", "count": 1}
-}

@@ -98,7 +98,7 @@ public final class RemovedRecipes {
         recipeManager = null;
     }
 
-    // our recipes that a config switch turns off, by id (tools/CasingRecipes.java writes them)
+    // our recipes that a config switch turns off, by id (datagen/ModRecipeProvider writes them)
     private static final Set<String> PETROLEUM_FUELS = Set.of("bottling/chemical_from_diesel", "bottling/chemical_from_gasoline",
             "bottling/chemical_from_napalm");
 

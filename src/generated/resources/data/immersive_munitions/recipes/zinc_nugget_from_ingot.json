@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "create"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "immersivegeology"
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "immersive_munitions:zinc_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "immersive_munitions:zinc_nugget"
+  }
+}

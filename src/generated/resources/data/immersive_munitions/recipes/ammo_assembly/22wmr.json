@@ -1,0 +1,16 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_22wmr"
+  },
+  "gunpowder": {
+    "tag": "forge:gunpowder"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_22wmr"
+  },
+  "result": {
+    "ammo": "22wmr",
+    "count": 1
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "type": "immersiveengineering:blueprint",
-  "category": "heavy_projectiles",
-  "inputs": [
-    {"base_ingredient": {"tag": "forge:wires/lead"}, "count": 2}
-  ],
-  "result": {"item": "immersive_munitions:projectile_12g", "count": 8}
-}

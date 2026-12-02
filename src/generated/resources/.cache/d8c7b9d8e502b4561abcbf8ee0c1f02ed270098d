@@ -1,0 +1,3 @@
+// 1.20.1	2026-12-02T13:30:36.6297746	Global Loot Modifiers : immersive_munitions
+f120ef07064fceca12fcdeed03dbe0b43d2bf16e data/forge/loot_modifiers/global_loot_modifiers.json
+8f51f5abc4f9abc84cc983eb87fe2345333a54a7 data/immersive_munitions/loot_modifiers/remove_ie_weapons.json

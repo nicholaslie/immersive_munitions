@@ -56,7 +56,12 @@ minecraft {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+// datagen's output (gradlew runData, datagen/), packaged with the hand-written resources; its cache stays out of the jar.
+// Commit what it writes; never edit it by hand
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/'
+}
 
 repositories {
     flatDir {
@@ -90,9 +95,12 @@ dependencies {
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:${jei_version}")
 
     // Convenience mods for the dev game only: inventory mouse shortcuts, and a searchable controls screen
-    runtimeOnly fg.deobf("maven.modrinth:mouse-tweaks:${mouse_tweaks_version}")
-    runtimeOnly fg.deobf("com.blamejared.controlling:Controlling-forge-1.20.1:${controlling_version}")
-    runtimeOnly fg.deobf("com.blamejared.searchables:Searchables-forge-1.20.1:${searchables_version}")
+    // (not in runData, where Mouse Tweaks crashes without a game window)
+    if (!gradle.startParameter.taskNames.any { it.endsWith('runData') }) {
+        runtimeOnly fg.deobf("maven.modrinth:mouse-tweaks:${mouse_tweaks_version}")
+        runtimeOnly fg.deobf("com.blamejared.controlling:Controlling-forge-1.20.1:${controlling_version}")
+        runtimeOnly fg.deobf("com.blamejared.searchables:Searchables-forge-1.20.1:${searchables_version}")
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -124,6 +132,8 @@ tasks.named('jar', Jar).configure {
     }
     // the license and third-party notices ship with the mod (the logo's frame is MIT, which requires its notice)
     from('LICENSE', 'NOTICE.md')
+    // datagen only runs in development (runData); players get its output, not the providers
+    exclude('dev/immersive_munitions/datagen/**')
     finalizedBy 'reobfJar'
 }
 

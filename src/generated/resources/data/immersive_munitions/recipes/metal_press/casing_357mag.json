@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "forge:ingots/brass"
+  },
+  "mold": "immersive_munitions:mold_casing_357mag",
+  "result": {
+    "count": 16,
+    "item": "immersive_munitions:empty_casing_357mag"
+  }
+}

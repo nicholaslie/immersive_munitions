@@ -1,0 +1,16 @@
+{
+  "type": "immersiveengineering:bottling_machine",
+  "fluid": {
+    "amount": 200,
+    "tag": "forge:ethanol"
+  },
+  "input": {
+    "item": "immersive_munitions:empty_fuel_canister"
+  },
+  "results": [
+    {
+      "item": "tacz:ammo",
+      "nbt": "{AmmoId:\"immersive_armorer:chemical\"}"
+    }
+  ]
+}

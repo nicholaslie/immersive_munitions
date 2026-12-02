@@ -1,9 +1,0 @@
-{
-  "conditions": [{"type": "forge:mod_loaded", "modid": "zerocontact"}],
-  "type": "immersiveengineering:blueprint",
-  "category": "zerocontact_50bmg_12g_40mm",
-  "inputs": [
-    {"base_ingredient": {"tag": "forge:wires/steel"}, "count": 2}
-  ],
-  "result": {"item": "immersive_munitions:projectile_12g_flechette", "count": 8}
-}

@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_50bmg_12g_40mm",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "forge:plates/aluminum"
+    },
+    {
+      "item": "immersiveengineering:component_iron"
+    },
+    {
+      "base_ingredient": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "immersive_munitions:projectile_40mm_smoke"
+  }
+}

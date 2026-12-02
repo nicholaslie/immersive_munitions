@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "immersiveengineering:component_steel"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "R": {
+      "tag": "forge:rods/steel"
+    },
+    "W": {
+      "tag": "forge:treated_wood_slab"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "RCR",
+    "WWW"
+  ],
+  "result": {
+    "item": "immersive_munitions:reloading_press"
+  },
+  "show_notification": true
+}
