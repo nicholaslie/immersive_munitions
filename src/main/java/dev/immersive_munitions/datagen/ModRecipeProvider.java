@@ -423,7 +423,8 @@ public class ModRecipeProvider extends RecipeProvider {
     // ---- the Sphalerite vein, the Turret Press and the Blueprint Binder ----
 
     private void machinesAndTools() {
-        // Sphalerite, a zinc vein for IE's Excavator (Immersive Geology has its own zinc)
+        // Sphalerite, a zinc vein for IE's Excavator (Immersive Geology has its own zinc). As common as IE's galena
+        // (lead): weight 20 here, 15 on 1.20.1, since IE's own weights differ between the versions
         StackWithChance[] ores = {chance("c:ores/zinc", 0.5f), chance("c:ores/lead", 0.25f), chance("c:dusts/sulfur", 0.15f),
                 chance("c:ores/silver", 0.1f)};
         StackWithChance[] spoils = {new StackWithChance(new ItemStack(Items.GRAVEL), 0.2f),
