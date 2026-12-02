@@ -52,7 +52,7 @@ public final class AmmoComponentItems {
         for (String caliber : CALIBERS) {
             EMPTY_CASINGS.put(caliber, register("empty_casing_" + caliber));
             PROJECTILES.put(caliber, register("projectile_" + caliber));
-            CASING_MOLDS.put(caliber, register("mold_casing_" + caliber));
+            CASING_MOLDS.put(caliber, ITEMS.register("mold_casing_" + caliber, () -> new MoldItem(new Item.Properties())));
         }
         EMPTY_CASINGS.put(RPG, register("empty_casing_" + RPG));
         PROJECTILES.put(RPG, register("projectile_" + RPG));

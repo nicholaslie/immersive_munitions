@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "immersiveengineering:hammer"},
+    {"item": "immersive_munitions:mold_casing_ap_ammo"},
+    {"tag": "c:ingots/brass"}
+  ],
+  "result": {"id": "immersive_munitions:empty_casing_ap_ammo", "count": 4}
+}

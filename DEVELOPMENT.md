@@ -4,7 +4,7 @@ Everything needed to resume work on Immersive Munitions after a break: where thi
 
 ## Where things stand (2026-12-01)
 
-- **Released:** `0.7.0-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.7.0-beta` (main) and `v0.7.0-beta-1.21.1`. Its main feature is the No. 4 Turret Press (`press/`, art in `art/reloading_press/`; ids keep `reloading_press`), with the Blueprint Binder (it also goes on a lectern).
+- **Released:** `0.7.1-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.7.1-beta` (main) and `v0.7.1-beta-1.21.1`. 0.7.1 made casings by hand (Engineer's Hammer + mold) and from the Gunsmith, so rounds need no power. Its main feature is the No. 4 Turret Press (`press/`, art in `art/reloading_press/`; ids keep `reloading_press`), with the Blueprint Binder (it also goes on a lectern).
 - **Next:** 0.8.0, Zero Contact armour (roadmap below). Bug fixes from testers go out as 0.7.x.
 
 ## Roadmap

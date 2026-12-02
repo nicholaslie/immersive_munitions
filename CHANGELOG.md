@@ -4,6 +4,15 @@
 
 Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.8.0-beta), only Fixed raises the last (0.7.1-beta).
 
+## 0.7.1-beta (2026-12-01)
+
+Casings can be made without electricity, so a round can be made from start to finish before there's power.
+
+### Fixed
+
+- Ammunition couldn't be made without electricity, as 0.7.0 meant it to be: casings came only from the Metal Press, which needs power, so the Turret Press had nothing to load. Now an Engineer's Hammer, a caliber's mold and a brass ingot (aluminium for the 40mm) at the crafting table form half as many casings as the press would (8 for 9mm, 4 for 5.56). The hammer takes damage and the mold stays in the grid. The mold, the projectiles on the Engineer's Workbench and the Turret Press need no power either, so a round can be made from start to finish without it.
+- The Gunsmith sells casings too, a stack of 64 at a time: 9mm, .45 ACP or 12 Gauge at Novice, 5.56x45mm, 7.62x39mm or .308 at Expert.
+
 ## 0.7.0-beta (2026-12-01)
 
 The No. 4 Turret Press for making rounds by hand, the Blueprint Binder, more config options and faster ammunition lines.
