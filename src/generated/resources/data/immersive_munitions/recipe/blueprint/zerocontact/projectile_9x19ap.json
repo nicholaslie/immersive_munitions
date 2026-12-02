@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_9mm_45acp",
+  "inputs": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:wires/steel"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "id": "immersive_munitions:projectile_9x19ap"
+  }
+}

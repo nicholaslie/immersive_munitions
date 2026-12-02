@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_50bmg_12g_40mm",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/steel"
+      },
+      "count": 4
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersive_munitions:projectile_50bmg_api_t"
+  }
+}

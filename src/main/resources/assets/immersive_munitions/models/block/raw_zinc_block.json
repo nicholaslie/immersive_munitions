@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "immersive_munitions:block/raw_zinc_block"
-  }
-}

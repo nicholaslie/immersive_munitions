@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "rifle_projectiles",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/lead"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersive_munitions:projectile_58x42"
+  }
+}

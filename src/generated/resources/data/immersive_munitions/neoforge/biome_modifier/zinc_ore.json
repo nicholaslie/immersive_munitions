@@ -1,0 +1,10 @@
+{
+  "type": "immersive_munitions:add_features_unless_mod_loaded",
+  "biomes": "#minecraft:is_overworld",
+  "disabled_if_mods_loaded": [
+    "immersivegeology",
+    "create"
+  ],
+  "features": "immersive_munitions:zinc_ore_placed",
+  "step": "underground_ores"
+}

@@ -1,0 +1,23 @@
+// 1.21.1	2026-12-02T00:20:37.625984	Tags for minecraft:item mod id immersive_munitions
+ffafd02a2781f78f3368462f1016f739f5acb557 data/c/tags/item/dusts.json
+b105c13462fa3ddefe17aa7d3cbdf592cae129bf data/c/tags/item/dusts/zinc.json
+f3a2fdce3c2d466874e50bf5796fb85d7dc59b16 data/c/tags/item/ingots.json
+3898607986795092359cb0abe0859d0333195b64 data/c/tags/item/ingots/brass.json
+4937d7561eeee2d5aa64c5e46dc031195345e569 data/c/tags/item/ingots/zinc.json
+c70afbdcce62c7253146f8d44d2d9090150c0934 data/c/tags/item/nuggets.json
+3e9117dd3277f108999edb28ce1d9a67335b629f data/c/tags/item/nuggets/brass.json
+dcd545525de01d66fb0c62c78266d3c25cd91b7d data/c/tags/item/nuggets/zinc.json
+cb6a17ddd7059511e9f3de8f7e1d047351289ccd data/c/tags/item/ores.json
+1a0fdaf4eba41db2cb93a12ffed5e6293d19ca4b data/c/tags/item/ores/zinc.json
+998623cd6c93cfc7d012f027da87dc1b9312e54e data/c/tags/item/ores_in_ground/deepslate.json
+15baa31785ed8ec31d4a273be70c933f28ac1126 data/c/tags/item/ores_in_ground/stone.json
+1a0fdaf4eba41db2cb93a12ffed5e6293d19ca4b data/c/tags/item/ore_rates/singular.json
+678b8451f8e6318483262cefbddd32a3225a237f data/c/tags/item/plates.json
+904c94c0c0fd376e2386cbbb4805b3f0665fc8bd data/c/tags/item/plates/brass.json
+4639bd3a33f6e0fc3c269c49d82eea5475d16992 data/c/tags/item/raw_materials.json
+e672de411964c2d41eafa378ffad656558193086 data/c/tags/item/raw_materials/zinc.json
+77dba35c37f3d700da5eff2bb4d0936c35257915 data/c/tags/item/storage_blocks.json
+f4cbca9d3148f914977c40f4c2a56abdda22aa67 data/c/tags/item/storage_blocks/brass.json
+46f95c604ebefd0ca09ed7c36372b22a297c5c01 data/c/tags/item/storage_blocks/raw_zinc.json
+f126378b26910e1d7639b473c86c2bc23373ec12 data/c/tags/item/storage_blocks/zinc.json
+ecb340cfdcbdb801c51c5717f2b722d1c1c3f3c0 data/immersive_munitions/tags/item/projectiles.json

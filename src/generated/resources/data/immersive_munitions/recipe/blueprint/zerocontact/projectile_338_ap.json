@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_308_338",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/steel"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersive_munitions:projectile_338_ap"
+  }
+}

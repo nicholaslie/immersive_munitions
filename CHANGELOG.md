@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.8.0-beta), only Fixed raises the last (0.7.1-beta).
+Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.8.0-beta), only Fixed raises the last (0.7.2-beta).
+
+### Changed
+
+- The mod's data (recipes, tags, loot tables, worldgen and the zinc and brass models) is now generated with NeoForge's own data generation, replacing the old Python and template scripts. Nothing changes in game: every generated file was checked against the old ones and matches. One gain: a wrong item or tag id in a recipe now fails when the data is generated, instead of turning up as a broken recipe in game.
 
 ## 0.7.1-beta (2026-12-01)
 

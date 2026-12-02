@@ -1,0 +1,30 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "energy_cells",
+  "inputs": [
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "AmmoId": "immersive_armorer:burst_capacitor"
+      }
+    },
+    "count": 4,
+    "id": "tacz:ammo"
+  }
+}

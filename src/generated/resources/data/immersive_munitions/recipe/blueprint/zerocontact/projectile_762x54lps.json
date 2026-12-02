@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_762",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/steel"
+      },
+      "count": 2
+    },
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/lead"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersive_munitions:projectile_762x54lps"
+  }
+}

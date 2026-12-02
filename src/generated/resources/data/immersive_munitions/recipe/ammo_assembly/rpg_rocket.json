@@ -1,0 +1,13 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "ammo": "rpg_rocket",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_rpg_rocket"
+  },
+  "gunpowder": {
+    "tag": "c:gunpowders"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_rpg_rocket"
+  }
+}

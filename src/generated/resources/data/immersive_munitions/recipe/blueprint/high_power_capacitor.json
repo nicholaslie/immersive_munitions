@@ -1,0 +1,33 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "energy_cells",
+  "inputs": [
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/steel"
+      },
+      "count": 2
+    },
+    {
+      "item": "immersiveengineering:electron_tube"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "AmmoId": "immersive_armorer:high_power_capacitor"
+      }
+    },
+    "count": 2,
+    "id": "tacz:ammo"
+  }
+}

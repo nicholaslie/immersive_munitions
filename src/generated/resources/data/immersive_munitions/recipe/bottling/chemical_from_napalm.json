@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersivepetroleum"
+    }
+  ],
+  "type": "immersiveengineering:bottling_machine",
+  "fluid": {
+    "amount": 50,
+    "tag": "c:napalm"
+  },
+  "input": {
+    "item": "immersive_munitions:empty_fuel_canister"
+  },
+  "results": [
+    {
+      "components": {
+        "minecraft:custom_data": {
+          "AmmoId": "immersive_armorer:chemical"
+        }
+      },
+      "id": "tacz:ammo"
+    }
+  ]
+}

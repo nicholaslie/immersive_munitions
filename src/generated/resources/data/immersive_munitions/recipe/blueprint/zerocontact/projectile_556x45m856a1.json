@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "zerocontact_556_57",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/lead"
+      },
+      "count": 2
+    },
+    {
+      "tag": "c:nuggets/steel"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersive_munitions:projectile_556x45m856a1"
+  }
+}

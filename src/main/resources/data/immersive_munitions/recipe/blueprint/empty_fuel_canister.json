@@ -1,9 +1,0 @@
-{
-  "type": "immersiveengineering:blueprint",
-  "category": "energy_cells",
-  "inputs": [
-    {"basePredicate": {"tag": "c:plates/aluminum"}, "count": 2},
-    {"tag": "c:plates/steel"}
-  ],
-  "result": {"id": "immersive_munitions:empty_fuel_canister", "count": 4}
-}

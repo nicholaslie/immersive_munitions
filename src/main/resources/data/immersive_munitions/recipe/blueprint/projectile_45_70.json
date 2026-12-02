@@ -1,9 +1,0 @@
-{
-  "type": "immersiveengineering:blueprint",
-  "category": "rifle_projectiles",
-  "inputs": [
-    {"basePredicate": {"tag": "c:plates/copper"}, "count": 2},
-    {"basePredicate": {"tag": "c:wires/lead"}, "count": 2}
-  ],
-  "result": {"id": "immersive_munitions:projectile_45_70", "count": 8}
-}

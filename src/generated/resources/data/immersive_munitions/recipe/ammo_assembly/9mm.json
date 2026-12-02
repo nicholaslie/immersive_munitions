@@ -1,0 +1,13 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "ammo": "9mm",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_9mm"
+  },
+  "gunpowder": {
+    "tag": "c:gunpowders"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_9mm"
+  }
+}

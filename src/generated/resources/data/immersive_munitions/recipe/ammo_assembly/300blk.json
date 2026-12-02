@@ -1,0 +1,13 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "ammo": "300blk",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_300blk"
+  },
+  "gunpowder": {
+    "tag": "c:gunpowders"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_300blk"
+  }
+}

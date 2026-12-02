@@ -1,0 +1,13 @@
+{
+  "type": "immersive_munitions:ammo_assembly",
+  "ammo": "68x51fury",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_68x51fury"
+  },
+  "gunpowder": {
+    "tag": "c:gunpowders"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_68x51fury"
+  }
+}

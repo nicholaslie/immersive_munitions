@@ -38,7 +38,7 @@ public final class RemovedWeaponLoot {
     public static final class Modifier extends LootModifier {
         static final MapCodec<Modifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, Modifier::new));
 
-        Modifier(LootItemCondition[] conditions) {
+        public Modifier(LootItemCondition[] conditions) {
             super(conditions);
         }
 

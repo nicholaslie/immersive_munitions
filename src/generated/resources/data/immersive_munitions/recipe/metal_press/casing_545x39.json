@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/brass"
+  },
+  "mold": "immersive_munitions:mold_casing_545x39",
+  "result": {
+    "count": 8,
+    "id": "immersive_munitions:empty_casing_545x39"
+  }
+}

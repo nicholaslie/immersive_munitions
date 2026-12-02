@@ -1,0 +1,16 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "pistol_projectiles",
+  "inputs": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:wires/lead"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "id": "immersive_munitions:projectile_45acp"
+  }
+}

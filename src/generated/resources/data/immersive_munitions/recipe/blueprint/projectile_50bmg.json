@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "heavy_projectiles",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/lead"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersive_munitions:projectile_50bmg"
+  }
+}

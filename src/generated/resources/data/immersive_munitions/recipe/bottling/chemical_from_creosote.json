@@ -1,0 +1,20 @@
+{
+  "type": "immersiveengineering:bottling_machine",
+  "fluid": {
+    "amount": 250,
+    "tag": "c:creosote"
+  },
+  "input": {
+    "item": "immersive_munitions:empty_fuel_canister"
+  },
+  "results": [
+    {
+      "components": {
+        "minecraft:custom_data": {
+          "AmmoId": "immersive_armorer:chemical"
+        }
+      },
+      "id": "tacz:ammo"
+    }
+  ]
+}

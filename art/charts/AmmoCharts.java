@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 import java.util.zip.ZipFile;
 
 /*
- * Draws the recipe charts for the mod's gallery from the recipes themselves (run tools/CasingRecipes.java first):
+ * Draws the recipe charts for the mod's gallery from the recipes themselves (after gradlew runData):
  *   art/charts/recipes_ammo.png          casings (metal press) and projectiles (workbench) for TaCZ's and the
  *                                        Immersive Armorer's calibers, one row per caliber class
  *   art/charts/recipes_zerocontact.png   the Zero Contact variants' projectiles, by caliber
@@ -24,7 +24,7 @@ import java.util.zip.ZipFile;
  */
 public class AmmoCharts {
     static final Path ROOT = Path.of("");
-    static final Path DATA = Path.of("src/main/resources/data/immersive_munitions/recipe");
+    static final Path DATA = Path.of("src/generated/resources/data/immersive_munitions/recipe");
     static final Path ASSETS = Path.of("src/main/resources/assets/immersive_munitions");
     static final Path IE_ITEMS = Path.of("reference/ImmersiveEngineering-1.21.1/src/main/resources/assets/immersiveengineering/textures/item");
     static final String MC_JAR = "build/moddev/artifacts/neoforge-21.1.233-client-extra-aka-minecraft-resources.jar";
@@ -46,18 +46,89 @@ public class AmmoCharts {
     record Input(String id, int count) {}
     record Recipe(List<Input> inputs, String result, int count) {}
 
-    static final Pattern INPUT = Pattern.compile("\\{\"basePredicate\": \\{\"(?:tag|item)\": \"([^\"]+)\"\\}, \"count\": (\\d+)\\}|\\{\"(?:tag|item)\": \"([^\"]+)\"\\}");
-    static final Pattern RESULT = Pattern.compile("\"result\": \\{\"id\": \"([^\"]+)\"(?:, \"count\": (\\d+))?");
-
+    /** A Metal Press or blueprint recipe (datagen's JSON): its inputs (a tag or item, and a count) and result. */
+    @SuppressWarnings("unchecked")
     static Recipe recipe(Path file) throws Exception {
-        String s = Files.readString(file);
-        String in = s.contains("\"inputs\"") ? s.substring(s.indexOf("\"inputs\""), s.indexOf("\"result\"")) : s.substring(s.indexOf("\"input\""), s.indexOf("\"mold\""));
+        Map<String, Object> r = (Map<String, Object>) new Json(Files.readString(file)).value();
+        List<Object> raw = r.containsKey("inputs") ? (List<Object>) r.get("inputs") : List.of(r.get("input"));
         List<Input> inputs = new ArrayList<>();
-        Matcher m = INPUT.matcher(in);
-        while (m.find()) inputs.add(m.group(1) != null ? new Input(m.group(1), Integer.parseInt(m.group(2))) : new Input(m.group(3), 1));
-        Matcher r = RESULT.matcher(s);
-        if (!r.find()) throw new IllegalStateException("no result in " + file);
-        return new Recipe(inputs, r.group(1), r.group(2) == null ? 1 : Integer.parseInt(r.group(2)));
+        for (Object o : raw) {
+            Map<String, Object> in = (Map<String, Object>) o;
+            // a sized input, {"basePredicate": {...}, "count": 2}, or a plain one
+            Map<String, Object> ing = in.containsKey("basePredicate") ? (Map<String, Object>) in.get("basePredicate") : in;
+            String id = (String) (ing.containsKey("tag") ? ing.get("tag") : ing.get("item"));
+            inputs.add(new Input(id, count(in)));
+        }
+        Map<String, Object> result = (Map<String, Object>) r.get("result");
+        if (result == null) throw new IllegalStateException("no result in " + file);
+        return new Recipe(inputs, (String) result.get("id"), count(result));
+    }
+
+    static int count(Map<String, Object> m) {
+        return m.containsKey("count") ? ((Number) m.get("count")).intValue() : 1;
+    }
+
+    /** Just enough JSON for datagen's recipes: objects, arrays, strings, numbers, true/false/null. */
+    static final class Json {
+        private final String s;
+        private int i;
+
+        Json(String s) { this.s = s; }
+
+        Object value() {
+            space();
+            char c = s.charAt(i);
+            if (c == '{') {
+                Map<String, Object> m = new LinkedHashMap<>();
+                i++;
+                if (next() == '}') { i++; return m; }
+                do { space(); String k = string(); space(); i++; m.put(k, value()); } while (comma());
+                i++;
+                return m;
+            }
+            if (c == '[') {
+                List<Object> l = new ArrayList<>();
+                i++;
+                if (next() == ']') { i++; return l; }
+                do l.add(value()); while (comma());
+                i++;
+                return l;
+            }
+            if (c == '"') return string();
+            int start = i;
+            while (i < s.length() && ",}] \n\r\t".indexOf(s.charAt(i)) < 0) i++;
+            String word = s.substring(start, i);
+            return switch (word) {
+                case "true" -> true;
+                case "false" -> false;
+                case "null" -> null;
+                default -> Double.parseDouble(word);
+            };
+        }
+
+        private String string() {
+            StringBuilder b = new StringBuilder();
+            i++;
+            while (s.charAt(i) != '"') {
+                char c = s.charAt(i++);
+                if (c == '\\') {
+                    char e = s.charAt(i++);
+                    if (e == 'u') { b.append((char) Integer.parseInt(s.substring(i, i + 4), 16)); i += 4; }
+                    else b.append(switch (e) { case 'n' -> '\n'; case 't' -> '\t'; default -> e; });
+                } else b.append(c);
+            }
+            i++;
+            return b.toString();
+        }
+
+        private boolean comma() {
+            if (next() == ',') { i++; return true; }
+            return false;
+        }
+
+        private char next() { space(); return s.charAt(i); }
+
+        private void space() { while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++; }
     }
 
     static String caliberName(String c) {
@@ -246,7 +317,7 @@ public class AmmoCharts {
     static void ammoChart(File out) throws Exception {
         // calibers in the projectile blueprints' order, grouped where their press and workbench recipes are the same
         List<String> order = new ArrayList<>();
-        Matcher m = Pattern.compile("List\\.of\\((\"[^)]*)\\)").matcher(Files.readString(Path.of("tools/CasingRecipes.java")).split("GUN_TYPES = ")[1].split(";")[0]);
+        Matcher m = Pattern.compile("List\\.of\\((\"[^)]*)\\)").matcher(Files.readString(Path.of("src/main/java/dev/immersive_munitions/datagen/ModRecipeProvider.java")).split("GUN_TYPES = ")[1].split(";")[0]);
         while (m.find()) for (String c : m.group(1).split(",")) order.add(c.trim().replace("\"", ""));
         Map<String, Row> rows = new LinkedHashMap<>();
         for (String c : order) {

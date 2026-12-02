@@ -1,0 +1,19 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "heavy_projectiles",
+  "inputs": [
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:gunpowders"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersive_munitions:projectile_20mm"
+  }
+}

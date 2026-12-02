@@ -1,0 +1,33 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "energy_cells",
+  "inputs": [
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/electrum"
+      },
+      "count": 2
+    },
+    {
+      "item": "immersiveengineering:component_electronic"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "AmmoId": "immersive_armorer:stream_capacitor"
+      }
+    },
+    "count": 4,
+    "id": "tacz:ammo"
+  }
+}

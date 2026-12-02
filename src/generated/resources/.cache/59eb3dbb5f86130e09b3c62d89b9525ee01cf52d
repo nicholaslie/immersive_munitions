@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-02T00:20:37.6219808	Loot Tables
+2557d865a3a32a5553ccc8be61222faab56d5bd0 data/immersive_munitions/loot_table/blocks/blueprint_book.json
+4e1108bf3476e1797be6cce2111edf7cf3688340 data/immersive_munitions/loot_table/blocks/brass_block.json
+f8d3cf20409de45836e4b12fe1551263aedf7516 data/immersive_munitions/loot_table/blocks/deepslate_zinc_ore.json
+85975d01d5ee75e8aa6f8f21a0656e3c91da8f79 data/immersive_munitions/loot_table/blocks/raw_zinc_block.json
+3fda956c34266bbfb77229639bfc07cd8dc768b3 data/immersive_munitions/loot_table/blocks/reloading_press.json
+81c8c45579f84003cd172a2c21d42d904a6e76f4 data/immersive_munitions/loot_table/blocks/zinc_block.json
+191945816d56ff140c7691e9fc24d9868e9fea08 data/immersive_munitions/loot_table/blocks/zinc_ore.json

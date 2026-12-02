@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:rods/steel"
+  },
+  "mold": "immersiveengineering:mold_rod",
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "AmmoId": "immersive_armorer:cut_steel_rod"
+      }
+    },
+    "count": 4,
+    "id": "tacz:ammo"
+  }
+}

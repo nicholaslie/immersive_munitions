@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zerocontact"
+    }
+  ],
+  "type": "immersive_munitions:ammo_assembly",
+  "ammo": "item:zerocontact:762x39ps",
+  "casing": {
+    "item": "immersive_munitions:empty_casing_762x39"
+  },
+  "gunpowder": {
+    "tag": "c:gunpowders"
+  },
+  "projectile": {
+    "item": "immersive_munitions:projectile_762x39ps"
+  }
+}

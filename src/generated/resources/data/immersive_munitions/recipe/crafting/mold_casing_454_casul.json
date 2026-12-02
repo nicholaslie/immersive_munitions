@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "immersiveengineering:wirecutter"
+    },
+    {
+      "item": "immersive_munitions:projectile_454_casul"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_munitions:mold_casing_454_casul"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "heavy_projectiles",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersive_munitions:projectile_ap_ammo"
+  }
+}
