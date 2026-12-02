@@ -1,11 +1,25 @@
-| `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Turret Press's textures and models, and its screen |
-| `java tools/CasingRecipes.java` | Casing, mold, projectile and blueprint recipes |<p align="center"><img src="art/logo.png" alt="Immersive Munitions" width="160"></p>
+> [!IMPORTANT]
+> **AI notice: this mod is AI-generated.** Its code, art and text were made by [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, at my direction, from the first version on. The CurseForge page has always carried an AI notice too.
+>
+> **Made by AI (Claude Code):**
+> - all of the Java code, the data generation and the build setup
+> - all of the art: it's drawn by scripts Claude wrote (the ammo sprite renderer, the Ammunition Assembler's Blender model, the textures, GUIs, charts and logo)
+> - the text: this README, the changelog, the Engineer's Manual pages and the code comments
+>
+> **Done by me:** the idea and what the mod should do, the design decisions (including picking each piece of art from previews), testing in game, building the Ammunition Assembler's structure in game, the screenshots, and the CurseForge page.
+>
+> **From other mods, credited in [NOTICE.md](NOTICE.md):** textures recoloured from Immersive Engineering and Immersive Geology, and the logo's frame from Immersive Farming.
+>
+> Commits before 2 December 2026 don't name Claude as a co-author, because I asked for that to be left out at the time. From then on, every commit made with Claude says so.
+
+
+<p align="center"><img src="art/logo.png" alt="Immersive Munitions" width="160"></p>
 
 # Immersive Munitions
 
 An Immersive Engineering addon that makes TaCZ ammunition the IE way: casings pressed in the Metal Press, projectiles built on the Engineer's Workbench, and both loaded with gunpowder in the Ammunition Assembler, a multiblock with its own animated belt. Made to be played with the Immersive Armorer gun pack, with support for Zero Contact.
 
-**Minecraft 1.21.1 (NeoForge)** and **1.20.1 (Forge)** · Current version: `0.6.0-beta` (see [CHANGELOG.md](CHANGELOG.md))
+**Minecraft 1.21.1 (NeoForge)** and **1.20.1 (Forge)** · Current version: `0.7.1-beta` (see [CHANGELOG.md](CHANGELOG.md))
 
 ## Features
 
@@ -13,7 +27,7 @@ An Immersive Engineering addon that makes TaCZ ammunition the IE way: casings pr
 - **Casings** from one brass ingot in the Metal Press with the caliber's mold; **projectiles** from copper plates and lead wire on the Pistol, Rifle and Heavy Projectiles blueprints. A press cycle and a workbench craft give the same number, so a line keeps pace.
 - **No. 4 Turret Press**: a hand-operated turret press for the early game, no power needed. Four pulls of the lever make a round (size, powder, seat, crimp), at the same cost as the Assembler; a redstone pulse can work the lever, but you restock it by hand.
 - **Zinc and brass**: zinc ore, a Sphalerite excavator vein, and brass ingots, plates and blocks. They step aside when Immersive Geology or Create provides them.
-- **Blueprint Binder** (coming in 0.7): holds one of every blueprint, grouped by mod. Set it down, or carry it.
+- **Blueprint Binder**: holds one of every blueprint, grouped by mod. Set it down, put it on a lectern, or carry it.
 - **Gunsmith trades** reworked around the projectile blueprints.
 - TaCZ's gun smith table ammo and IE's own guns are removed by default, so ammunition comes from the line.
 - An optional resource pack that swaps TaCZ's ammo icons for this mod's art.
@@ -63,6 +77,7 @@ Run these from the repo root.
 | `java art/materials/Materials.java` | Zinc and brass textures |
 | `java art/gui/AssemblerGui.java`, `java art/gui/BookGui.java` | The Ammunition Assembler's and Blueprint Binder's screens |
 | `java art/blueprint_book/BookArt.java` | The Blueprint Binder's textures |
+| `java art/reloading_press/PressArt.java`, `java art/gui/PressGui.java` | The Turret Press's textures and models, and its screen |
 
 `tools/gen_resources.py` rebuilds the zinc/brass models, tags, loot tables, recipes and worldgen; see [art/README.md](art/README.md) for the art sources.
 
