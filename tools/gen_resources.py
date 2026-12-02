@@ -119,11 +119,11 @@ allb = ores + [m("raw_zinc_block"),m("zinc_block"),m("brass_block")]
 tag(f"{MC}/blocks/mineable/pickaxe.json",allb); tag(f"{MC}/blocks/needs_stone_tool.json",allb)
 
 # ---------- worldgen ----------
-w(f"{D}/worldgen/configured_feature/zinc_ore.json",{"type":"minecraft:ore","config":{"discard_chance_on_air_exposure":0.0,"size":7,"targets":[
+w(f"{D}/worldgen/configured_feature/zinc_ore.json",{"type":"minecraft:ore","config":{"discard_chance_on_air_exposure":0.0,"size":10,"targets":[
   {"state":{"Name":m("zinc_ore")},"target":{"predicate_type":"minecraft:tag_match","tag":"minecraft:stone_ore_replaceables"}},
   {"state":{"Name":m("deepslate_zinc_ore")},"target":{"predicate_type":"minecraft:tag_match","tag":"minecraft:deepslate_ore_replaceables"}}]}})
 w(f"{D}/worldgen/placed_feature/zinc_ore_placed.json",{"feature":m("zinc_ore"),"placement":[
-  {"type":"minecraft:count","count":10},{"type":"minecraft:in_square"},
+  {"type":"minecraft:count","count":16},{"type":"minecraft:in_square"},
   {"type":"minecraft:height_range","height":{"type":"minecraft:trapezoid","min_inclusive":{"absolute":-64},"max_inclusive":{"absolute":55}}},
   {"type":"minecraft:biome"}]})
 w(f"{D}/forge/biome_modifier/zinc_ore.json",{"type":f"{MOD}:add_features_unless_mod_loaded","biomes":"#minecraft:is_overworld",

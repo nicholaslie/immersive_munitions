@@ -2,7 +2,15 @@
 
 ## Unreleased
 
-Changes since the last release. The next version number follows from them: anything under Added or Changed raises the middle number (0.8.0-beta), only Fixed raises the last (0.7.1-beta).
+Changes since the last release. The next version number follows from them: new features (Added) raise the middle number (0.8.0-beta); with only Changed or Fixed, the last one goes up (0.7.3-beta).
+
+## 0.7.2-beta (2026-12-02)
+
+Zinc ore is as common as copper.
+
+### Changed
+
+- Zinc ore is as common as copper: veins are as large (size 10, was 7) and as frequent (16 tries per chunk, was 10). It still generates from y -64 to 55. Only newly generated chunks change.
 
 ## 0.7.1-beta (2026-12-01)
 
