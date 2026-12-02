@@ -4,7 +4,7 @@ Everything needed to resume work on Immersive Munitions after a break: where thi
 
 ## Where things stand (2026-12-01)
 
-- **Released:** `0.7.1-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.7.1-beta` (main) and `v0.7.1-beta-1.21.1`. 0.7.1 made casings by hand (Engineer's Hammer + mold) and from the Gunsmith, so rounds need no power. Its main feature is the No. 4 Turret Press (`press/`, art in `art/reloading_press/`; ids keep `reloading_press`), with the Blueprint Binder (it also goes on a lectern).
+- **Released:** `0.7.2-beta` on CurseForge, for 1.21.1 (NeoForge) and 1.20.1 (Forge). Tags `v0.7.2-beta` (main) and `v0.7.2-beta-1.21.1`. 0.7.1 made casings by hand (Engineer's Hammer + mold) and from the Gunsmith, so rounds need no power. Its main feature is the No. 4 Turret Press (`press/`, art in `art/reloading_press/`; ids keep `reloading_press`), with the Blueprint Binder (it also goes on a lectern).
 - **Next:** 0.8.0, Zero Contact armour (roadmap below). Bug fixes from testers go out as 0.7.x.
 
 ## Roadmap
@@ -40,7 +40,7 @@ Bug fixes from testers go out as patch releases (0.7.1 …) whenever needed. Rec
 ## Releasing
 
 1. Test both jars in a real instance (the test instance with Immersive Armorer and Zero Contact: `F:/CurseForge/Instances/IE testing instance`).
-2. Raise `mod_version` on both branches: Added or Changed in the Unreleased section means a MINOR bump (`0.7.0-beta`), Fixed only means PATCH (`0.6.1-beta`).
+2. Raise `mod_version` on both branches: new features (Added in the Unreleased section) mean a MINOR bump (`0.8.0-beta`), only Changed or Fixed mean PATCH (`0.7.2-beta`).
 3. In `CHANGELOG.md`, rename `## Unreleased` to `## <version> (<date>)` and start a new empty Unreleased section.
 4. Build both, commit "Release <version> …", tag (`v<version>` on main, `v<version>-1.21.1` on 1.21.1), push both branches and the tags.
 5. Jars for testing and upload go in `Desktop/Immersive Munitions/Immersive Munitions <version> jars/`, both Minecraft versions together.

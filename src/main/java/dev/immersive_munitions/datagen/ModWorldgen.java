@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Zinc ore: veins of 7, 10 a chunk, from y -64 to 55 (most around the middle) in every Overworld biome. The biome
+ * Zinc ore: veins of size 10, 16 a chunk, the same as vanilla copper, from y -64 to 55 (most around the middle) in every Overworld biome. The biome
  * modifier skips it when Immersive Geology or Create, which have their own zinc, is installed (AddFeaturesUnlessModLoaded).
  */
 public class ModWorldgen extends DatapackBuiltinEntriesProvider {
@@ -55,13 +55,13 @@ public class ModWorldgen extends DatapackBuiltinEntriesProvider {
         context.register(ZINC_ORE, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(List.of(
                 OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), ModBlocks.ZINC_ORE.get().defaultBlockState()),
                 OreConfiguration.target(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), ModBlocks.DEEPSLATE_ZINC_ORE.get().defaultBlockState())),
-                7)));
+                10)));
     }
 
     private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> features = context.lookup(Registries.CONFIGURED_FEATURE);
         context.register(ZINC_ORE_PLACED, new PlacedFeature(features.getOrThrow(ZINC_ORE), List.of(
-                CountPlacement.of(10), InSquarePlacement.spread(),
+                CountPlacement.of(16), InSquarePlacement.spread(),
                 HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(55)),
                 BiomeFilter.biome())));
     }

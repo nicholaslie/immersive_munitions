@@ -18,7 +18,7 @@
 
 An Immersive Engineering addon that makes TaCZ ammunition the IE way: casings pressed in the Metal Press, projectiles built on the Engineer's Workbench, and both loaded with gunpowder in the Ammunition Assembler, a multiblock with its own animated belt. Made to be played with the Immersive Armorer gun pack, with support for Zero Contact.
 
-**Minecraft 1.21.1 (NeoForge)** and **1.20.1 (Forge)** · Current version: `0.7.1-beta` (see [CHANGELOG.md](CHANGELOG.md))
+**Minecraft 1.21.1 (NeoForge)** and **1.20.1 (Forge)** · Current version: `0.7.2-beta` (see [CHANGELOG.md](CHANGELOG.md))
 
 Click a heading to open it.
 
