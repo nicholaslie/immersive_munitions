@@ -5,7 +5,7 @@ TaCZ rounds are built from three parts: a casing, a projectile and gunpowder.<br
 §lBrass§r: alloy copper and zinc ingots in the Alloy Kiln or Arc Furnace. Zinc ore generates in the Overworld, and the Excavator finds it in Sphalerite veins.<br>
 §lProjectiles§r: craft a Pistol, Rifle or Heavy Projectiles blueprint and use it at the Engineer's Workbench. A bullet is a copper plate and lead wire.<np>
 §lMolds§r: craft 3 steel plates, a Wire Cutter and one projectile of the caliber you want. The Wire Cutter is kept.<br>
-§lCasings§r: put the mold in a Metal Press and feed it brass ingots.<br>
+§lCasings§r: put the mold in a Metal Press and feed it brass ingots. Before you have power, craft the mold, a brass ingot and an Engineer's Hammer for half as many; the mold and hammer are kept. The Gunsmith also sells common casings.<br>
 §lRounds§r: load a casing, a projectile and gunpowder into the <link;immersive_munitions:reloading_press;Turret Press> and work its lever, or let the <link;immersive_munitions:ammo_assembler;Ammunition Assembler> do it.<br>
 <br>
 With Zero Contact installed, each of its ammo variants has a projectile of its own, made on the variant blueprints. Seat one in the plain caliber's casing to make that variant.

@@ -12,6 +12,8 @@ import java.util.Map;
  *   - metal press: each caliber's mold presses a brass ingot (forge:ingots/brass) into that caliber's casings, like
  *     IE's copper ingot to casings (the 40mm grenade's from aluminium, CASING_METAL); one ingot per press, the casings
  *     it makes by size (SIZES)
+ *   - crafting: the same by hand before there's power, the Engineer's Hammer + the mold + the ingot, both kept, for
+ *     half the casings (HAMMER_DIVISOR)
  *   - crafting: each mold from 3 steel plates, a wire cutter (damaged, kept) and one of its caliber's projectiles,
  *     which picks the mold
  *   - Engineer's Workbench, projectile blueprints: each caliber's projectiles assembled like real bullets, a lead core
@@ -31,6 +33,7 @@ public class CasingRecipes {
     static final Path RECIPES = Path.of("src/main/resources/data/" + MOD + "/recipes");
     static final int PRESS_ENERGY = 2400;    // IE's own press recipes
     static final int MAX_PER_BLUEPRINT = 12; // IE's workbench limit (see above)
+    static final int HAMMER_DIVISOR = 2;     // hammer + mold at the crafting table makes half the press's casings
 
     // Casings always cost one ingot in the press, and how many it makes goes by size (SIZES: pistol 16, rifle 8,
     // .50 BMG 4); a workbench craft makes the same number of that caliber's projectiles, so one press keeps pace with
@@ -118,7 +121,21 @@ public class CasingRecipes {
                       "energy": %d
                     }
                     """.formatted(new Part(CASING_METAL.getOrDefault(c, "forge:ingots/brass"), 1).json(), MOD, c, MOD, c, e.getValue(), PRESS_ENERGY));
-            n++;
+            // by hand before there's power: the Engineer's Hammer forms the ingot over the mold, like IE's hammered
+            // plates; both stay in the grid (the hammer takes damage, MoldItem keeps the mold), for half the press's casings
+            write("crafting/hammer_casing_" + c, """
+                    {
+                      "type": "minecraft:crafting_shapeless",
+                      "category": "misc",
+                      "ingredients": [
+                        {"item": "immersiveengineering:hammer"},
+                        {"item": "%s:mold_casing_%s"},
+                        {"tag": "%s"}
+                      ],
+                      "result": {"item": "%s:empty_casing_%s", "count": %d}
+                    }
+                    """.formatted(MOD, c, CASING_METAL.getOrDefault(c, "forge:ingots/brass"), MOD, c, e.getValue() / HAMMER_DIVISOR));
+            n += 2;
         }
         // the projectile blueprints, by gun type, and each caliber's mold
         int molds = 0, projectiles = 0;

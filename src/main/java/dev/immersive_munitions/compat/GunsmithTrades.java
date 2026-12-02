@@ -4,6 +4,7 @@ import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.common.register.IEItems;
 import dev.immersive_munitions.Config;
+import dev.immersive_munitions.registry.AmmoComponentItems;
 import dev.immersive_munitions.registry.ModItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.resources.ResourceLocation;
@@ -24,10 +25,10 @@ import java.util.function.Supplier;
  * gun type per level, and buys brass, gunpowder, copper and lead. IE's wooden grip trade stays. Like any villager, it
  * gets two offers per level, picked from that level's list.
  *
- *   1 Novice      buys brass ingots, gunpowder (plus IE's wooden grip)
+ *   1 Novice      buys brass ingots, gunpowder; sells 64 pistol or shotgun casings (plus IE's wooden grip)
  *   2 Apprentice  pistol projectiles; buys copper ingots
  *   3 Journeyman  rifle projectiles; buys lead ingots
- *   4 Expert      heavy projectiles
+ *   4 Expert      heavy projectiles; sells 64 rifle casings
  *   5 Master      Zero Contact's variant blueprints (heavy projectiles without it)
  */
 public final class GunsmithTrades {
@@ -40,6 +41,7 @@ public final class GunsmithTrades {
 
         trades.get(1).add(buy(GunsmithTrades::brassIngot, 6, 10, 16, 2));
         trades.get(1).add(buy(() -> Items.GUNPOWDER, 8, 12, 16, 2));
+        trades.get(1).add(casings(List.of("9mm", "45acp", "12g"), 4, 6, 5));
 
         trades.get(2).add(blueprint("pistol_projectiles", 3, 6, 25));
         trades.get(2).add(buy(() -> Items.COPPER_INGOT, 8, 12, 16, 10));   // for the projectiles' jackets
@@ -48,6 +50,7 @@ public final class GunsmithTrades {
         trades.get(3).add(buy(GunsmithTrades::leadIngot, 4, 8, 16, 10));
 
         trades.get(4).add(blueprint("heavy_projectiles", 8, 14, 30));
+        trades.get(4).add(casings(List.of("556x45", "762x39", "308"), 8, 12, 15));
 
         // Zero Contact's variant blueprints, only with Zero Contact (their recipes don't load without it)
         if (ZeroContactCompat.enabled())
@@ -80,6 +83,17 @@ public final class GunsmithTrades {
         return (trader, random) -> new MerchantOffer(
                 new ItemStack(Items.EMERALD, min + random.nextInt(max - min + 1)),
                 BlueprintCraftingRecipe.getTypedBlueprint(category), 1, xp, 0.2f);
+    }
+
+    /**
+     * Sells a stack of 64 casings of one of the common calibers (picked when the offer is made) for [min, max]
+     * emeralds; for players without a Metal Press yet.
+     */
+    private static ItemListing casings(List<String> calibers, int min, int max, int xp) {
+        return (trader, random) -> new MerchantOffer(
+                new ItemStack(Items.EMERALD, min + random.nextInt(max - min + 1)),
+                new ItemStack(AmmoComponentItems.EMPTY_CASINGS.get(calibers.get(random.nextInt(calibers.size()))).get(), 64),
+                4, xp, 0.05f);
     }
 
     /** Buys [min, max] of an item for one emerald. */
